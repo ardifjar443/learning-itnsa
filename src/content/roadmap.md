@@ -1,81 +1,107 @@
-<!-- Format: "## YYYY-MM | Judul", lalu ### Network, ### Linux (daftar dengan tanda -), dan ### Output. -->
+<!-- Format: "## YYYY-MM | Judul", lalu ### Tujuan, ### Linux, ### Network, ### Praktik, dan ### Output. -->
 
 ## 2026-12 | Fondasi Jaringan dan Linux
+### Tujuan
+Membangun pemahaman dasar sistem operasi Debian Server, CLI Linux, pengalamatan IPv4/subnetting, serta akses jarak jauh melalui SSH.
+### Linux
+- Pengenalan Linux dan instalasi Debian Server di virtual machine
+- Perintah CLI dasar, navigasi filesystem, dan manajemen paket (APT)
+- Manajemen user, group, dan permission file
+- Konfigurasi IP statis, hostname, dan layanan SSH
 ### Network
 - Model OSI/TCP-IP dan media jaringan
-- IPv4, subnetting, dan VLSM
-- Dasar Cisco IOS: mode, hostname, password, simpan konfigurasi
-- Konfigurasi IP, SSH, dan verifikasi perangkat
-### Linux
-- Instalasi Debian Server di virtual machine
-- Perintah CLI, filesystem, dan APT
-- User, group, dan permission
-- IP statis, hostname, dan SSH
+- Pengalamatan IPv4, subnetting, dan VLSM
+- Dasar Cisco IOS: mode CLI, hostname, banner, password, simpan konfigurasi
+- Konfigurasi IP pada interface router dan akses SSH
+### Praktik
+- Lab 01: Setup dasar Debian Server, IP statis, user non-root, dan SSH
+- Lab 02: Perhitungan subnetting /26 dan konfigurasi IP + SSH pada Cisco router
 ### Output
-Router/switch dan Debian Server memiliki IP yang benar serta dapat diakses lewat SSH.
+Router/switch dan Debian Server memiliki alamat IP yang sesuai rencana subnetting, dapat saling ping, dan dapat dikelola melalui SSH tanpa konsol fisik.
 
 ## 2027-01 | Switching dan Administrasi Sistem
-### Network
-- VLAN, access port, dan trunk
-- Inter-VLAN routing (router-on-a-stick dan SVI)
-- STP/RSTP dan EtherChannel
-- Port security
+### Tujuan
+Menguasai segmentasi jaringan Layer 2 pada switch Cisco serta administrasi proses, penyimpanan, dan otomasi dasar pada server Debian.
 ### Linux
-- Process, systemd, dan log (journalctl)
-- Storage, partisi, mount, dan fstab
-- RAID dan LVM dasar
-- Cron dan Bash scripting dasar
+- Manajemen proses, unit systemd, dan pembacaan log dengan journalctl
+- Manajemen storage, partisi disk, mount, dan konfigurasi /etc/fstab
+- Pengenalan RAID dan LVM untuk fleksibilitas penyimpanan
+- Penjadwalan tugas dengan cron dan dasar Bash scripting
+### Network
+- VLAN, access port, dan trunking (802.1Q)
+- Inter-VLAN routing menggunakan router-on-a-stick dan SVI
+- Spanning Tree Protocol (STP/RSTP) dan EtherChannel (LACP/PAgP)
+- Keamanan port switch dengan port security
+### Praktik
+- Konfigurasi jaringan multi-VLAN dengan trunk antar switch dan routing antar VLAN
+- Penambahan disk baru di Debian, pembuatan partisi/LVM, mount otomatis di fstab, dan skrip backup sederhana
 ### Output
-Jaringan multi-VLAN lulus uji konektivitas dan server dapat dikelola mandiri.
+Jaringan multi-VLAN lulus uji konektivitas lintas segmen tanpa loop, dan server Linux mampu mengelola layanan serta storage secara mandiri.
 
-## 2027-02 | Routing dan Layanan Jaringan
-### Network
-- Static route dan default route
-- OSPF single-area
-- DHCP di router dan DHCP relay
-- IPv6 addressing dan static routing
+## 2027-02 | Routing dan Layanan Jaringan Inti
+### Tujuan
+Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus membangun layanan infrastruktur inti (DNS, DHCP, Web, HTTPS) di Linux.
 ### Linux
-- BIND9: forward dan reverse DNS
-- DHCP Server
-- Apache/Nginx dan Virtual Host
-- HTTPS dengan CA internal (OpenSSL)
+- BIND9 DNS Server: konfigurasi forward zone dan reverse zone
+- ISC/Kea DHCP Server untuk distribusi IP otomatis
+- Web Server (Apache/Nginx) dengan multiple Virtual Host
+- Konfigurasi HTTPS menggunakan Certificate Authority (CA) internal dengan OpenSSL
+### Network
+- Static route dan default route antar jaringan
+- Dynamic routing OSPF single-area
+- DHCP server di router Cisco dan konfigurasi DHCP relay (ip helper-address)
+- Pengenalan pengalamatan IPv6 dan static routing IPv6
+### Praktik
+- Membangun topologi multi-router OSPF yang terhubung ke server Debian penyedia DNS, DHCP, dan Web HTTPS
 ### Output
-Client lintas jaringan mendapat IP, resolve DNS, dan membuka web server.
+Client di berbagai subnet memperoleh IP secara otomatis, mampu melakukan resolve nama domain (forward & reverse), dan mengakses situs HTTPS internal tanpa error sertifikat.
 
 ## 2027-03 | Keamanan dan Layanan Lanjutan
-### Network
-- ACL standard dan extended
-- NAT/PAT
-- HSRP
-- VPN site-to-site (GRE/IPsec)
+### Tujuan
+Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi gateway, serta pengamanan dan layanan tambahan pada server Linux.
 ### Linux
-- nftables: firewall dan port forwarding
-- SSH hardening, backup, dan recovery
-- Samba dan OpenVPN
-- Pengayaan: Mail Server, LDAP, atau HAProxy
+- Firewall host dengan nftables: filtering dan port forwarding
+- SSH hardening, strategi backup, dan prosedur recovery
+- File sharing Samba dan VPN server dengan OpenVPN
+- Pengayaan sesuai kisi-kisi: Mail Server, LDAP, atau reverse proxy HAProxy
+### Network
+- Access Control List (ACL) standard dan extended
+- Konfigurasi NAT statis, dinamis, dan PAT (NAT Overload)
+- Redundansi default gateway dengan HSRP
+- Koneksi antar situs menggunakan VPN site-to-site (GRE/IPsec)
+### Praktik
+- Penerapan aturan ACL & NAT pada router tepi serta firewall nftables + SSH hardening pada server Debian
 ### Output
-Aturan keamanan jaringan dan server berfungsi serta terdokumentasi.
+Seluruh aturan keamanan jaringan dan firewall server berjalan sesuai kebijakan akses, layanan remote aman, dan konfigurasi terdokumentasi.
 
-## 2027-04 | Integrasi dan Mock Competition
-### Network
-- Membangun topologi dari dokumen requirement
-- Integrasi VLAN, routing, ACL, dan NAT
-- Troubleshooting jaringan berbatas waktu
+## 2027-04 | Integrasi Sistem dan Mock Competition
+### Tujuan
+Melatih kemampuan merancang dan mengintegrasikan seluruh komponen Linux dan Network dari nol berdasarkan dokumen studi kasus lomba.
 ### Linux
-- Integrasi DNS, DHCP, Web, dan firewall
-- Otomasi dasar dengan Bash (pengayaan: Ansible)
-- Troubleshooting server berbatas waktu
+- Integrasi menyeluruh layanan DNS, DHCP, Web HTTPS, firewall, dan file sharing
+- Otomasi konfigurasi berulang dengan Bash script (pengayaan: Ansible)
+- Latihan troubleshooting kerusakan server secara terstruktur dan berbatas waktu
+### Network
+- Membangun topologi lengkap dari dokumen requirement tanpa panduan langkah demi langkah
+- Integrasi VLAN, OSPF, ACL, NAT, dan redundansi gateway
+- Latihan troubleshooting konektivitas dan routing berbatas waktu
+### Praktik
+- Simulasi soal integrasi penuh (full-stack network + server) berdurasi 3–4 jam
 ### Output
-Proyek integrasi dan simulasi soal selesai tanpa tutorial.
+Peserta mampu menyelesaikan proyek integrasi end-to-end sesuai requirement soal tanpa membuka tutorial eksternal.
 
-## 2027-05 | Persiapan Akhir dan Lomba
-### Network
-- Review command Cisco penting
-- Simulasi akhir modul jaringan
-- Remedial topik yang masih lemah
+## 2027-05 | Persiapan Akhir dan Simulasi Lomba
+### Tujuan
+Memantapkan kecepatan kerja, akurasi verifikasi, dan strategi pengerjaan soal menjelang pelaksanaan LKS tingkat Kabupaten.
 ### Linux
-- Review service dan file konfigurasi inti
-- Simulasi akhir modul Linux
-- Strategi membaca soal dan manajemen waktu
+- Review cepat struktur direktori konfigurasi inti (/etc/network, bind, nginx/apache, nftables)
+- Simulasi akhir modul Linux Environment
+- Evaluasi kesalahan umum dan checklist verifikasi cepat
+### Network
+- Review command verifikasi dan konfigurasi Cisco IOS penting
+- Simulasi akhir modul Network Infrastructure
+- Remedial khusus pada topik yang masih lambat atau rawan keliru
+### Praktik
+- Tryout final berstandar waktu lomba + audit hasil konfigurasi menggunakan checklist penilaian
 ### Output
-Peserta siap mengikuti LKS tingkat Kabupaten pada jadwal resmi penyelenggara.
+Peserta siap mengikuti seleksi LKS ITNSA tingkat Kabupaten sesuai jadwal resmi penyelenggara.

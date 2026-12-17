@@ -61,10 +61,10 @@ src/
 ```
 
 ## Menambah materi di masa depan
-- Tambahkan konten roadmap di `src/data/roadmap.js`.
-- Buat halaman baru di `src/pages/`, misalnya `Linux.jsx` atau `Network.jsx`.
-- Buat komponen yang bisa dipakai ulang di `src/components/`.
-- Daftarkan route baru di `src/App.jsx`.
+- Ikuti instruksi lengkap di [AGENTS.md](AGENTS.md).
+- Tambahkan sub bab di `src/content/linux/` atau `src/content/network/`.
+- Tambahkan soal latihan di `src/content/labs/`.
+- Ubah roadmap di `src/content/roadmap.md` dan kompetensi di `src/content/kompetensi.md`.
 
 ## Catatan
 - Checklist progres tersimpan di browser/perangkat masing-masing dan belum sinkron antar perangkat.

@@ -4,61 +4,52 @@ Baca file ini dulu sebelum melanjutkan proyek. Perbarui setiap selesai mengerjak
 Terakhir diperbarui: 17 Desember 2026
 
 ## Tentang proyek
-- Website statis untuk pembelajaran lomba ITNSA (LKS SMK).
-- Fokus: 2 modul utama yaitu **Network Infrastructure** dan **Linux Environment**, target Mei 2027.
+- Website statis platform pembelajaran mandiri untuk persiapan lomba LKS SMK bidang ITNSA (*IT Network Systems Administration*).
+- Fokus: 2 jalur utama (**Linux System Administration** dan **Network Systems Administration**) serta area **Latihan**, target persiapan Mei 2027.
 - Stack: React (JSX), Vite, Tailwind v4, React Router (`HashRouter`), `react-markdown` + `remark-gfm`, `lucide-react`.
-- **Semua konten berbasis Markdown (`.md`)**: roadmap, daftar kompetensi, deskripsi modul, dan sub bab materi dibaca dari `src/content/` oleh `src/lib/content.js` (tidak lagi menggunakan `src/data/roadmap.js`).
-- Mendukung **Light Mode & Dark Mode** (tersimpan di `localStorage` kunci `itnsa-theme`, otomatis mendeteksi preferensi OS saat kunjungan pertama).
+- **Semua konten berbasis Markdown (`.md`)**: roadmap, daftar kompetensi, deskripsi/kurikulum modul, sub bab materi, dan soal latihan dibaca dari `src/content/` oleh `src/lib/content.js`.
+- **Tema Light & Dark Mode**: default Light Mode bernuansa warm off-white dokumentasi teknis (`#faf9f6`), dengan tombol toggle ke Dark Mode di navigasi atas (tersimpan di `localStorage` kunci `itnsa-theme`).
 - Belum memakai Git.
 
 ## Struktur penting
-- `src/content/roadmap.md` : data roadmap per bulan (Des 2026 – Mei 2027)
-- `src/content/kompetensi.md` : daftar checklist kompetensi kesiapan lomba
-- `src/content/network/_modul.md` & `src/content/linux/_modul.md` : judul dan ringkasan untuk Modul 1 & Modul 2
-- `src/content/network/` & `src/content/linux/` : file sub bab materi (`.md` atau `.txt`)
-- `src/content/_template.md` : template penulisan sub bab materi baru
-- `src/lib/content.js` : parser `roadmap.md`, `kompetensi.md`, metadata modul, sub bab materi, dan hook `useStored`
-- `src/components/Layout.jsx` : navigasi utama (`Beranda`, `Materi`, `Roadmap`), toggle Light/Dark mode, footer
-- `src/components/RoadmapCard.jsx` : kartu roadmap per bulan beserta tautan otomatis ke sub bab materi yang sesuai bulannya
-- `src/components/ProgressTracker.jsx` : checklist kompetensi dari `kompetensi.md`
-- `src/pages/Home.jsx` : halaman beranda (ringkasan progres, 2 modul beserta pratinjau sub bab, dan fokus bulan berjalan)
-- `src/pages/Materials.jsx` : halaman daftar materi (filter modul + pencarian) dan halaman baca 3 kolom (sidebar sub bab, artikel markdown, TOC kanan, tombol tandai selesai, navigasi sebelumnya/berikutnya)
-- `src/pages/Roadmap.jsx` : halaman roadmap bulanan dengan filter modul dan progress tracker
-- `src/styles.css` & `src/materials.css` : token warna Light/Dark mode dan tata letak dokumentasi belajar
-- `public/images/` : aset gambar/topologi materi (contoh: `topologi-dasar.svg`)
+### Konten Markdown (`src/content/`)
+- `src/content/roadmap.md` : roadmap 6 bulan (`## YYYY-MM | Judul`, `### Tujuan`, `### Linux`, `### Network`, `### Praktik`, `### Output`)
+- `src/content/kompetensi.md` : checklist kompetensi kesiapan lomba (`- id | Deskripsi`)
+- `src/content/linux/_modul.md` & `src/content/network/_modul.md` : metadata modul (`title`, `shortTitle`, `difficulty`, `summary`) dan daftar 12 topik kurikulum utama
+- `src/content/linux/` & `src/content/network/` : file sub bab materi (`.md` / `.txt`) dengan struktur 10 bagian pembelajaran
+- `src/content/_template.md` : template sub bab materi baru
+- `src/content/labs/` : panduan praktikum hands-on (terpisah dari teori) beserta `src/content/labs/_template.md`
 
-## Cara menambah / mengubah konten
+### Data & Logika (`src/lib/`)
+- `src/lib/content.js` : parser `roadmap.md`, `kompetensi.md`, 2 modul beserta kurikulum & sub babnya, daftar `labs`, hook `useStored`, dan tracker aktivitas (`recordActivity`, `getRecentActivity`)
+
+### Komponen Reusable (`src/components/`)
+- `AppLayout.jsx` & `TopNavigation.jsx` : tata letak utama, navigasi (`Beranda`, `Materi`, `Latihan`, `Roadmap`), toggle Light/Dark mode
+- `Breadcrumbs.jsx`, `ProgressIndicator.jsx`, `Checklist.jsx`
+- `LessonCard.jsx`, `ExerciseCard.jsx`, `ModuleNavigation.jsx`, `PreviousNextNavigation.jsx`, `TableOfContents.jsx`
+- `CodeBlock.jsx`, `LearningCallout.jsx` (mendukung `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`, `> [!IMPORTANT]`), `MarkdownRenderer.jsx` (termasuk checklist interaktif di dalam markdown)
+- `RoadmapCard.jsx`, `ProgressTracker.jsx`
+
+### Halaman (`src/pages/`)
+- `Home.jsx` : dasbor belajar (ringkasan progres, lanjutkan belajar/rekomendasi, 2 jalur pembelajaran, strip roadmap 6 bulan, latihan tersedia, dan aktivitas belajar terbaru)
+- `Materials.jsx` : daftar 2 jalur materi (pencarian, filter, peta kurikulum lengkap) dan halaman baca 3 kolom (`ModuleNavigation` | artikel + checklist interaktif | `TableOfContents`)
+- `Labs.jsx` : daftar latihan (terpisah dari materi teori), agenda praktik mendatang dari roadmap, dan halaman detail soal latihan
+- `Roadmap.jsx` : roadmap 6 bulan yang mudah dipindai beserta status progres, tugas praktik, tautan materi/lab terkait, dan checklist kompetensi
+
+### Gaya & Aset
+- `src/styles.css` & `src/materials.css` : design tokens Light/Dark mode, tipografi `Inter` + `JetBrains Mono`, blok kode terminal gelap
+- `public/images/` : aset gambar/topologi (contoh: `topologi-dasar.svg`)
+
+## Cara menambah konten
 ### 1. Menambah sub bab materi
-1. Salin `src/content/_template.md` ke `src/content/network/` (Modul 1) atau `src/content/linux/` (Modul 2).
-2. Beri nama huruf kecil dengan tanda hubung, misalnya `vlan-dan-trunk.md`.
-3. Isi frontmatter di bagian atas:
-   - `title` : judul sub bab
-   - `month` : bulan roadmap, format `YYYY-MM` (`2026-12` sampai `2027-05`)
-   - `order` : urutan dalam bulan tersebut (angka)
-   - `summary` : ringkasan satu kalimat
-4. Kode/perintah: apit dengan tiga backtick dan nama bahasa (`bash`, `text`).
-5. Gambar: simpan di `public/images/`, panggil dengan `![keterangan](images/nama.png)`.
-6. Simpan sebagai UTF-8. Sub bab otomatis muncul di Beranda, halaman Materi (berurutan berdasarkan `month` lalu `order`), dan tertaut di bulan yang sama pada halaman Roadmap.
+1. Salin `src/content/_template.md` ke `src/content/linux/` atau `src/content/network/`.
+2. Beri nama huruf kecil dengan tanda hubung (mis. `vlan-dan-trunk.md`).
+3. Isi frontmatter (`title`, `month`, `order`, `difficulty`, `duration`, `prerequisites`, `summary`) dan ikuti 10 bagian struktur pembelajaran.
+4. Simpan sebagai UTF-8. Sub bab otomatis tampil di Beranda, Materi, dan tertaut pada bulan terkait di Roadmap.
 
-### 2. Mengubah roadmap
-Edit `src/content/roadmap.md` dengan format:
-```markdown
-## YYYY-MM | Judul Bulan
-### Network
-- Topik 1
-### Linux
-- Topik 1
-### Output
-Ringkasan target output bulan ini.
-```
-
-### 3. Mengubah checklist kompetensi
-Edit `src/content/kompetensi.md` dengan format:
-```markdown
-- id-unik | Deskripsi kompetensi
-```
-
-Setelah perubahan konten, website perlu di-build (`npm run build`) dan di-deploy ulang jika di-hosting online.
+### 2. Menambah latihan
+1. Salin `src/content/labs/_template.md` ke `src/content/labs/` (mis. `lab-03-vlan-intervlan.md`).
+2. Isi frontmatter (`title`, `track`, `month`, `order`, `difficulty`, `duration`, `tools`, `summary`) dan gunakan format soal tanpa langkah konfigurasi.
 
 ## Menjalankan
 - `npm install`
@@ -67,44 +58,49 @@ Setelah perubahan konten, website perlu di-build (`npm run build`) dan di-deploy
 - `npm run deploy` (GitHub Pages)
 
 ## Sudah dikerjakan
-- [x] Migrasi penuh roadmap (`src/content/roadmap.md`) dan checklist kompetensi (`src/content/kompetensi.md`) ke format Markdown, serta menghapus `src/data/roadmap.js` dan `src/lib/materials.js`
-- [x] Pembagian materi langsung menjadi 2 modul (`Modul 1: Network Infrastructure` & `Modul 2: Linux Environment`) dengan daftar sub bab bernomor per modul
-- [x] Perbaikan pengurutan sub bab materi di `src/lib/content.js` berdasarkan `month` lalu `order`
-- [x] Desain ulang UI menjadi gaya dokumentasi belajar yang bersih dan nyaman dibaca (menghapus elemen dekoratif berlebih / AI slop)
-- [x] Implementasi Dark Mode dan Light Mode (`Layout.jsx`, `index.html`, `styles.css`, `materials.css`) dengan persistensi `localStorage` (`itnsa-theme`) dan deteksi preferensi sistem
-- [x] Pencarian materi dan filter modul di halaman `/materi` (`MaterialList`)
-- [x] Halaman baca sub bab (`MaterialDetail`) 3 kolom: sidebar daftar sub bab + switch antar modul (dengan drawer di layar kecil), blok kode dengan label bahasa dan tombol salin, tombol tandai selesai (`itnsa-done-lessons`), navigasi sebelumnya/berikutnya, serta TOC ("Di halaman ini")
-- [x] Integrasi tautan sub bab materi langsung ke kartu bulan di halaman Roadmap (`RoadmapCard.jsx`)
-- [x] 2 materi awal (Desember): subnetting + Cisco dasar (`dasar-ip-subnetting-cisco.md`) dan Debian IP statis + SSH (`instalasi-dan-ip-statis-debian.md`)
-- [x] Verifikasi `npm run build` berhasil tanpa error
+- [x] Migrasi penuh roadmap (`roadmap.md`) dan checklist kompetensi (`kompetensi.md`) ke Markdown
+- [x] Redesain platform berorientasi belajar (tanpa dekorasi AI slop): tipografi `Inter` + `JetBrains Mono`, warna latar warm off-white, aksen biru/cyan tenang, aksen lime halus untuk status selesai, serta toggle Light/Dark mode
+- [x] Dasbor Belajar (`Home.jsx`) dengan ringkasan progres, panel *Lanjutkan Belajar*, ringkasan 2 jalur pembelajaran, strip roadmap 6 bulan, pratinjau lab, dan aktivitas belajar terbaru (`LocalStorage`)
+- [x] Sistem komponen reusable (`AppLayout`, `TopNavigation`, `Breadcrumbs`, `ProgressIndicator`, `LessonCard`, `ExerciseCard`, `ModuleNavigation`, `CodeBlock`, `LearningCallout`, `Checklist`, `PreviousNextNavigation`, `TableOfContents`, `MarkdownRenderer`)
+- [x] Pembaruan 2 materi awal Desember mengikuti struktur 10 bagian + checklist interaktif (`instalasi-dan-ip-statis-debian.md`, `dasar-ip-subnetting-cisco.md`)
+- [x] Penambahan area khusus **Latihan** (`/lab` dan `/lab/:slug`) dengan 2 soal awal (`lab-01-setup-dasar-debian-ssh.md`, `lab-02-subnetting-dan-ssh-cisco.md`)
+- [x] Roadmap 6 bulan (`Roadmap.jsx` & `RoadmapCard.jsx`) menampilkan tujuan, topik Linux & Network, tugas praktik, tautan materi/lab, status progres, dan kompetensi yang diharapkan
+- [x] Verifikasi `npm run build` dan preview server berhasil
 
 ## Belum dikerjakan
 ### Penulisan Materi Sub Bab
-**Modul 1: Network Infrastructure (`src/content/network/`)**
+**Linux System Administration (`src/content/linux/`)**
+- [ ] Des 2026: Instalasi Debian Server di VM, perintah CLI/filesystem/APT, user/group/permission
+- [ ] Jan 2027: Process & `systemd`/`journalctl`, storage/partisi/`fstab`, RAID & LVM, cron & Bash scripting dasar
+- [ ] Feb 2027: BIND9 (forward & reverse DNS), DHCP Server, Apache/Nginx & Virtual Host, HTTPS CA internal (OpenSSL)
+- [ ] Mar 2027: `nftables` firewall & port forwarding, SSH hardening/backup/recovery, Samba, OpenVPN, pengayaan (Mail/LDAP/HAProxy)
+- [ ] Apr – Mei 2027: Integrasi layanan server, otomasi Bash, troubleshooting & simulasi akhir
+
+**Network Systems Administration (`src/content/network/`)**
 - [ ] Des 2026: Model OSI/TCP-IP, media jaringan, dan VLSM
-- [ ] Jan 2027: VLAN, access port, trunk, inter-VLAN routing (router-on-a-stick & SVI), STP/RSTP, EtherChannel, port security
+- [ ] Jan 2027: VLAN, access port, trunk 802.1Q, inter-VLAN routing, STP/RSTP, EtherChannel, port security
 - [ ] Feb 2027: Static & default route, OSPF single-area, DHCP router & relay, IPv6 addressing & static routing
 - [ ] Mar 2027: ACL standard & extended, NAT/PAT, HSRP, VPN site-to-site (GRE/IPsec)
 - [ ] Apr – Mei 2027: Topologi integrasi, troubleshooting berbatas waktu, review command Cisco & mock test
 
-**Modul 2: Linux Environment (`src/content/linux/`)**
-- [ ] Des 2026: Instalasi Debian Server di VM, perintah CLI/filesystem/APT, user/group/permission
-- [ ] Jan 2027: Process, `systemd` & `journalctl`, storage/partisi/mount/`fstab`, RAID & LVM dasar, cron & Bash scripting dasar
-- [ ] Feb 2027: BIND9 (forward & reverse DNS), DHCP Server, Apache/Nginx & Virtual Host, HTTPS dengan CA internal (OpenSSL)
-- [ ] Mar 2027: `nftables` (firewall & port forwarding), SSH hardening/backup/recovery, Samba, OpenVPN, pengayaan (Mail/LDAP/HAProxy)
-- [ ] Apr – Mei 2027: Integrasi layanan server, otomasi Bash (pengayaan Ansible), troubleshooting server & simulasi akhir
+### Penulisan Latihan (`src/content/labs/`)
+- [ ] Lab Januari 2027: Multi-VLAN + Inter-VLAN Routing + STP/EtherChannel, serta Storage/LVM & Backup Cron di Debian
+- [ ] Lab Februari 2027: Integrasi OSPF + BIND9 DNS + DHCP + Web HTTPS
+- [ ] Lab Maret 2027: ACL/NAT/HSRP + `nftables` & SSH Hardening
+- [ ] Lab April – Mei 2027: Mock Competition berbatas waktu (integrasi penuh Linux & Network)
 
-### Fitur & Pengecekan Teknis
-- [ ] Pengecekan visual langsung di browser desktop dan HP lewat `npm run dev` (uji kontras Light/Dark mode, drawer mobile di `/materi`, dan semua tautan)
-- [ ] Uji coba seluruh materi dan perintah pada lab nyata (Debian & Cisco/GNS3/Packet Tracer)
-- [ ] Verifikasi kesesuaian roadmap dengan kisi-kisi resmi LKS ITNSA 2027 saat dirilis
-- [ ] Penambahan gambar topologi untuk sub bab lanjutan di `public/images/`
-- [ ] Mengunci versi dependency di `package.json` (saat ini beberapa masih `"latest"`) agar build jangka panjang stabil
-- [ ] Inisialisasi Git dan deploy ke GitHub Pages (`npm run deploy`)
+### Pengecekan Teknis & Deployment
+- [ ] Uji tampilan langsung di browser desktop dan mobile dengan `npm run dev` (Light/Dark mode, drawer mobile, semua rute)
+- [ ] Uji seluruh perintah konfigurasi pada lab nyata (Debian 12 & Cisco/GNS3/Packet Tracer)
+- [ ] Sinkronisasi roadmap dengan kisi-kisi resmi LKS ITNSA 2027 saat dirilis
+- [ ] Mengunci versi dependency di `package.json`, inisialisasi Git, dan deploy ke GitHub Pages (`npm run deploy`)
 
 ## Catatan teknis
-- Kunci `localStorage` yang digunakan aplikasi:
-  - `itnsa-theme` : preferensi tema (`light` atau `dark`)
-  - `itnsa-done-lessons` : daftar slug sub bab materi yang ditandai selesai (format `["network/dasar-ip-subnetting-cisco", ...]`)
-  - `itsna-training-progress-v1` : daftar `id` kompetensi dari `kompetensi.md` yang dicentang di Roadmap
-- Nama package dan base path di `vite.config.js` memakai `/itsna-training-hub/` (huruf terbalik dari ITNSA). Jika nama repository GitHub diganti, samakan `base` di `vite.config.js`.
+- Kunci `localStorage` yang dipakai aplikasi:
+  - `itnsa-theme` : `'light'` atau `'dark'`
+  - `itnsa-done-lessons` : array ID sub bab selesai (`["linux/instalasi-dan-ip-statis-debian", ...]`)
+  - `itnsa-done-labs` : array slug lab lulus (`["lab-01-setup-dasar-debian-ssh", ...]`)
+  - `itnsa-lesson-checks-<module>/<slug>` & `itnsa-lab-checks-<slug>` : checklist interaktif di dalam markdown
+  - `itsna-training-progress-v1` : checklist kompetensi di halaman Roadmap
+  - `itnsa-recent-activity` : maksimal 6 aktivitas belajar terakhir
+- `vite.config.js` memakai `base: '/learning-itnsa/'`. Jika nama repository GitHub diubah, sesuaikan nilai `base`.

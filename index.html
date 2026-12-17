@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,16 +9,15 @@
       (function () {
         try {
           var saved = localStorage.getItem('itnsa-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+          var theme = saved === 'dark' ? 'dark' : 'light';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
         }
       })();
     </script>
-    <script type="module" crossorigin src="/learning-itnsa/assets/index-BrmQ8cdP.js"></script>
-    <link rel="stylesheet" crossorigin href="/learning-itnsa/assets/index-Czj5U8wD.css">
+    <script type="module" crossorigin src="/learning-itnsa/assets/index-CZAwIixP.js"></script>
+    <link rel="stylesheet" crossorigin href="/learning-itnsa/assets/index-D9s6c1Kx.css">
   </head>
   <body>
     <div id="root"></div>

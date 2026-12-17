@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="sans-serif" font-size="14" text-anchor="middle">
+  <rect width="640" height="260" fill="#111c2e"/>
+  <path d="M320 75 V115 M290 140 L150 195 M350 140 L490 195" stroke="#69a8ff" stroke-width="2" fill="none"/>
+  <g fill="#203654" stroke="#67e8df">
+    <rect x="260" y="25" width="120" height="50" rx="8"/>
+    <rect x="260" y="115" width="120" height="50" rx="8"/>
+    <rect x="70" y="190" width="160" height="50" rx="8"/>
+    <rect x="410" y="190" width="160" height="50" rx="8"/>
+  </g>
+  <g fill="#edf4ff">
+    <text x="320" y="47">R1</text><text x="320" y="65">192.168.10.1/26</text>
+    <text x="320" y="146">SW1</text>
+    <text x="150" y="212">Debian Server</text><text x="150" y="230">192.168.10.10/26</text>
+    <text x="490" y="212">PC Client</text><text x="490" y="230">192.168.10.20/26</text>
+  </g>
+</svg>

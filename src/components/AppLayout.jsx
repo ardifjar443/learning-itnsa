@@ -9,7 +9,7 @@ export default function AppLayout({ children }) {
       <footer className="footer">
         <div className="shell footer-inner">
           <span>
-            <strong>ITNSA Training Hub</strong> · Panduan Belajar Mandiri LKS SMK
+            <strong>SMKN 1 Garut</strong> · Panduan Belajar Mandiri LKS ITNSA
           </span>
           <div className="footer-links">
             <Link to="/materi">Materi</Link>

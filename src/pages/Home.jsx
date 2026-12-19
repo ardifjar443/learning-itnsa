@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Calendar, Check, Clock, GitBranch, History, Network, Terminal, Wrench } from 'lucide-react'
+import { ArrowRight, Calendar, Check, Clock, GitBranch, History, Network, Terminal, Wrench } from 'lucide-react'
 import ExerciseCard from '../components/ExerciseCard'
 import ProgressIndicator from '../components/ProgressIndicator'
 import {
@@ -39,108 +39,100 @@ export default function Home() {
   const finishedLabsCount = labs.filter((l) => doneLabs.includes(l.slug)).length
   const finishedCompCount = competencies.filter((c) => doneCompetencies.includes(c.id)).length
 
-  // Rekomendasi sub bab berikutnya yang belum selesai
-  const nextLesson = allLessons.find((l) => !doneLessons.includes(`${l.module}/${l.slug}`)) || allLessons[0]
-  const nextLessonModule = nextLesson ? modules.find((m) => m.id === nextLesson.module) : null
   const nextLab = labs.find((l) => !doneLabs.includes(l.slug)) || labs[0]
-
-  // Hitung sisa bulan menuju target Mei 2027
-  const targetDate = new Date(2027, 4, 1)
-  const monthsRemaining = Math.max(
-    0,
-    (targetDate.getFullYear() - now.getFullYear()) * 12 + (targetDate.getMonth() - now.getMonth()),
-  )
 
   const recentActivity = getRecentActivity()
 
   return (
     <div className="shell page">
-      {/* Compact Welcome Header */}
       <section className="dashboard-header">
         <div className="dashboard-header-main">
-          <span className="eyebrow">
-            Persiapan LKS SMK ITNSA · Target Mei 2027 ({monthsRemaining} bulan tersisa)
-          </span>
-          <h1>Dasbor Belajar ITNSA</h1>
+          <span className="eyebrow">Persiapan LKS ITNSA · Target Kabupaten Mei 2027</span>
+          <h1>Persiapan LKS ITNSA 2027</h1>
           <p className="lead">
-            Kuasai dua modul inti Linux dan Network untuk tingkat Kabupaten, lalu lanjutkan pengantar Troubleshooting dan DevOps untuk tingkat Provinsi.
+            Kuasai Linux dan Network untuk Kabupaten, lalu lanjutkan pengantar Troubleshooting dan DevOps di Provinsi.
           </p>
         </div>
 
+        {currentMonth && (
+          <div className="card roadmap-focus-card">
+            <div className="roadmap-focus-top">
+              <span className="roadmap-focus-kicker">Roadmap berjalan</span>
+              <span className="roadmap-focus-level">{currentMonth.tingkat}</span>
+            </div>
+            <div className="roadmap-focus-content">
+              <span className="roadmap-focus-period">
+                <Calendar size={14} aria-hidden="true" />
+                {monthName(currentMonth.id)}
+              </span>
+              <h2>{currentMonth.title}</h2>
+              <p>{currentMonth.tujuan}</p>
+            </div>
+            <div className="roadmap-focus-bottom">
+              <div className="roadmap-focus-position">
+                <span>Bulan {currentMonthIndex + 1} dari {roadmap.length}</span>
+                <div className="roadmap-focus-track" aria-hidden="true">
+                  <span style={{ width: `${((currentMonthIndex + 1) / roadmap.length) * 100}%` }} />
+                </div>
+              </div>
+              <Link className="btn primary roadmap-focus-action" to="/roadmap">
+                Lihat roadmap
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        )}
+
         <div className="summary-strip" aria-label="Ringkasan progres belajar">
           <div className="summary-item">
-            <span className="summary-label">Materi Sub Bab</span>
+            <span className="summary-label">Materi selesai</span>
             <strong>{finishedLessonsCount} / {allLessons.length}</strong>
             <small className="muted">sub bab selesai</small>
           </div>
           <div className="summary-item">
-            <span className="summary-label">Latihan</span>
+            <span className="summary-label">Latihan lulus</span>
             <strong>{finishedLabsCount} / {labs.length}</strong>
             <small className="muted">lab lulus uji</small>
           </div>
           <div className="summary-item">
-            <span className="summary-label">Kompetensi Lomba</span>
+            <span className="summary-label">Kompetensi</span>
             <strong>{finishedCompCount} / {competencies.length}</strong>
             <small className="muted">kompetensi siap</small>
           </div>
           <div className="summary-item">
-            <span className="summary-label">Fase Saat Ini</span>
-            <strong>{currentMonth ? currentMonth.phase : '-'}</strong>
-            <small className="muted">{currentMonth ? monthName(currentMonth.id) : ''}</small>
+            <span className="summary-label">Tahap saat ini</span>
+            <strong>{currentMonth ? currentMonth.tingkat : '-'}</strong>
+            <small className="muted">{currentMonth ? `${monthName(currentMonth.id)} · ${currentMonth.phase}` : ''}</small>
           </div>
         </div>
       </section>
 
-      {/* Continue Learning & Recommended Next Step */}
-      <section className="section-block" aria-labelledby="continue-heading">
-        <div className="continue-grid">
-          {nextLesson && nextLessonModule && (
-            <div className="card continue-card">
-              <div className="continue-card-top">
-                <span className="eyebrow">
-                  {finishedLessonsCount > 0 ? 'Lanjutkan Belajar' : 'Mulai Dari Sini · Rekomendasi'}
-                </span>
-                <span className={`module-badge module-badge-${nextLessonModule.id}`}>
-                  {nextLessonModule.title}
-                </span>
-              </div>
-              <h2 id="continue-heading">{nextLesson.title}</h2>
-              <p className="muted">{nextLesson.summary}</p>
-              <div className="continue-meta">
-                <span className="meta-chip"><Clock size={13} aria-hidden="true" /> {nextLesson.duration}</span>
-                <span className="meta-chip">{nextLesson.difficulty}</span>
-                <span className="month-pill">{monthName(nextLesson.month)}</span>
-              </div>
-              <div className="continue-actions">
-                <Link className="btn primary" to={`/materi/${nextLesson.module}/${nextLesson.slug}`}>
-                  <BookOpen size={15} aria-hidden="true" />
-                  {finishedLessonsCount > 0 ? 'Lanjutkan materi' : 'Mulai pelajari'}
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link className="btn secondary" to="/materi">
-                  Lihat semua modul
-                </Link>
-              </div>
-            </div>
-          )}
-
-          {nextLab && (
-            <div className="card next-lab-card">
-              <span className="eyebrow">Latihan Terdekat</span>
-              <h3>{nextLab.title}</h3>
-              <p className="muted">{nextLab.summary}</p>
-              <div className="continue-meta">
-                <span className="meta-chip"><Clock size={13} aria-hidden="true" /> {nextLab.duration}</span>
-                <span className="meta-chip">{nextLab.difficulty}</span>
-              </div>
-              <div className="continue-actions">
-                <Link className="btn secondary" to={`/lab/${nextLab.slug}`}>
-                  <Wrench size={15} aria-hidden="true" /> Kerjakan soal lab
-                </Link>
-              </div>
-            </div>
-          )}
+      <section className="section-block next-lab-section" aria-labelledby="next-lab-heading">
+        <div className="section-top">
+          <div>
+            <h2 id="next-lab-heading">Latihan terdekat</h2>
+            <p className="muted">Uji materi yang sedang dipelajari dengan praktik terarah.</p>
+          </div>
+          <Link className="text-link" to="/lab">
+            Semua latihan <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
+        {nextLab && (
+          <div className="card next-lab-card">
+            <span className="eyebrow">Rekomendasi berikutnya</span>
+            <h3>{nextLab.title}</h3>
+            <p className="muted">{nextLab.summary}</p>
+            <div className="continue-meta">
+              <span className="meta-chip"><Clock size={13} aria-hidden="true" /> {nextLab.duration}</span>
+              <span className="meta-chip">{nextLab.difficulty}</span>
+            </div>
+            <div className="continue-actions">
+              <Link className="btn secondary" to={`/lab/${nextLab.slug}`}>
+                <Wrench size={15} aria-hidden="true" /> Kerjakan latihan
+              </Link>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Two Primary Learning Tracks */}
@@ -159,7 +151,9 @@ export default function Home() {
           {orderedModules.map((mod) => {
             const Icon = moduleIcons[mod.id] || Terminal
             const finished = mod.lessons.filter((l) => doneLessons.includes(`${mod.id}/${l.slug}`)).length
-            const next = mod.lessons.find((l) => !doneLessons.includes(`${mod.id}/${l.slug}`)) || mod.lessons[0]
+            const remaining = mod.lessons.filter((l) => !doneLessons.includes(`${mod.id}/${l.slug}`))
+            const previewLessons = remaining.length > 0 ? remaining.slice(0, 3) : mod.lessons.slice(0, 3)
+            const next = remaining[0] || mod.lessons[0]
 
             return (
               <section className="card module-card" key={mod.id}>
@@ -182,7 +176,8 @@ export default function Home() {
 
                 {mod.lessons.length > 0 && (
                   <ol className="lesson-preview-list">
-                    {mod.lessons.map((l, i) => {
+                    {previewLessons.map((l) => {
+                      const i = mod.lessons.findIndex((lesson) => lesson.slug === l.slug)
                       const isDone = doneLessons.includes(`${mod.id}/${l.slug}`)
                       return (
                         <li key={l.slug}>
@@ -195,6 +190,12 @@ export default function Home() {
                       )
                     })}
                   </ol>
+                )}
+                {mod.lessons.length > previewLessons.length && (
+                  <Link className="module-more-link" to="/materi">
+                    Lihat semua {mod.lessons.length} materi
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
                 )}
 
                 <div className="module-card-foot">
@@ -237,8 +238,10 @@ export default function Home() {
                   </span>
                   {isCurrent && <span className="current-pill">Aktif</span>}
                 </div>
-                <strong>{m.title}</strong>
-                <small className="muted">{m.tingkat ? `Tahap ${m.tingkat} · ` : ''}{m.phase}</small>
+                <span className="roadmap-step-info">
+                  <strong>{m.title}</strong>
+                  <small className="muted">{m.tingkat ? `Tahap ${m.tingkat} · ` : ''}{m.phase}</small>
+                </span>
               </Link>
             )
           })}

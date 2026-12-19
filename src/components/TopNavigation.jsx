@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { BookOpen, Menu, Moon, Sun, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 
 function getInitialTheme() {
   if (typeof document !== 'undefined') {
@@ -27,11 +27,11 @@ export default function TopNavigation() {
       <div className="shell nav">
         <Link className="brand" to="/" onClick={close}>
           <span className="brand-mark" aria-hidden="true">
-            <BookOpen size={17} />
+            <img src={`${import.meta.env.BASE_URL}images/smk1logo.png`} alt="" />
           </span>
           <span className="brand-text">
-            <strong>ITNSA Training Hub</strong>
-            <small>LKS SMK · Network &amp; Linux</small>
+            <strong>SMKN 1 Garut</strong>
+            <small>ITNSA Training Hub</small>
           </span>
         </Link>
 

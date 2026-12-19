@@ -6,10 +6,9 @@ export default function RoadmapCard({ item, filter = 'all', isCurrent = false })
   const [doneLessons] = useStored('itnsa-done-lessons', [])
   const [doneLabs] = useStored('itnsa-done-labs', [])
 
-  // Tampilkan modul sesuai urutan yang diminta: Linux & Network
-  const visibleModules = ['linux', 'network']
-    .map((id) => modules.find((m) => m.id === id))
-    .filter((m) => m && (filter === 'all' || filter === m.id))
+  const visibleModules = modules
+    .filter((m) => filter === 'all' || filter === m.id)
+    .filter((m) => (item[m.id] || []).length > 0 || m.lessons.some((l) => l.month === item.id))
 
   const monthLessons = visibleModules.flatMap((m) => m.lessons.filter((l) => l.month === item.id))
   const monthLabs = labs.filter((l) => l.month === item.id && (filter === 'all' || filter === l.track))
@@ -37,7 +36,7 @@ export default function RoadmapCard({ item, filter = 'all', isCurrent = false })
     <article className={`card roadmap-month-card ${isCurrent ? 'is-current' : ''}`}>
       <div className="roadmap-month-head">
         <div>
-          <span className="month-index">{item.phase} · {monthName(item.id)}</span>
+          <span className="month-index">{item.tingkat && `Tahap ${item.tingkat} · `}{item.phase} · {monthName(item.id)}</span>
           <h3>{item.title}</h3>
         </div>
         <span className={`roadmap-status ${statusClass}`}>{statusText}</span>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, Clock, List, Network, Search, Terminal } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Clock, GitBranch, List, Network, Search, Terminal, Wrench } from 'lucide-react'
 import Breadcrumbs from '../components/Breadcrumbs'
 import LessonCard from '../components/LessonCard'
 import MarkdownRenderer from '../components/MarkdownRenderer'
@@ -13,6 +13,8 @@ import { modules, monthName, recordActivity, useStored } from '../lib/content'
 const moduleIcons = {
   linux: Terminal,
   network: Network,
+  troubleshooting: Wrench,
+  devops: GitBranch,
 }
 
 export function MaterialList() {
@@ -24,9 +26,7 @@ export function MaterialList() {
   const q = query.trim().toLowerCase()
 
   const orderedModules = useMemo(() => {
-    return ['linux', 'network']
-      .map((id) => modules.find((m) => m.id === id))
-      .filter(Boolean)
+    return modules
       .filter((m) => filter === 'all' || filter === m.id)
       .map((mod) => {
         const modNumber = modules.findIndex((m) => m.id === mod.id) + 1
@@ -51,10 +51,10 @@ export function MaterialList() {
       <Breadcrumbs items={[{ label: 'Beranda', to: '/' }, { label: 'Materi' }]} />
 
       <div className="page-header">
-        <span className="eyebrow">Kurikulum Belajar · 2 Modul Inti</span>
+        <span className="eyebrow">Kurikulum Belajar · Kabupaten dan Provinsi</span>
         <h1>Materi Pembelajaran</h1>
         <p className="lead">
-          Pilih jalur pembelajaran Linux atau Network. Setiap sub bab dilengkapi tujuan belajar, konsep dasar, contoh perintah, troubleshooting, dan checklist pengetahuan.
+          Materi Kabupaten berfokus pada Linux dan Network. Modul Troubleshooting dan DevOps menjadi pengantar tambahan untuk tahap Provinsi.
         </p>
       </div>
 
@@ -67,9 +67,7 @@ export function MaterialList() {
           >
             Semua Modul
           </button>
-          {['linux', 'network'].map((id) => {
-            const mod = modules.find((m) => m.id === id)
-            if (!mod) return null
+          {modules.map((mod) => {
             return (
               <button
                 type="button"
@@ -242,7 +240,7 @@ export function MaterialDetail() {
   const isDone = done.includes(id)
   const prev = mod.lessons[index - 1]
   const next = mod.lessons[index + 1]
-  const otherMod = modules.find((m) => m.id !== track)
+  const nextModule = modules.slice(modIndex + 1).find((m) => m.lessons.length > 0)
 
   function handleCompleteToggle() {
     toggle(id)
@@ -263,11 +261,11 @@ export function MaterialDetail() {
 
   const nextNav = next
     ? { to: `/materi/${track}/${next.slug}`, title: next.title, kicker: 'Sub bab berikutnya' }
-    : otherMod && otherMod.lessons.length > 0
+    : nextModule
       ? {
-          to: `/materi/${otherMod.id}/${otherMod.lessons[0].slug}`,
-          title: otherMod.lessons[0].title,
-          kicker: `Lanjut ke ${otherMod.title}`,
+          to: `/materi/${nextModule.id}/${nextModule.lessons[0].slug}`,
+          title: nextModule.lessons[0].title,
+          kicker: `Lanjut ke ${nextModule.title}`,
         }
       : null
 

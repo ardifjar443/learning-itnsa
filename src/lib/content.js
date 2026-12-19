@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 
 const roadmapFile = import.meta.glob('../content/roadmap.md', { eager: true, query: '?raw', import: 'default' })
 const competencyFile = import.meta.glob('../content/kompetensi.md', { eager: true, query: '?raw', import: 'default' })
-const moduleFiles = import.meta.glob('../content/{network,linux}/*.{md,txt}', { eager: true, query: '?raw', import: 'default' })
+const moduleFiles = import.meta.glob('../content/{linux,network,troubleshooting,devops}/*.{md,txt}', { eager: true, query: '?raw', import: 'default' })
 const labFiles = import.meta.glob('../content/labs/*.{md,txt}', { eager: true, query: '?raw', import: 'default' })
 
 const clean = (raw) => raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n')
@@ -26,7 +26,7 @@ const entries = Object.entries(moduleFiles).map(([path, raw]) => {
   return { module, slug: file.replace(/\.(md|txt)$/, ''), ...parse(raw) }
 })
 
-export const modules = ['network', 'linux'].map((id) => {
+export const modules = ['linux', 'network', 'troubleshooting', 'devops'].map((id) => {
   const info = entries.find((e) => e.module === id && e.slug === '_modul')
   const syllabus = (info?.body || '')
     .split('\n')
@@ -88,7 +88,7 @@ export const monthName = (id) => {
   return monthNames[Number(month) - 1] ? `${monthNames[Number(month) - 1]} ${year}` : 'Tanpa jadwal'
 }
 
-// Format roadmap.md: "## YYYY-MM | Judul", lalu ### Tujuan, ### Linux, ### Network, ### Praktik, ### Output.
+// Format roadmap.md: "## YYYY-MM | Judul", dengan bagian tingkat, level, topik modul, praktik, dan output.
 export const roadmap = stripComments(Object.values(roadmapFile)[0] || '')
   .split(/^## /m)
   .slice(1)
@@ -99,18 +99,26 @@ export const roadmap = stripComments(Object.values(roadmapFile)[0] || '')
       id,
       phase: `Bulan ${index + 1}`,
       title,
+      tingkat: '',
+      level: '',
       tujuan: '',
       linux: [],
       network: [],
+      troubleshooting: [],
+      devops: [],
       praktik: [],
       output: '',
     }
     for (const part of parts) {
       const [name, ...lines] = part.split('\n')
       const key = name.trim().toLowerCase()
-      if (key === 'output' || key === 'tujuan') {
+      if (key === 'tingkat') {
+        month.tingkat = lines.map((l) => l.trim()).filter(Boolean).join(' ')
+      } else if (key === 'level') {
+        month.level = lines.map((l) => l.trim()).filter(Boolean).join(' ')
+      } else if (key === 'output' || key === 'tujuan') {
         month[key] = lines.map((l) => l.trim()).filter(Boolean).join(' ')
-      } else if (key === 'network' || key === 'linux' || key === 'praktik') {
+      } else if (key === 'network' || key === 'linux' || key === 'troubleshooting' || key === 'devops' || key === 'praktik') {
         month[key] = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2).trim())
       }
     }

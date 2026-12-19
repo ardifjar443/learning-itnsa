@@ -4,7 +4,7 @@ Dokumen ini dipakai oleh AI agent atau kontributor saat menambah atau mengubah m
 
 ## Sumber Kebenaran Konten
 
-- Materi ada di `src/content/linux/` dan `src/content/network/`.
+- Materi inti ada di `src/content/linux/` dan `src/content/network/`; materi tambahan Provinsi ada di `src/content/troubleshooting/` dan `src/content/devops/`.
 - Soal latihan ada di `src/content/labs/`.
 - Roadmap ada di `src/content/roadmap.md`.
 - Kompetensi ada di `src/content/kompetensi.md`.
@@ -17,7 +17,7 @@ Jangan menambahkan konten langsung ke komponen React saat konten dapat dikelola 
 ## Menambah Materi atau Sub Bab
 
 1. Salin `src/content/_template.md`.
-2. Simpan ke `src/content/linux/` atau `src/content/network/` dengan nama file huruf kecil dan pemisah `-`.
+2. Simpan ke folder modul yang sesuai di `src/content/` dengan nama file huruf kecil dan pemisah `-`.
 3. Isi frontmatter: `title`, `month`, `order`, `difficulty`, `duration`, `prerequisites`, dan `summary`.
 4. Pertahankan struktur pembelajaran yang ada pada template.
 5. Pastikan seluruh perintah dan contoh sesuai lingkungan Debian/Cisco yang dipakai aplikasi.
@@ -42,11 +42,10 @@ Jangan menambahkan konten langsung ke komponen React saat konten dapat dikelola 
 
 ## Menambah atau Mengubah Modul
 
-- Modul Linux didefinisikan oleh `src/content/linux/_modul.md`.
-- Modul Network didefinisikan oleh `src/content/network/_modul.md`.
+- Modul Linux, Network, Troubleshooting, dan DevOps masing-masing didefinisikan oleh file `_modul.md` di foldernya.
 - Frontmatter wajib minimal berisi `title`, `shortTitle`, `difficulty`, dan `summary`.
 - Daftar kurikulum modul ditulis sebagai daftar Markdown `- Nama topik`.
-- Jika menambah modul baru, juga tambahkan folder dan parser modulnya di `src/lib/content.js`.
+- Jika menambah modul baru, daftarkan foldernya pada glob dan urutan modul di `src/lib/content.js`.
 
 ## Mengubah Roadmap
 
@@ -54,6 +53,12 @@ Roadmap memakai format:
 
 ```markdown
 ## 2027-01 | Judul Bulan
+
+### Tingkat
+Kabupaten
+
+### Level
+Pemula
 
 ### Tujuan
 Tulis tujuan fase dalam satu paragraf.
@@ -64,6 +69,12 @@ Tulis tujuan fase dalam satu paragraf.
 ### Network
 - Topik Network
 
+### Troubleshooting
+- Topik Troubleshooting, bila masuk tahap Provinsi
+
+### DevOps
+- Topik DevOps, bila masuk tahap Provinsi
+
 ### Praktik
 - Tugas latihan
 
@@ -71,7 +82,7 @@ Tulis tujuan fase dalam satu paragraf.
 Tuliskan output yang diharapkan pada akhir bulan.
 ```
 
-Urutan bulan ditentukan oleh urutan blok di file. Tautan latihan dan materi pada roadmap hanya akan terbentuk bila slug, bulan, dan track sudah cocok dengan data konten.
+Urutan bulan ditentukan oleh urutan blok di file. `Tingkat` membedakan Kabupaten dan Provinsi, sedangkan `Level` mengatur warna node pada peta visual. Tautan materi hanya muncul jika modul memiliki sub bab dengan bulan yang sama.
 
 ## Mengubah Kompetensi
 

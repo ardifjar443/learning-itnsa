@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Calendar, Check, Clock, History, Network, Terminal, Wrench } from 'lucide-react'
+import { ArrowRight, BookOpen, Calendar, Check, Clock, GitBranch, History, Network, Terminal, Wrench } from 'lucide-react'
 import ExerciseCard from '../components/ExerciseCard'
 import ProgressIndicator from '../components/ProgressIndicator'
 import {
@@ -16,6 +16,8 @@ import {
 const moduleIcons = {
   linux: Terminal,
   network: Network,
+  troubleshooting: Wrench,
+  devops: GitBranch,
 }
 
 export default function Home() {
@@ -32,7 +34,7 @@ export default function Home() {
     .map((id) => modules.find((m) => m.id === id))
     .filter(Boolean)
 
-  const allLessons = orderedModules.flatMap((m) => m.lessons)
+  const allLessons = modules.flatMap((m) => m.lessons)
   const finishedLessonsCount = allLessons.filter((l) => doneLessons.includes(`${l.module}/${l.slug}`)).length
   const finishedLabsCount = labs.filter((l) => doneLabs.includes(l.slug)).length
   const finishedCompCount = competencies.filter((c) => doneCompetencies.includes(c.id)).length
@@ -61,7 +63,7 @@ export default function Home() {
           </span>
           <h1>Dasbor Belajar ITNSA</h1>
           <p className="lead">
-            Pelajari dasar Linux Server Administration dan Network Systems secara bertahap, lalu uji pemahamanmu melalui soal latihan mandiri.
+            Kuasai dua modul inti Linux dan Network untuk tingkat Kabupaten, lalu lanjutkan pengantar Troubleshooting dan DevOps untuk tingkat Provinsi.
           </p>
         </div>
 
@@ -146,7 +148,7 @@ export default function Home() {
         <div className="section-top">
           <div>
             <h2 id="tracks-heading">Jalur Pembelajaran Utama</h2>
-            <p className="muted">Materi disusun ke dalam dua jalur inti yang berjalan paralel hingga Mei 2027.</p>
+            <p className="muted">Dua modul inti tingkat Kabupaten berjalan paralel hingga Mei 2027. Pengantar modul Provinsi tersedia setelahnya.</p>
           </div>
           <Link className="text-link" to="/materi">
             Buka semua materi <ArrowRight size={15} aria-hidden="true" />
@@ -211,8 +213,8 @@ export default function Home() {
       <section className="section-block" aria-labelledby="roadmap-overview-heading">
         <div className="section-top">
           <div>
-            <h2 id="roadmap-overview-heading">Ringkasan Roadmap (Des 2026 – Mei 2027)</h2>
-            <p className="muted">Posisi belajarmu saat ini dalam rencana persiapan 6 bulan menuju LKS Kabupaten.</p>
+            <h2 id="roadmap-overview-heading">Ringkasan Roadmap (Des 2026 – Jun 2027)</h2>
+            <p className="muted">Posisi belajarmu pada tahap Kabupaten dan pengantar tahap Provinsi dalam roadmap 7 bulan.</p>
           </div>
           <Link className="text-link" to="/roadmap">
             Detail roadmap <ArrowRight size={15} aria-hidden="true" />
@@ -236,7 +238,7 @@ export default function Home() {
                   {isCurrent && <span className="current-pill">Aktif</span>}
                 </div>
                 <strong>{m.title}</strong>
-                <small className="muted">{m.phase}</small>
+                <small className="muted">{m.tingkat ? `Tahap ${m.tingkat} · ` : ''}{m.phase}</small>
               </Link>
             )
           })}

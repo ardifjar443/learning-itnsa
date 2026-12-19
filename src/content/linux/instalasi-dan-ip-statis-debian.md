@@ -1,7 +1,7 @@
 ---
 title: Debian Server: Perintah Dasar, IP Statis, dan SSH
 month: 2026-12
-order: 1
+order: 4
 difficulty: Pemula
 duration: 30 menit
 prerequisites: Virtual machine Debian Server sudah terpasang dan dapat login melalui console

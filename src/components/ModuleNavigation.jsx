@@ -10,7 +10,7 @@ export default function ModuleNavigation({
 }) {
   const mod = modules[currentModuleIndex]
   if (!mod) return null
-  const otherMod = modules.find((m) => m.id !== mod.id)
+  const nextMod = modules.slice(currentModuleIndex + 1).find((m) => m.lessons.length > 0)
 
   return (
     <aside className={`sidebar ${open ? 'open' : ''}`} aria-label="Navigasi sub bab modul">
@@ -39,11 +39,11 @@ export default function ModuleNavigation({
         })}
       </ol>
 
-      {otherMod && otherMod.lessons.length > 0 && (
+      {nextMod && (
         <div className="sidebar-switch">
-          <span className="sidebar-kicker">Pindah ke Modul Lain</span>
-          <Link to={`/materi/${otherMod.id}/${otherMod.lessons[0].slug}`}>
-            {otherMod.title} <ArrowRight size={13} />
+          <span className="sidebar-kicker">Modul Berikutnya</span>
+          <Link to={`/materi/${nextMod.id}/${nextMod.lessons[0].slug}`}>
+            {nextMod.title} <ArrowRight size={13} />
           </Link>
         </div>
       )}

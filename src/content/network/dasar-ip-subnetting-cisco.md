@@ -1,7 +1,7 @@
 ---
 title: Subnetting dan Konfigurasi Dasar Cisco
 month: 2026-12
-order: 1
+order: 4
 summary: Membagi jaringan /24, memberi IP pada router, dan mengaktifkan SSH.
 ---
 

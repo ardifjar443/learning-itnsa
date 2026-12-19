@@ -1,6 +1,10 @@
-<!-- Format: "## YYYY-MM | Judul", lalu ### Tujuan, ### Linux, ### Network, ### Praktik, dan ### Output. -->
+<!-- Format: "## YYYY-MM | Judul", lalu ### Tingkat, ### Level, ### Tujuan, bagian modul, ### Praktik, dan ### Output. -->
 
 ## 2026-12 | Fondasi Jaringan dan Linux
+### Tingkat
+Kabupaten
+### Level
+Pemula
 ### Tujuan
 Membangun pemahaman dasar sistem operasi Debian Server, CLI Linux, pengalamatan IPv4/subnetting, serta akses jarak jauh melalui SSH.
 ### Linux
@@ -20,6 +24,10 @@ Membangun pemahaman dasar sistem operasi Debian Server, CLI Linux, pengalamatan 
 Router/switch dan Debian Server memiliki alamat IP yang sesuai rencana subnetting, dapat saling ping, dan dapat dikelola melalui SSH tanpa konsol fisik.
 
 ## 2027-01 | Switching dan Administrasi Sistem
+### Tingkat
+Kabupaten
+### Level
+Pemula
 ### Tujuan
 Menguasai segmentasi jaringan Layer 2 pada switch Cisco serta administrasi proses, penyimpanan, dan otomasi dasar pada server Debian.
 ### Linux
@@ -39,6 +47,10 @@ Menguasai segmentasi jaringan Layer 2 pada switch Cisco serta administrasi prose
 Jaringan multi-VLAN lulus uji konektivitas lintas segmen tanpa loop, dan server Linux mampu mengelola layanan serta storage secara mandiri.
 
 ## 2027-02 | Routing dan Layanan Jaringan Inti
+### Tingkat
+Kabupaten
+### Level
+Menengah
 ### Tujuan
 Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus membangun layanan infrastruktur inti (DNS, DHCP, Web, HTTPS) di Linux.
 ### Linux
@@ -57,6 +69,10 @@ Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus memban
 Client di berbagai subnet memperoleh IP secara otomatis, mampu melakukan resolve nama domain (forward & reverse), dan mengakses situs HTTPS internal tanpa error sertifikat.
 
 ## 2027-03 | Keamanan dan Layanan Lanjutan
+### Tingkat
+Kabupaten
+### Level
+Menengah
 ### Tujuan
 Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi gateway, serta pengamanan dan layanan tambahan pada server Linux.
 ### Linux
@@ -75,6 +91,10 @@ Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi g
 Seluruh aturan keamanan jaringan dan firewall server berjalan sesuai kebijakan akses, layanan remote aman, dan konfigurasi terdokumentasi.
 
 ## 2027-04 | Integrasi Sistem dan Mock Competition
+### Tingkat
+Kabupaten
+### Level
+Lanjutan
 ### Tujuan
 Melatih kemampuan merancang dan mengintegrasikan seluruh komponen Linux dan Network dari nol berdasarkan dokumen studi kasus lomba.
 ### Linux
@@ -91,6 +111,10 @@ Melatih kemampuan merancang dan mengintegrasikan seluruh komponen Linux dan Netw
 Peserta mampu menyelesaikan proyek integrasi end-to-end sesuai requirement soal tanpa membuka tutorial eksternal.
 
 ## 2027-05 | Persiapan Akhir dan Simulasi Lomba
+### Tingkat
+Kabupaten
+### Level
+Lanjutan
 ### Tujuan
 Memantapkan kecepatan kerja, akurasi verifikasi, dan strategi pengerjaan soal menjelang pelaksanaan LKS tingkat Kabupaten.
 ### Linux
@@ -104,4 +128,21 @@ Memantapkan kecepatan kerja, akurasi verifikasi, dan strategi pengerjaan soal me
 ### Praktik
 - Tryout final berstandar waktu lomba + audit hasil konfigurasi menggunakan checklist penilaian
 ### Output
-Peserta siap mengikuti seleksi LKS ITNSA tingkat Kabupaten sesuai jadwal resmi penyelenggara.
+Target akhir tahap Kabupaten: peserta siap berjuang meraih juara LKS ITNSA tingkat Kabupaten. Hasil dan jadwal lomba mengikuti penyelenggara.
+
+## 2027-06 | Pengantar Troubleshooting dan DevOps
+### Tingkat
+Provinsi
+### Level
+Pemula
+### Tujuan
+Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Tahap ini mengenalkan dua modul tambahan pada tingkat dasar.
+### Troubleshooting
+- Dasar alur identifikasi masalah, pengumpulan gejala, dan pemeriksaan berlapis pada sistem serta jaringan.
+### DevOps
+- Dasar kolaborasi pengembangan-operasi, version control, otomasi, dan alur CI/CD.
+### Praktik
+- Mengelompokkan gejala pada satu skenario gangguan sederhana menggunakan pendekatan baca-saja.
+- Menggambar alur perubahan kode sampai proses build dan deployment.
+### Output
+Peserta memahami istilah dan alur kerja dasar pada modul Troubleshooting dan DevOps sebagai fondasi belajar tingkat Provinsi.

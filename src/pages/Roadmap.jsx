@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs'
 import ProgressIndicator from '../components/ProgressIndicator'
 import ProgressTracker from '../components/ProgressTracker'
 import RoadmapCard from '../components/RoadmapCard'
+import RoadmapMap from '../components/RoadmapMap'
 import { labs, modules, roadmap, useStored } from '../lib/content'
 
 export default function Roadmap() {
@@ -26,20 +27,20 @@ export default function Roadmap() {
       <Breadcrumbs items={[{ label: 'Beranda', to: '/' }, { label: 'Roadmap' }]} />
 
       <div className="page-header">
-        <span className="eyebrow">Rencana Belajar 6 Bulan · Sumber: roadmap.md</span>
+        <span className="eyebrow">Roadmap 7 Bulan · Kabupaten lalu Provinsi · Sumber: roadmap.md</span>
         <h1>Roadmap Persiapan LKS 2027</h1>
         <p className="lead">
-          Perjalanan belajar dari Desember 2026 hingga Mei 2027. Setiap bulan merangkum tujuan utama, topik Linux dan Network, tugas praktik, serta kompetensi yang diharapkan.
+          Perjalanan belajar dari Desember 2026 hingga Juni 2027. Tahap Kabupaten berfokus pada dua modul inti, Linux dan Network; tahap Provinsi dimulai setelahnya dengan pengantar Troubleshooting dan DevOps.
         </p>
       </div>
 
       <div className="card roadmap-banner">
         <div className="roadmap-banner-info">
-          <strong>Target Persiapan: LKS Tingkat Kabupaten — Mei 2027</strong>
-          <p>Fokus paralel pada Linux System Administration dan Network Systems Administration.</p>
+          <strong>Target Tahap Kabupaten: Berjuang Meraih Juara — Mei 2027</strong>
+          <p>Dua modul inti: Linux System Administration dan Network Systems Administration. Tahap Provinsi berlanjut setelah target Kabupaten.</p>
           <div className="roadmap-window">
             <Calendar size={14} aria-hidden="true" />
-            <span>Periode Belajar: Desember 2026 – Mei 2027</span>
+            <span>Periode Roadmap: Desember 2026 – Juni 2027</span>
           </div>
         </div>
 
@@ -52,18 +53,25 @@ export default function Roadmap() {
         </div>
       </div>
 
-      <div className="filters" role="tablist" aria-label="Filter jalur roadmap">
-        <button
-          type="button"
-          className={filter === 'all' ? 'active' : ''}
-          onClick={() => setFilter('all')}
-        >
-          Semua Jalur
-        </button>
-        {['linux', 'network'].map((id) => {
-          const mod = modules.find((m) => m.id === id)
-          if (!mod) return null
-          return (
+      <RoadmapMap items={roadmap} modules={modules} />
+
+      <section className="roadmap-details" aria-labelledby="roadmap-details-heading">
+        <div className="section-top">
+          <div>
+            <h2 id="roadmap-details-heading">Rincian Materi per Bulan</h2>
+            <p className="muted">Pilih modul untuk melihat topik, materi tertulis, dan praktik terjadwal.</p>
+          </div>
+        </div>
+
+        <div className="filters" role="tablist" aria-label="Filter modul roadmap">
+          <button
+            type="button"
+            className={filter === 'all' ? 'active' : ''}
+            onClick={() => setFilter('all')}
+          >
+            Semua Modul
+          </button>
+          {modules.map((mod) => (
             <button
               type="button"
               key={mod.id}
@@ -72,26 +80,26 @@ export default function Roadmap() {
             >
               {mod.title}
             </button>
-          )
-        })}
-      </div>
+          ))}
+        </div>
 
-      <div className="roadmap-list">
-        {roadmap.map((item) => (
-          <RoadmapCard
-            item={item}
-            filter={filter}
-            isCurrent={item.id === todayId}
-            key={item.id}
-          />
-        ))}
-      </div>
+        <div className="roadmap-list">
+          {roadmap.map((item) => (
+            <RoadmapCard
+              item={item}
+              filter={filter}
+              isCurrent={item.id === todayId}
+              key={item.id}
+            />
+          ))}
+        </div>
+      </section>
 
       <ProgressTracker />
 
       <p className="roadmap-note">
         <ShieldCheck size={16} aria-hidden="true" />
-        Mei 2027 merupakan target kesiapan belajar. Jadwal resmi lomba mengikuti pengumuman penyelenggara LKS.
+        Mei 2027 adalah target juara tahap Kabupaten; materi pengantar Provinsi tersedia untuk tahap sesudahnya. Jadwal resmi lomba mengikuti pengumuman penyelenggara LKS.
       </p>
     </div>
   )

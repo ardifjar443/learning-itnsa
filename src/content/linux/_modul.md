@@ -5,7 +5,7 @@ difficulty: Pemula → Menengah
 summary: Penguasaan instalasi Debian Server, manajemen sistem, layanan infrastruktur (DNS, DHCP, Web), keamanan firewall, serta backup dan recovery.
 ---
 
-- Pengenalan Linux dan instalasi Debian/Ubuntu Server
+- Instalasi Debian Server di virtual machine
 - Manajemen filesystem, direktori, dan perintah CLI dasar
 - Manajemen user, group, dan permission/ownership
 - Manajemen paket perangkat lunak dengan APT

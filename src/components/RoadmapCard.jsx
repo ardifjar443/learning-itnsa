@@ -33,7 +33,7 @@ export default function RoadmapCard({ item, filter = 'all', isCurrent = false })
       : 'status-planned'
 
   return (
-    <article className={`card roadmap-month-card ${isCurrent ? 'is-current' : ''}`}>
+    <article id={`roadmap-month-${item.id}`} className={`card roadmap-month-card ${isCurrent ? 'is-current' : ''}`}>
       <div className="roadmap-month-head">
         <div>
           <span className="month-index">{item.tingkat && `Tahap ${item.tingkat} · `}{item.phase} · {monthName(item.id)}</span>

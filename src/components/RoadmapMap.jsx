@@ -8,12 +8,20 @@ const levelClass = (level = '') => {
   return 'beginner'
 }
 
+const MODULE_LABELS = {
+  linux: 'Client Server Environment',
+  network: 'Network Systems - Cisco Packet Tracer',
+  troubleshooting: 'Network Troubleshooting - Packet Tracer',
+  devops: 'Infrastructure Programmable & Automation',
+}
+
 function ModuleNode({ module, topics, side }) {
+  const displayName = MODULE_LABELS[module.id] || module.title
   return (
     <article className={`roadmap-map-module roadmap-map-side-${side} roadmap-map-module-${module.id}`}>
       <h3>
         <span className={`mod-dot mod-dot-${module.id}`} aria-hidden="true" />
-        {module.title}
+        {displayName}
       </h3>
       <ul>
         {topics.map((topic) => <li key={topic}>{topic}</li>)}
@@ -25,6 +33,7 @@ function ModuleNode({ module, topics, side }) {
 function PhaseNode({ item, modules }) {
   const activeModules = modules.filter((module) => (item[module.id] || []).length > 0)
   const [leftModule, ...rightModules] = activeModules
+  const detailId = `roadmap-month-${item.id}`
 
   return (
     <article className="roadmap-map-row">
@@ -36,10 +45,16 @@ function PhaseNode({ item, modules }) {
         <span className={`roadmap-map-level roadmap-map-level-${levelClass(item.level)}`}>
           {item.level}
         </span>
-        <div className={`roadmap-map-node roadmap-map-node-${levelClass(item.level)} roadmap-map-stage-${item.tingkat.toLowerCase()}`}>
+        <button
+          type="button"
+          className={`roadmap-map-node roadmap-map-node-${levelClass(item.level)} roadmap-map-stage-${item.tingkat.toLowerCase()}`}
+          onClick={() => document.getElementById(detailId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          aria-label={`Buka rincian ${monthName(item.id)}: ${item.title}`}
+          aria-controls={detailId}
+        >
           <small>{item.phase} · {monthName(item.id)}</small>
           <strong>{item.title}</strong>
-        </div>
+        </button>
       </div>
 
       {rightModules.length > 0 && (

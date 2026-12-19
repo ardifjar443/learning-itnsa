@@ -58,6 +58,17 @@ Lokasi file di Debian:
 
 Domain lab `lks.local` dengan data berikut:
 
+```topology
+title: Alur Resolusi DNS Internal (BIND9)
+subtitle: Client mengirim kueri forward dan reverse lookup ke server DNS internal lks.local
+node cli [pc] "PC-Client" ip: DNS = srv1 @ 0,0
+node dns [linux] "srv1 (BIND9)" ip: Zone lks.local @ 1,0
+node web [server] "Web Server" ip: www.lks.local @ 2,0
+link cli -. dns "UDP/TCP :53"
+link dns -. web "A / PTR Record"
+note: Pastikan DNS client mengarah ke IP srv1 agar domain internal lks.local dapat diterjemahkan.
+```
+
 | Nama | Tipe | Nilai |
 |---|---|---|
 | `ns1.lks.local` | A | 192.168.10.10 |

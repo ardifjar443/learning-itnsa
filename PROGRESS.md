@@ -5,7 +5,7 @@ Terakhir diperbarui: 19 Desember 2026
 
 ## Tentang proyek
 - Website statis platform pembelajaran mandiri untuk persiapan lomba LKS SMK bidang ITNSA (*IT Network Systems Administration*).
-- Fokus: 2 modul inti tingkat Kabupaten (**Linux System Administration** dan **Network Systems Administration**), pengantar Troubleshooting/DevOps untuk Provinsi, serta area **Latihan**.
+- Fokus: 2 modul inti tingkat Kabupaten (**Client Server Environment** [slug `linux`, fokus Linux + pendahuluan Windows Server] dan **Network Systems - Cisco Packet Tracer** [slug `network`]), pengantar tingkat Provinsi (**Network Troubleshooting - Packet Tracer** [slug `troubleshooting`] dan **Infrastructure Programmable & Automation** [slug `devops`]), serta area **Latihan**.
 - Stack: React (JSX), Vite, Tailwind v4, React Router (`HashRouter`), `react-markdown` + `remark-gfm`, `lucide-react`.
 - **Semua konten berbasis Markdown (`.md`)**: roadmap, daftar kompetensi, deskripsi/kurikulum modul, sub bab materi, dan soal latihan dibaca dari `src/content/` oleh `src/lib/content.js`.
 - **Tema Light & Dark Mode**: default Light Mode bernuansa warm off-white dokumentasi teknis (`#faf9f6`), dengan tombol toggle ke Dark Mode di navigasi atas (tersimpan di `localStorage` kunci `itnsa-theme`).
@@ -67,33 +67,42 @@ Terakhir diperbarui: 19 Desember 2026
 - [x] Peta visual roadmap bercabang (`RoadmapMap.jsx`) dan rincian 7 bulan yang membedakan tahap Kabupaten dan Provinsi
 - [x] Materi pengantar Troubleshooting dan DevOps ditambahkan sebagai modul Provinsi terpisah
 - [x] Materi instalasi Debian Server ditambahkan sebagai sub bab tersendiri dan diurutkan sebelum materi IP statis dan SSH
+- [x] Rename nama tampil 4 modul (`linux` → **Client Server Environment**, `network` → **Network Systems - Cisco Packet Tracer**, `troubleshooting` → **Network Troubleshooting - Packet Tracer**, `devops` → **Infrastructure Programmable & Automation**) di `_modul.md`, UI halaman, dan label lab tanpa mengubah slug
+- [x] Penambahan format diagram topologi reusable ` ```topology ` (`src/components/TopologyDiagram.jsx`) yang mendukung Light/Dark mode dan dipakai langsung di materi maupun soal latihan tanpa harus membuat gambar dulu
+- [x] Penambahan sub bab `pendahuluan-windows-server.md` (bekal jaga-jaga Windows Server di Client Server Environment) dan `pengayaan-reverse-proxy-haproxy.md`
+- [x] Penambahan `lab-12-integrasi-client-server-linux.md` dan `lab-13-pengenalan-topologi-windows-server.md`
+- [x] Integrasi diagram topologi reusable ` ```topology ` pada materi dan soal latihan tingkat Kabupaten (VLAN, Inter-VLAN, OSPF, HSRP, NAT, HAProxy, Windows Server, Lab 01/03/05/06/07/12/13)
+- [x] Perlebar tampilan reader materi (`.shell.reader-wrap` ke `1480px`, sidebar `235px`, TOC `195px`, hide TOC ≤ `1180px`) agar konten tengah tidak sempit
+- [x] Sinkronisasi nama modul yang tersisa di `src/content/roadmap.md` dan `src/components/RoadmapMap.jsx`
+- [x] Penambahan diagram ` ```topology ` ke seluruh sisa materi Network (9 materi), Client Server (9 materi), dan soal latihan (`lab-04`, `lab-08`, `lab-09`, `lab-10`, `lab-11`)
+- [x] Perbaikan anti-tumpuk pada `TopologyDiagram.jsx` (perimeter anchor, lengkung penghindar node, jarak grid lebih lega, dan collision avoidance label)
+- [x] Penambahan 5 materi **Client Server Environment** tingkat Provinsi (AD DS/DNS, DHCP/GPO, IIS/SMB/NTFS, Mail Server Postfix+Dovecot, Integrasi Hybrid Windows+Linux) dan `lab-14-windows-server-adds-dhcp-gpo.md`
+- [x] Penambahan 5 materi **Infrastructure Programmable & Automation** (acuan LKS Provinsi 2024 Modul B: Ansible, Jinja2, SSH/WinRM, CSV user import, idempotensi) dan `lab-15-otomasi-ansible-linux-dan-windows.md` serta filter/badge `Infra Automation Lab`
 - [x] Verifikasi `npm run build` dan preview server berhasil
 
 ## Belum dikerjakan
 ### Penulisan Materi Sub Bab
-**Linux System Administration (`src/content/linux/`)**
-- [x] Des 2026: Instalasi Debian Server di VM, perintah CLI/filesystem/APT, user/group/permission
+**Client Server Environment (`src/content/linux/`)**
+- [x] Des 2026: Instalasi Debian Server di VM, perintah CLI/filesystem/APT, user/group/permission, **Pendahuluan Windows Server**
 - [x] Jan 2027: Process & `systemd`/`journalctl`, storage/partisi/`fstab`, RAID & LVM, cron & Bash scripting dasar
 - [x] Feb 2027: BIND9 (forward & reverse DNS), DHCP Server, Apache/Nginx & Virtual Host, HTTPS CA internal (OpenSSL)
-- [ ] Mar 2027: `nftables` firewall & port forwarding, SSH hardening/backup/recovery, Samba, OpenVPN, pengayaan (Mail/LDAP/HAProxy)
-- [ ] Apr – Mei 2027: Integrasi layanan server, otomasi Bash, troubleshooting & simulasi akhir
+- [x] Mar 2027: `nftables` firewall & port forwarding, SSH hardening/backup/recovery, Samba, OpenVPN, pengayaan HAProxy
+- [x] Apr – Mei 2027: Integrasi layanan server, otomasi Bash, troubleshooting & simulasi akhir
 
-**Network Systems Administration (`src/content/network/`)**
+**Network Systems - Cisco Packet Tracer (`src/content/network/`)**
 - [x] Des 2026: Model OSI/TCP-IP, media jaringan, dan VLSM
 - [x] Jan 2027: VLAN, access port, trunk 802.1Q, inter-VLAN routing, STP/RSTP, EtherChannel, port security
 - [x] Feb 2027: Static & default route, OSPF single-area, DHCP router & relay, IPv6 addressing & static routing
-- [ ] Mar 2027: ACL standard & extended, NAT/PAT, HSRP, VPN site-to-site (GRE/IPsec)
-- [ ] Apr – Mei 2027: Topologi integrasi, troubleshooting berbatas waktu, review command Cisco & mock test
+- [x] Mar 2027: ACL standard & extended, NAT/PAT, HSRP, VPN site-to-site (GRE/IPsec)
+- [x] Apr – Mei 2027: Topologi integrasi, troubleshooting berbatas waktu, review command Cisco & mock test
 
 **Modul tambahan tingkat Provinsi**
-- [x] Juni 2027: Pengantar Troubleshooting sistem/jaringan dan pengantar prinsip/alur DevOps
-- [ ] Materi praktik dan topik lanjutan Troubleshooting/DevOps
+- [x] Juni 2027: Pengantar Network Troubleshooting - Packet Tracer dan pengantar Infrastructure Programmable & Automation
+- [ ] Materi praktik dan topik lanjutan tingkat Provinsi
 
 ### Penulisan Latihan (`src/content/labs/`)
-- [ ] Lab Januari 2027: Multi-VLAN + Inter-VLAN Routing + STP/EtherChannel, serta Storage/LVM & Backup Cron di Debian
-- [ ] Lab Februari 2027: Integrasi OSPF + BIND9 DNS + DHCP + Web HTTPS
-- [ ] Lab Maret 2027: ACL/NAT/HSRP + `nftables` & SSH Hardening
-- [ ] Lab April – Mei 2027: Mock Competition berbatas waktu (integrasi penuh Linux & Network)
+- [x] Lab Desember 2026 – Mei 2027: `lab-01` s.d. `lab-11` sudah tersedia
+- [x] Tambahan Lab Kabupaten: `lab-12-integrasi-client-server-linux.md` dan `lab-13-pengenalan-topologi-windows-server.md`
 
 ### Pengecekan Teknis & Deployment
 - [ ] Uji tampilan langsung di browser desktop dan mobile dengan `npm run dev` (Light/Dark mode, drawer mobile, semua rute)

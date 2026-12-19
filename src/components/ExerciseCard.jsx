@@ -2,13 +2,20 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Clock, Wrench } from 'lucide-react'
 import { monthName } from '../lib/content'
 
+const TRACK_LABELS = {
+  linux: 'Client Server Lab',
+  network: 'Network Lab',
+  troubleshooting: 'Troubleshooting Lab',
+  devops: 'Infra Automation Lab',
+}
+
 export default function ExerciseCard({ lab, isDone }) {
   return (
     <Link className={`card exercise-card ${isDone ? 'is-done' : ''}`} to={`/lab/${lab.slug}`}>
       <div className="exercise-card-head">
         <span className={`module-badge module-badge-${lab.track}`}>
           <Wrench size={13} aria-hidden="true" />
-          {lab.track === 'network' ? 'Network Lab' : 'Linux Lab'}
+          {TRACK_LABELS[lab.track] || 'Client Server Lab'}
         </span>
         <div className="exercise-meta-right">
           <span className="month-pill">{monthName(lab.month)}</span>

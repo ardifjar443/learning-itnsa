@@ -23,7 +23,7 @@ export default function ProgressIndicator({ label, current = 0, total = 0, showP
       >
         <div
           className={`progress-fill ${isComplete ? 'is-complete' : ''}`}
-          style={{ width: `${percent}%` }}
+          style={{ transform: `scaleX(${percent / 100})` }}
         />
       </div>
     </div>

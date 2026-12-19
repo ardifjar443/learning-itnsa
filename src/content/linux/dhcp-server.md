@@ -51,6 +51,19 @@ Isi modul ini memakai `isc-dhcp-server` agar ringkas. Pada Kea, konsep yang sama
 
 Server `srv1` melayani subnet `192.168.10.0/26` pada interface `ens33`:
 
+```topology
+title: Distribusi IP Otomatis dengan DHCP Server
+subtitle: srv1 membagikan IP, subnet mask, gateway, dan DNS kepada client di subnet /26
+node r1 [router] "Gateway" ip: 192.168.10.1/26 @ 1,0
+node srv [linux] "srv1 (DHCP)" ip: ens33 · /26 @ 0,1
+node c1 [pc] "Client-1" ip: Lease Otomatis @ 1,1
+node c2 [laptop] "Client-2" ip: Lease Otomatis @ 2,1
+link r1 -- srv "LAN /26"
+link r1 -- c1 "LAN /26"
+link r1 -- c2 "LAN /26"
+note: IP server dan gateway wajib dikecualikan dari rentang pool DHCP agar tidak terjadi konflik alamat IP.
+```
+
 | Parameter | Nilai |
 |---|---|
 | Subnet | 192.168.10.0/26 |

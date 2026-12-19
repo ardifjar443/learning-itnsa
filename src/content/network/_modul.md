@@ -1,8 +1,8 @@
 ---
-title: Network Systems Administration
-shortTitle: Network
+title: Network Systems - Cisco Packet Tracer
+shortTitle: Network Systems
 difficulty: Pemula → Menengah
-summary: Penguasaan konsep jaringan, pengalamatan IPv4/subnetting, switching (VLAN, STP, EtherChannel), routing (Static, OSPF), NAT, ACL, dan troubleshooting.
+summary: Penguasaan konsep jaringan, pengalamatan IPv4/subnetting, switching (VLAN, STP, EtherChannel), routing (Static, OSPF), NAT, ACL, dan troubleshooting menggunakan Cisco Packet Tracer.
 ---
 
 - Konsep dasar jaringan, model OSI/TCP-IP, dan media transmisi

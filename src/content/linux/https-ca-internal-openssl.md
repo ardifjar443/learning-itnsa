@@ -53,6 +53,18 @@ Buat CA (key + sertifikat CA)
 
 CA internal bernama `LKS Root CA` menerbitkan satu sertifikat untuk `www.lks.local` dan `web.lks.local`. Seluruh file ditempatkan di `/etc/ssl/lks/`. Akses HTTP harus otomatis dialihkan ke HTTPS.
 
+```topology
+title: Skema HTTPS dengan CA Internal (OpenSSL)
+subtitle: Root CA menandatangani sertifikat server dan diimpor sebagai tepercaya di client
+node ca [server] "LKS Root CA" ip: /etc/ssl/lks/ @ 0,0
+node srv [linux] "srv1 (HTTPS :443)" ip: www/web.lks.local @ 1,0
+node cli [pc] "Client Browser" ip: Trust Root CA @ 2,0
+link ca -. srv "Tanda Tangan Cert"
+link cli -. ca "Impor Root CA"
+link cli -- srv "HTTPS :443 (TLS)"
+note: Koneksi HTTP pada port 80 dialihkan otomatis (redirect 301) menuju HTTPS port 443.
+```
+
 ## Perintah dan Konfigurasi
 
 ### 1. Menyiapkan direktori

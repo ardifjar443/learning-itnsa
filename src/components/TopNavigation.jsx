@@ -40,6 +40,7 @@ export default function TopNavigation() {
             <NavLink to="/" end onClick={close}>Beranda</NavLink>
             <NavLink to="/materi" onClick={close}>Materi</NavLink>
             <NavLink to="/lab" onClick={close}>Latihan</NavLink>
+            <NavLink to="/soal" onClick={close}>Soal LKS</NavLink>
             <NavLink to="/roadmap" onClick={close}>Roadmap</NavLink>
           </nav>
 
@@ -50,7 +51,7 @@ export default function TopNavigation() {
             aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
             title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             <span className="theme-label">{theme === 'dark' ? 'Terang' : 'Gelap'}</span>
           </button>
 

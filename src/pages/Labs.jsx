@@ -70,7 +70,7 @@ export function LabList() {
             className={filter === 'linux' ? 'active' : ''}
             onClick={() => setFilter('linux')}
           >
-            Linux Lab
+            Client Server Lab
           </button>
           <button
             type="button"
@@ -78,6 +78,13 @@ export function LabList() {
             onClick={() => setFilter('network')}
           >
             Network Lab
+          </button>
+          <button
+            type="button"
+            className={filter === 'devops' ? 'active' : ''}
+            onClick={() => setFilter('devops')}
+          >
+            Infra Automation Lab
           </button>
         </div>
 
@@ -219,7 +226,11 @@ export function LabDetail() {
           <div className="article-meta">
             <span className={`module-badge module-badge-${lab.track}`}>
               <Wrench size={13} aria-hidden="true" />
-              {lab.track === 'network' ? 'Network Lab' : 'Linux Lab'}
+              {lab.track === 'network'
+                ? 'Network Lab'
+                : lab.track === 'devops'
+                  ? 'Infra Automation Lab'
+                  : 'Client Server Lab'}
             </span>
             <span className="month-pill">{monthName(lab.month)}</span>
             <span className="meta-chip"><Clock size={12} aria-hidden="true" /> {lab.duration}</span>

@@ -1,6 +1,6 @@
 <!-- Format: "## YYYY-MM | Judul", lalu ### Tingkat, ### Level, ### Tujuan, bagian modul, ### Praktik, dan ### Output. -->
 
-## 2026-12 | Fondasi Jaringan dan Linux
+## 2026-12 | Fondasi Client Server dan Jaringan
 ### Tingkat
 Kabupaten
 ### Level
@@ -12,6 +12,7 @@ Membangun pemahaman dasar sistem operasi Debian Server, CLI Linux, pengalamatan 
 - Perintah CLI dasar, navigasi filesystem, dan manajemen paket (APT)
 - Manajemen user, group, dan permission file
 - Konfigurasi IP statis, hostname, dan layanan SSH
+- Pendahuluan Windows Server (peran dasar AD DS, DNS, DHCP, dan perbandingan dengan Linux)
 ### Network
 - Model OSI/TCP-IP dan media jaringan
 - Pengalamatan IPv4, subnetting, dan VLSM
@@ -119,30 +120,56 @@ Lanjutan
 Memantapkan kecepatan kerja, akurasi verifikasi, dan strategi pengerjaan soal menjelang pelaksanaan LKS tingkat Kabupaten.
 ### Linux
 - Review cepat struktur direktori konfigurasi inti (/etc/network, bind, nginx/apache, nftables)
-- Simulasi akhir modul Linux Environment
+- Simulasi akhir modul Client Server Environment
 - Evaluasi kesalahan umum dan checklist verifikasi cepat
 ### Network
 - Review command verifikasi dan konfigurasi Cisco IOS penting
-- Simulasi akhir modul Network Infrastructure
+- Simulasi akhir modul Network Systems - Cisco Packet Tracer
 - Remedial khusus pada topik yang masih lambat atau rawan keliru
 ### Praktik
 - Tryout final berstandar waktu lomba + audit hasil konfigurasi menggunakan checklist penilaian
 ### Output
 Target akhir tahap Kabupaten: peserta siap berjuang meraih juara LKS ITNSA tingkat Kabupaten. Hasil dan jadwal lomba mengikuti penyelenggara.
 
-## 2027-06 | Pengantar Troubleshooting dan DevOps
+## 2027-06 | Provinsi: Windows Server & Pengantar Modul Lanjutan
 ### Tingkat
 Provinsi
 ### Level
-Pemula
+Menengah
 ### Tujuan
-Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Tahap ini mengenalkan dua modul tambahan pada tingkat dasar.
+Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Fokus pada pendalaman Windows Server di modul Client Server Environment serta pengantar dua modul tambahan: Network Troubleshooting - Packet Tracer dan Infrastructure Programmable & Automation.
+### Linux
+- Windows Server: Active Directory (AD DS), DNS terintegrasi, OU/User/Group, dan Domain Join
+- Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)
+- Windows Server: IIS Web Server, SMB Share, dan NTFS Permission
 ### Troubleshooting
 - Dasar alur identifikasi masalah, pengumpulan gejala, dan pemeriksaan berlapis pada sistem serta jaringan.
 ### DevOps
 - Dasar kolaborasi pengembangan-operasi, version control, otomasi, dan alur CI/CD.
+- Arsitektur Ansible (Bastion, managed nodes, SSH & WinRM), inventory dinamis, dan prinsip idempotensi
+- Otomasi Linux dengan Ansible: hostname, BIND9 DNS server (template Jinja2), DNS client, Nginx dinamis, dan impor user dari CSV
 ### Praktik
+- Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS, dan SMB)
 - Mengelompokkan gejala pada satu skenario gangguan sederhana menggunakan pendekatan baca-saja.
 - Menggambar alur perubahan kode sampai proses build dan deployment.
 ### Output
-Peserta memahami istilah dan alur kerja dasar pada modul Troubleshooting dan DevOps sebagai fondasi belajar tingkat Provinsi.
+Peserta mampu membangun Domain Controller Windows Server lengkap dan memahami dasar modul Network Troubleshooting - Packet Tracer serta Infrastructure Programmable & Automation.
+
+## 2027-07 | Provinsi: Mail Server & Integrasi Hybrid Client Server
+### Tingkat
+Provinsi
+### Level
+Lanjutan
+### Tujuan
+Menggabungkan layanan Windows Server dan Debian Linux secara menyeluruh termasuk Mail Server internal dan DNS Conditional Forwarder lintas sistem operasi.
+### Linux
+- Linux Mail Server dengan Postfix (SMTP), Dovecot (IMAP), dan DNS MX Record
+- Integrasi hybrid Windows Server & Debian Linux dengan DNS Conditional Forwarder dua arah
+### DevOps
+- Otomasi Windows Server 2022 melalui WinRM (hostname, penonaktifan RDP, DNS, IIS)
+- Verifikasi, debugging playbook (`--syntax-check`, `--check --diff`), dan uji idempotensi
+### Praktik
+- Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)
+- Menghubungkan zona `provinsi.local` (Windows DNS) dan `app.local` (BIND9) serta menguji layanan email, web, dan file share lintas OS.
+### Output
+Lingkungan hybrid Windows Server dan Debian Linux saling terhubung penuh melalui DNS Conditional Forwarder dan lulus uji akses layanan dari sisi client.

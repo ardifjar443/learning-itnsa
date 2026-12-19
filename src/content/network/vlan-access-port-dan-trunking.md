@@ -49,6 +49,21 @@ Manfaat VLAN: mengurangi broadcast, meningkatkan keamanan, dan memudahkan pengel
 
 Dua switch `SW1` dan `SW2` terhubung lewat port trunk `Gi0/1`. Rencana VLAN:
 
+```topology
+title: Topologi Multi-VLAN dan Trunk 802.1Q
+subtitle: Dua switch terhubung melalui satu link trunk untuk membawa trafik semua VLAN
+node sw1 [switch] "SW1" ip: Mgmt VLAN 99 @ 0,0
+node sw2 [switch] "SW2" ip: Mgmt VLAN 99 @ 2,0
+node g1 [pc] "PC-GURU1" ip: VLAN 10 @ 0,1
+node s1 [pc] "PC-SISWA1" ip: VLAN 20 @ 1,1
+node srv [linux] "Server" ip: VLAN 30 @ 2,1
+link sw1 == sw2 "Gi0/1 ↔ Gi0/1 (802.1Q Trunk)"
+link sw1 -- g1 "Access VLAN 10"
+link sw1 -- s1 "Access VLAN 20"
+link sw2 -- srv "Access VLAN 30"
+note: Link trunk (garis ganda) membawa seluruh tag VLAN yang diizinkan antar switch.
+```
+
 | VLAN | Nama | Subnet | Port |
 |---|---|---|---|
 | 10 | GURU | 192.168.10.0/26 | Fa0/1 - Fa0/5 |

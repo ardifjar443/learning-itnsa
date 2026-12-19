@@ -45,6 +45,17 @@ Secara bawaan, port switch menerima perangkat apa pun. Ini membuka celah seperti
 
 Port `Fa0/1` sampai `Fa0/5` di VLAN GURU hanya boleh dipakai satu PC tetap per port. Jika ada laptop lain dicolok, port harus mati dan tercatat di log. Port `Fa0/13` sampai `Fa0/24` tidak dipakai dan harus dinonaktifkan.
 
+```topology
+title: Pengamanan Access Port dengan Port Security
+subtitle: Pembatasan alamat MAC pada port aktif dan penonaktifan port cadangan
+node sw1 [switch] "SW1" ip: Port Security On @ 1,0
+node pc [pc] "PC-Resmi" ip: Fa0/1 · Sticky MAC @ 0,1
+node rogue [laptop] "Perangkat Liar" ip: Ditolak / Shutdown @ 2,1
+link sw1 -- pc "Diizinkan (1 MAC)"
+link sw1 -. rogue "Violation: Shutdown"
+note: Port Fa0/13–24 yang tidak dipakai harus di-shutdown dan dipindahkan ke VLAN parkir yang tidak dirutekan.
+```
+
 ## Perintah dan Konfigurasi
 
 ### 1. Port security dengan sticky MAC

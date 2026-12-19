@@ -51,6 +51,21 @@ Router memilih rute berdasarkan urutan: **prefix terpanjang** (longest match), l
 
 Tiga router berurutan `R1 - R2 - R3`:
 
+```topology
+title: Static Route & Default Route Antar Tiga Router
+subtitle: R1 dan R3 memakai default route ke arah R2, sedangkan R2 menyimpan rute spesifik ke tiap LAN
+node r1 [router] "R1" ip: Default → R2 @ 0,0
+node r2 [router] "R2 (Core)" ip: Static ke R1 & R3 @ 1,0
+node r3 [router] "R3" ip: Default → R2 @ 2,0
+node lan1 [switch] "LAN-R1" @ 0,1
+node lan3 [switch] "LAN-R3" @ 2,1
+link r1 -- r2 "P2P Link 1"
+link r2 -- r3 "P2P Link 2"
+link r1 -- lan1 "Jaringan Lokal"
+link r3 -- lan3 "Jaringan Lokal"
+note: Ingat bahwa routing bersifat dua arah: paket balik dari tujuan ke sumber juga harus memiliki rute di tabel routing.
+```
+
 | Link | Subnet | Sisi kiri | Sisi kanan |
 |---|---|---|---|
 | R1-R2 | 10.0.12.0/30 | R1 `.1` | R2 `.2` |

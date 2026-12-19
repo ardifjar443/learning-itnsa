@@ -54,7 +54,7 @@ export function MaterialList() {
         <span className="eyebrow">Kurikulum Belajar · Kabupaten dan Provinsi</span>
         <h1>Materi Pembelajaran</h1>
         <p className="lead">
-          Materi Kabupaten berfokus pada Linux dan Network. Modul Troubleshooting dan DevOps menjadi pengantar tambahan untuk tahap Provinsi.
+          Materi Kabupaten berfokus pada Client Server Environment (Debian Linux + pengantar Windows Server) dan Network Systems - Cisco Packet Tracer. Modul Network Troubleshooting - Packet Tracer dan Infrastructure Programmable &amp; Automation menjadi pengantar tambahan untuk tahap Provinsi.
         </p>
       </div>
 

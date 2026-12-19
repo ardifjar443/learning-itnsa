@@ -56,6 +56,24 @@ Syarat dua router menjadi neighbor: satu subnet, area ID sama, hello dan dead in
 
 Topologi dari materi sebelumnya, semua dalam area 0:
 
+```topology
+title: Topologi OSPF Single-Area (Area 0)
+subtitle: Seluruh router bertukar rute secara dinamis dalam satu area backbone
+zone "OSPF Area 0" 0,0 2,0
+node r1 [router] "R1" ip: Area 0 @ 0,0
+node r2 [router] "R2" ip: Area 0 @ 1,0
+node r3 [router] "R3" ip: Area 0 @ 2,0
+node lan1 [switch] "LAN-R1" ip: Segmen 1 @ 0,1
+node lan2 [switch] "LAN-R2" ip: Segmen 2 @ 1,1
+node lan3 [switch] "LAN-R3" ip: Segmen 3 @ 2,1
+link r1 -- r2 "P2P OSPF"
+link r2 -- r3 "P2P OSPF"
+link r1 -- lan1 "Passive-int"
+link r2 -- lan2 "Passive-int"
+link r3 -- lan3 "Passive-int"
+note: Gunakan passive-interface pada link ke LAN agar paket Hello OSPF tidak dikirim ke client.
+```
+
 | Router | Router ID | Jaringan |
 |---|---|---|
 | R1 | 1.1.1.1 | 192.168.10.0/26, 10.0.12.0/30 |

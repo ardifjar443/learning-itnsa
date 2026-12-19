@@ -66,6 +66,20 @@ Kombinasi yang membentuk channel: `active-active`, `active-passive`, `desirable-
 
 Tiga switch `SW1`, `SW2`, `SW3` membentuk segitiga. `SW1` harus menjadi root bridge VLAN 10, 20, 30, dan `SW2` menjadi root cadangan. Link `SW1`-`SW2` memakai dua kabel (`Gi0/1` dan `Gi0/2`) yang digabung menjadi `Port-channel1`. Port PC harus langsung forwarding dan terlindung dari switch liar.
 
+```topology
+title: STP/RSTP dan EtherChannel (LACP)
+subtitle: SW1 sebagai Root Bridge, SW2 sebagai cadangan, dan bundle Po1 antar SW1–SW2
+node sw1 [switch] "SW1 (Root)" ip: Priority Primary @ 1,0
+node sw2 [switch] "SW2 (Backup)" ip: Priority Secondary @ 0,1
+node sw3 [switch] "SW3 (Access)" ip: Edge PortFast @ 2,1
+node pc [pc] "PC-Client" ip: BPDU Guard @ 2,2
+link sw1 == sw2 "Po1 (Gi0/1-2 LACP)"
+link sw1 -- sw3 "Forwarding"
+link sw2 -. sw3 "Blocked (Alt)"
+link sw3 -- pc "PortFast"
+note: STP memblokir satu jalur logis agar tidak terjadi broadcast storm pada topologi segitiga.
+```
+
 ## Perintah dan Konfigurasi
 
 ### 1. Mengaktifkan Rapid PVST+

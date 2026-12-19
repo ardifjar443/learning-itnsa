@@ -21,6 +21,17 @@ Pada akhir praktikum ini, peserta harus menyelesaikan konfigurasi dasar server D
 
 ## Topologi dan Lingkungan
 
+```topology
+title: Lab 01 — Setup Dasar Debian Server & SSH
+subtitle: Gateway simulasi terhubung ke Debian Server dalam subnet /26
+node r1 [router] "R1 (Gateway)" ip: 192.168.10.1/26 @ 0,0
+node srv [linux] "Debian Server" ip: IP Statis /26 @ 1,0
+node pc [pc] "PC-Admin" ip: SSH Client @ 2,0
+link r1 -- srv "LAN /26"
+link srv -. pc "SSH :22"
+note: Pastikan akun non-root dapat login SSH dan gateway dapat di-ping dari Debian Server.
+```
+
 | Perangkat | Interface | IP Address | Prefix / Mask | Gateway |
 |---|---|---|---|---|
 | `R1` (Simulasi Gateway) | `Gi0/0` | `192.168.10.1` | `/26` (`255.255.255.192`) | — |

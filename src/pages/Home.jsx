@@ -50,7 +50,7 @@ export default function Home() {
           <span className="eyebrow">Persiapan LKS ITNSA · Target Kabupaten Mei 2027</span>
           <h1>Persiapan LKS ITNSA 2027</h1>
           <p className="lead">
-            Kuasai Linux dan Network untuk Kabupaten, lalu lanjutkan pengantar Troubleshooting dan DevOps di Provinsi.
+            Kuasai Client Server Environment (fokus Linux) dan Network Systems - Cisco Packet Tracer untuk Kabupaten, lalu lanjutkan pengantar Network Troubleshooting - Packet Tracer dan Infrastructure Programmable &amp; Automation di Provinsi.
           </p>
         </div>
 

@@ -37,6 +37,17 @@ DHCP relay dikonfigurasi pada **interface yang menghadap client** dengan `ip hel
 
 Topologi:
 
+```topology
+title: DHCP Relay Antar Segmen (ip helper-address)
+subtitle: Router meneruskan broadcast DHCP dari LAN client menuju server DHCP terpusat
+node r1 [router] "R1" ip: Helper ke Server @ 1,0
+node srv [linux] "DHCP Server" ip: Segmen Server @ 0,1
+node client [pc] "PC-Client" ip: Broadcast Discover @ 2,1
+link r1 -- srv "Unicast Relay"
+link r1 -- client "Broadcast → Unicast"
+note: Perintah ip helper-address dipasang pada interface gateway tempat client berada.
+```
+
 | Perangkat | Peran | Alamat |
 |---|---|---|
 | `srv1` (Debian) | DHCP dan DNS server | 192.168.10.10/26 (VLAN SERVER) |

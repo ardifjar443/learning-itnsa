@@ -54,6 +54,17 @@ Koneksi dilacak oleh **conntrack**: `ct state established,related accept` mengiz
 
 Server `srv1` (`192.168.10.10/26`) harus:
 
+```topology
+title: Perlindungan Host Server dengan nftables
+subtitle: Filtering paket masuk hanya mengizinkan port layanan yang dibutuhkan
+node cli [pc] "Client / Penguji" @ 0,0
+node fw [firewall] "nftables (srv1)" ip: 192.168.10.10/26 @ 1,0
+node svc [linux] "Layanan Lokal" ip: SSH / DNS / Web @ 2,0
+link cli -- fw "Input Traffic"
+link fw -- svc "Permit / Drop"
+note: Pastikan aturan yang mengizinkan sesi SSH aktif dipasang lebih dulu agar tidak terkunci dari server.
+```
+
 - Menerima SSH (22) hanya dari subnet `192.168.10.0/24`.
 - Menerima DNS (53 UDP dan TCP), HTTP (80), dan HTTPS (443) dari mana saja.
 - Menerima ping.

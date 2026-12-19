@@ -43,6 +43,19 @@ Setelah mempelajari sub bab ini, peserta diharapkan mampu:
 
 Server `srv1` melayani dua situs:
 
+```topology
+title: Web Server dengan Multiple Virtual Host
+subtitle: Satu IP server melayani beberapa nama domain berdasarkan header HTTP Host
+node cli [pc] "Browser Client" ip: Request Host Header @ 0,0
+node srv [linux] "srv1 (Nginx/Apache)" ip: Satu IP · Port 80 @ 1,0
+node site1 [server] "Virtual Host 1" ip: Situs Pertama @ 2,0
+node site2 [server] "Virtual Host 2" ip: Situs Kedua @ 2,1
+link cli -- srv "HTTP :80"
+link srv -. site1 "Host: domain-1"
+link srv -. site2 "Host: domain-2"
+note: DNS internal harus mengarahkan kedua domain ke IP srv1 agar pemilihan Virtual Host bekerja benar.
+```
+
 | Situs | Nama | Document root |
 |---|---|---|
 | Sekolah | `www.lks.local` | `/var/www/sekolah` |

@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import CodeBlock from './CodeBlock'
 import LearningCallout from './LearningCallout'
+import TopologyDiagram from './TopologyDiagram'
 import { useStored } from '../lib/content'
 
 // Path gambar lokal (mis. images/foo.svg) disesuaikan dengan base path Vite.
@@ -46,11 +47,20 @@ function CalloutOrBlockquote({ children }) {
   return <blockquote>{children}</blockquote>
 }
 
+function PreOrTopology({ children }) {
+  const codeClass = children?.props?.className || ''
+  if (/language-(topology|topologi)\b/i.test(codeClass)) {
+    const raw = extractText(children.props?.children || '')
+    return <TopologyDiagram source={raw} />
+  }
+  return <CodeBlock>{children}</CodeBlock>
+}
+
 export default function MarkdownRenderer({ content, checklistKey }) {
   const [checkedItems, , toggleCheck] = useStored(checklistKey || 'itnsa-inline-checks-temp', [])
 
   const components = useMemo(() => ({
-    pre: CodeBlock,
+    pre: PreOrTopology,
     blockquote: CalloutOrBlockquote,
     img: ({ node, src, alt, ...props }) => (
       <figure className="md-figure">

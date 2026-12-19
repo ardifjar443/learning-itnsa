@@ -30,14 +30,14 @@ export default function Roadmap() {
         <span className="eyebrow">Roadmap 7 Bulan · Kabupaten lalu Provinsi · Sumber: roadmap.md</span>
         <h1>Roadmap Persiapan LKS 2027</h1>
         <p className="lead">
-          Perjalanan belajar dari Desember 2026 hingga Juni 2027. Tahap Kabupaten berfokus pada dua modul inti, Linux dan Network; tahap Provinsi dimulai setelahnya dengan pengantar Troubleshooting dan DevOps.
+          Perjalanan belajar dari Desember 2026 hingga Juni 2027. Tahap Kabupaten berfokus pada dua modul inti, Client Server Environment dan Network Systems - Cisco Packet Tracer; tahap Provinsi dimulai setelahnya dengan pengantar Network Troubleshooting - Packet Tracer dan Infrastructure Programmable &amp; Automation.
         </p>
       </div>
 
       <div className="card roadmap-banner">
         <div className="roadmap-banner-info">
           <strong>Target Tahap Kabupaten: Berjuang Meraih Juara — Mei 2027</strong>
-          <p>Dua modul inti: Linux System Administration dan Network Systems Administration. Tahap Provinsi berlanjut setelah target Kabupaten.</p>
+          <p>Dua modul inti: Client Server Environment (fokus Linux + pendahuluan Windows Server) dan Network Systems - Cisco Packet Tracer. Tahap Provinsi berlanjut setelah target Kabupaten.</p>
           <div className="roadmap-window">
             <Calendar size={14} aria-hidden="true" />
             <span>Periode Roadmap: Desember 2026 – Juni 2027</span>

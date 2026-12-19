@@ -45,6 +45,19 @@ Gateway setiap VLAN adalah IP subinterface atau SVI untuk VLAN tersebut.
 
 `R1` terhubung ke `SW1` lewat `Gi0/0` (router) ke `Gi0/1` (trunk di switch). PC GURU di VLAN 10 harus dapat ping server di VLAN 30. Pada skenario kedua, `SW-L3` menggantikan router dan memakai SVI.
 
+```topology
+title: Inter-VLAN Routing (Router-on-a-Stick)
+subtitle: Satu interface fisik router dipecah menjadi subinterface untuk masing-masing VLAN
+node r1 [router] "R1 (ROAS)" ip: Gi0/0.10 / .30 @ 1,0
+node sw1 [switch] "SW1" ip: Gi0/1 Trunk @ 1,1
+node guru [pc] "PC-GURU" ip: VLAN 10 @ 0,2
+node srv [linux] "Server" ip: VLAN 30 @ 2,2
+link r1 == sw1 "Gi0/0 ↔ Gi0/1 (802.1Q)"
+link sw1 -- guru "Access VLAN 10"
+link sw1 -- srv "Access VLAN 30"
+note: Trafik dari VLAN 10 ke VLAN 30 naik ke R1 lewat trunk, dirutekan, lalu turun kembali ke VLAN 30.
+```
+
 ## Perintah dan Konfigurasi
 
 ### 1. Router-on-a-stick

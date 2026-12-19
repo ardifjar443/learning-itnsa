@@ -56,6 +56,21 @@ Cara client mendapat alamat: **SLAAC** (otomatis dari Router Advertisement), **D
 
 Tiga router `R1 - R2 - R3` memakai rencana berikut:
 
+```topology
+title: Topologi Static Routing IPv6 (/64)
+subtitle: Tiga router terhubung berurutan menggunakan alamat Global Unicast IPv6
+node r1 [router] "R1" ip: IPv6 Routing On @ 0,0
+node r2 [router] "R2" ip: IPv6 Routing On @ 1,0
+node r3 [router] "R3" ip: IPv6 Routing On @ 2,0
+node pc1 [pc] "Host LAN R1" ip: Prefix /64 @ 0,1
+node pc3 [pc] "Host LAN R3" ip: Prefix /64 @ 2,1
+link r1 -- r2 "P2P IPv6 /64"
+link r2 -- r3 "P2P IPv6 /64"
+link r1 -- pc1 "LAN R1"
+link r3 -- pc3 "LAN R3"
+note: Wajib mengaktifkan ipv6 unicast-routing di setiap router sebelum rute statis IPv6 dapat meneruskan paket.
+```
+
 | Segmen | Prefix | Alamat |
 |---|---|---|
 | LAN-A | `2001:db8:10:a::/64` | R1 `::1`, server `::10` |

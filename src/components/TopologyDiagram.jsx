@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Network } from 'lucide-react'
+import { Minus, Network, Plus, RotateCcw } from 'lucide-react'
 
 const TYPE_META = {
   router: { label: 'Router', color: 'var(--net)', bg: 'var(--net-soft)' },
@@ -469,9 +469,11 @@ function DeviceIcon({ type, color }) {
 
 export default function TopologyDiagram({ source }) {
   const [activeNode, setActiveNode] = useState(null)
+  const [zoom, setZoom] = useState(1)
 
   const parsed = useMemo(() => parseTopology(source), [source])
   const layout = useMemo(() => buildLayout(parsed), [parsed])
+  const minSvgWidth = Math.min(Math.max(540, Math.round(layout.width * 0.8)), 920)
 
   const usedTypes = useMemo(
     () => [...new Set(parsed.nodes.map((n) => n.type))],
@@ -490,8 +492,8 @@ export default function TopologyDiagram({ source }) {
 
   return (
     <figure className="topology-card">
-      {(parsed.title || parsed.subtitle) && (
-        <figcaption className="topology-head">
+      <figcaption className="topology-head">
+        {(parsed.title || parsed.subtitle) && (
           <div className="topology-title-wrap">
             <span className="topology-badge">
               <Network size={13} aria-hidden="true" />
@@ -502,9 +504,43 @@ export default function TopologyDiagram({ source }) {
               {parsed.subtitle && <span className="topology-subtitle">{parsed.subtitle}</span>}
             </div>
           </div>
-          <span className="topology-hint">Arahkan kursor ke perangkat untuk menyorot jalur</span>
-        </figcaption>
-      )}
+        )}
+        <div className="topology-head-actions">
+          {(parsed.title || parsed.subtitle) && (
+            <span className="topology-hint">Arahkan kursor ke perangkat untuk menyorot jalur</span>
+          )}
+          <div className="topology-zoom-controls" role="group" aria-label="Kontrol zoom topologi">
+            <button
+              type="button"
+              aria-label="Perkecil topologi"
+              title="Perkecil topologi"
+              disabled={zoom <= 0.6}
+              onClick={() => setZoom((current) => Math.max(0.6, Number((current - 0.2).toFixed(1))))}
+            >
+              <Minus size={16} aria-hidden="true" />
+            </button>
+            <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+            <button
+              type="button"
+              aria-label="Perbesar topologi"
+              title="Perbesar topologi"
+              disabled={zoom >= 2}
+              onClick={() => setZoom((current) => Math.min(2, Number((current + 0.2).toFixed(1))))}
+            >
+              <Plus size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Atur ulang zoom topologi"
+              title="Atur ulang zoom"
+              disabled={zoom === 1}
+              onClick={() => setZoom(1)}
+            >
+              <RotateCcw size={15} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </figcaption>
 
       <div className="topology-canvas">
         <svg
@@ -512,7 +548,7 @@ export default function TopologyDiagram({ source }) {
           role="img"
           aria-label={parsed.title || 'Diagram topologi jaringan'}
           className="topology-svg"
-          style={{ minWidth: `${Math.min(Math.max(540, Math.round(layout.width * 0.8)), 920)}px` }}
+          style={{ width: `${zoom * 100}%`, minWidth: `${minSvgWidth * zoom}px` }}
         >
           {/* Layer 1: Optional subnet/VLAN zones */}
           {parsed.zones.map((z, idx) => {

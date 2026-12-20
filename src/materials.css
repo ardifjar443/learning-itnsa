@@ -955,6 +955,60 @@
   border-bottom: 1px solid var(--border);
 }
 
+.topology-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topology-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.topology-zoom-controls button {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.topology-zoom-controls button:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.topology-zoom-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.topology-zoom-controls button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.topology-zoom-controls span {
+  min-width: 40px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 .topology-title-wrap {
   display: flex;
   align-items: center;
@@ -1001,7 +1055,8 @@
 
 .topology-canvas {
   padding: 14px;
-  overflow-x: auto;
+  max-height: 70vh;
+  overflow: auto;
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 18px 18px;
 }

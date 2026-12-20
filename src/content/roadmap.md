@@ -61,6 +61,8 @@ Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus memban
 - ISC/Kea DHCP Server untuk distribusi IP otomatis
 - Web Server (Apache/Nginx) dengan multiple Virtual Host
 - Konfigurasi HTTPS menggunakan Certificate Authority (CA) internal dengan OpenSSL
+- BIND9 master-slave, transfer zona, record NS/MX ganda, dan forward zone lintas domain
+- Web server lanjutan: timezone, header HTTP kustom, basic authentication, dan file server HTTPS
 ### Network
 - Static route dan default route antar jaringan
 - Dynamic routing OSPF single-area
@@ -84,6 +86,10 @@ Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi g
 - SSH hardening, strategi backup, dan prosedur recovery
 - File sharing Samba dan VPN server dengan OpenVPN
 - Pengayaan sesuai kisi-kisi: Mail Server, LDAP, atau reverse proxy HAProxy
+- Mail server lengkap: TLS negotiable, alias email, dan webmail Roundcube dengan HTTPS
+- Load balancer HAProxy HTTPS (round-robin) dan reverse proxy Nginx
+- Firewall antar site: stateful, DNAT untuk DNS lewat IP eksternal, dan aturan ICMP
+- SSH user file server: port kustom, tanpa sudo, dan login berbasis kunci
 ### Network
 - Access Control List (ACL) standard dan extended
 - Konfigurasi NAT statis, dinamis, dan PAT (NAT Overload)
@@ -147,6 +153,7 @@ Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Foku
 - Windows Server: Active Directory (AD DS), DNS terintegrasi, OU/User/Group, dan Domain Join
 - Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)
 - Windows Server: IIS Web Server, SMB Share, dan NTFS Permission
+- Windows Server: IIS multi-situs dengan host header, Basic Authentication, dan Windows Server Backup terjadwal
 ### Network
 - Studi kasus integrasi Modul A Provinsi 2024 (Cisco Packet Tracer): dasar perangkat, L2, L3, layanan, dan matriks verifikasi
 ### Troubleshooting

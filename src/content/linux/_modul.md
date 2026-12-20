@@ -23,3 +23,10 @@ summary: Penguasaan lingkungan client-server berbasis Debian Linux (fokus utama 
 - [Provinsi] Windows Server: IIS Web Server, SMB Share, dan NTFS Permission
 - [Provinsi] Linux Mail Server (Postfix & Dovecot) serta DNS MX Record
 - [Provinsi] Integrasi hybrid Windows Server & Debian Linux (DNS Conditional Forwarder)
+- [Provinsi] BIND9 master-slave, transfer zona, record NS/MX ganda, dan forward zone lintas domain
+- [Provinsi] Web server lanjutan: timezone, header HTTP kustom, basic authentication, dan file server HTTPS
+- [Provinsi] Mail server lengkap: TLS negotiable, alias email, dan webmail Roundcube
+- [Provinsi] Load balancer HAProxy HTTPS dan reverse proxy Nginx
+- [Provinsi] Firewall antar site: stateful, DNAT DNS, dan aturan ICMP
+- [Provinsi] SSH user file server: port kustom, tanpa sudo, dan login berbasis kunci
+- [Provinsi] Windows Server: IIS multi-situs, basic authentication, dan Windows Server Backup

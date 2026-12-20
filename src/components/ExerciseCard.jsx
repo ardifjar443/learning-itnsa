@@ -9,9 +9,12 @@ const TRACK_LABELS = {
   devops: 'Infra Automation Lab',
 }
 
-export default function ExerciseCard({ lab, isDone }) {
+export default function ExerciseCard({ lab, isDone, compact = false }) {
   return (
-    <Link className={`card exercise-card ${isDone ? 'is-done' : ''}`} to={`/lab/${lab.slug}`}>
+    <Link
+      className={`card exercise-card ${compact ? 'is-compact' : ''} ${isDone ? 'is-done' : ''}`}
+      to={`/lab/${lab.slug}`}
+    >
       <div className="exercise-card-head">
         <span className={`module-badge module-badge-${lab.track}`}>
           <Wrench size={13} aria-hidden="true" />
@@ -36,7 +39,7 @@ export default function ExerciseCard({ lab, isDone }) {
         </span>
         <span className="meta-chip">{lab.difficulty}</span>
         <span className="exercise-cta">
-          Kerjakan soal lab <ArrowRight size={14} aria-hidden="true" />
+          {compact ? 'Buka soal' : 'Kerjakan soal lab'} <ArrowRight size={14} aria-hidden="true" />
         </span>
       </div>
     </Link>

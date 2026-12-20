@@ -40,6 +40,8 @@ Jangan menambahkan konten langsung ke komponen React saat konten dapat dikelola 
 
 - **20 Des 2026 (Penyesuaian Network Systems dengan Modul A Provinsi 2024):** Setelah audit cakupan terhadap soal Modul A, ditambahkan 6 materi Network yang belum ada tanpa menghapus materi lama (`konfigurasi-dasar-seluruh-perangkat`, `vtp-v2-sinkronisasi-vlan`, `link-wan-serial-dan-loopback`, `pat-acl-bernama-dan-ssh-v2-isp`, `hsrp-v1-v2-dan-interface-tracking`, `studi-kasus-modul-a-provinsi-2024`), `lab-16-simulasi-modul-a-provinsi-2024.md`, serta topik baru di `src/content/network/_modul.md` dan `src/content/roadmap.md`.
 
+- **20 Des 2026 (Penyesuaian Client Server dengan Modul C Provinsi 2024):** Setelah audit cakupan terhadap soal Modul C, ditambahkan 7 materi Client Server yang belum ada tanpa menghapus materi lama (`bind9-master-slave-dan-forward-zone`, `web-header-basic-auth-dan-file-server`, `mail-server-tls-alias-dan-roundcube`, `load-balancer-haproxy-https-dan-nginx-reverse-proxy`, `firewall-antar-site-stateful-dnat-dns-dan-icmp`, `ssh-user-file-port-kustom-dan-key-based`, `windows-server-iis-basic-auth-dan-backup`), `lab-17-simulasi-modul-c-provinsi-2024.md`, serta topik baru di `src/content/linux/_modul.md` dan `src/content/roadmap.md`.
+
 ## Menambah Materi atau Sub Bab
 
 1. Salin `src/content/_template.md`.

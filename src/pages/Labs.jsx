@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, Clock, Search, Wrench } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Clock, Search, Wrench } from 'lucide-react'
 import Breadcrumbs from '../components/Breadcrumbs'
 import ExerciseCard from '../components/ExerciseCard'
 import MarkdownRenderer from '../components/MarkdownRenderer'
@@ -13,6 +13,10 @@ export function LabList() {
   const [doneLabs] = useStored('itnsa-done-labs', [])
   const [filter, setFilter] = useState('all')
   const [query, setQuery] = useState('')
+  const [expandedMonth, setExpandedMonth] = useState(() => {
+    const now = new Date()
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  })
 
   const q = query.trim().toLowerCase()
   const finishedCount = labs.filter((l) => doneLabs.includes(l.slug)).length
@@ -29,6 +33,22 @@ export function LabList() {
     })
   }, [filter, q])
 
+  const labsByMonth = useMemo(() => {
+    const groups = new Map()
+    filteredLabs.forEach((lab) => {
+      if (!groups.has(lab.month)) groups.set(lab.month, [])
+      groups.get(lab.month).push(lab)
+    })
+    return [...groups.entries()]
+  }, [filteredLabs])
+
+  useEffect(() => {
+    if (q || !expandedMonth || labsByMonth.length === 0) return
+    if (!labsByMonth.some(([month]) => month === expandedMonth)) {
+      setExpandedMonth(labsByMonth[0][0])
+    }
+  }, [expandedMonth, labsByMonth, q])
+
   const upcomingPractice = roadmap.filter((m) => m.praktik.length > 0 && m.id > '2026-12')
 
   return (
@@ -44,7 +64,7 @@ export function LabList() {
         <span className="eyebrow">Latihan Hands-On · Praktik Terpisah dari Teori</span>
         <h1>Latihan ITNSA</h1>
         <p className="lead">
-          Halaman khusus untuk latihan konfigurasi mandiri di virtual machine dan simulator jaringan. Setiap latihan berisi soal kerja, topologi, ekspektasi hasil, dan kriteria penilaian tanpa langkah konfigurasi.
+          Pilih latihan per bulan atau jalur, lalu buka soal untuk melihat tujuan dan kriteria penilaian.
         </p>
       </div>
 
@@ -57,55 +77,80 @@ export function LabList() {
       </div>
 
       <div className="materials-toolbar">
-        <div className="filters" role="tablist" aria-label="Filter jalur lab">
-          <button
-            type="button"
-            className={filter === 'all' ? 'active' : ''}
-            onClick={() => setFilter('all')}
+        <label className="materials-filter-select">
+          <span>Jalur</span>
+          <select
+            aria-label="Filter jalur latihan"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
           >
-            Semua Lab
-          </button>
-          <button
-            type="button"
-            className={filter === 'linux' ? 'active' : ''}
-            onClick={() => setFilter('linux')}
-          >
-            Client Server Lab
-          </button>
-          <button
-            type="button"
-            className={filter === 'network' ? 'active' : ''}
-            onClick={() => setFilter('network')}
-          >
-            Network Lab
-          </button>
-          <button
-            type="button"
-            className={filter === 'devops' ? 'active' : ''}
-            onClick={() => setFilter('devops')}
-          >
-            Infra Automation Lab
-          </button>
-        </div>
+            <option value="all">Semua latihan</option>
+            <option value="linux">Client Server Lab</option>
+            <option value="network">Network Lab</option>
+            <option value="devops">Infra Automation Lab</option>
+          </select>
+        </label>
 
         <label className="search-box">
           <Search size={15} aria-hidden="true" />
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari judul lab atau tools..."
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Cari latihan"
             aria-label="Cari latihan"
           />
         </label>
       </div>
 
       {filteredLabs.length > 0 ? (
-        <div className="module-grid">
-          {filteredLabs.map((lab) => (
-            <ExerciseCard key={lab.slug} lab={lab} isDone={doneLabs.includes(lab.slug)} />
-          ))}
-        </div>
+        q ? (
+          <div className="module-grid">
+            {filteredLabs.map((lab) => (
+              <ExerciseCard key={lab.slug} lab={lab} isDone={doneLabs.includes(lab.slug)} compact />
+            ))}
+          </div>
+        ) : (
+          <div className="lab-month-list">
+            {labsByMonth.map(([month, monthLabs]) => {
+              const isOpen = expandedMonth === month
+
+              return (
+                <section className="lab-month-group" key={month}>
+                  <button
+                    type="button"
+                    className="lab-month-toggle"
+                    aria-expanded={isOpen}
+                    onClick={() => setExpandedMonth(isOpen ? null : month)}
+                  >
+                    <span className="lab-month-toggle-main">
+                      <strong>{monthName(month)}</strong>
+                      <span className="lab-month-count">{monthLabs.length} latihan</span>
+                    </span>
+                    <span className="lab-month-toggle-meta">
+                      <span>{monthLabs.filter((lab) => doneLabs.includes(lab.slug)).length} selesai</span>
+                      <ChevronDown size={16} className={isOpen ? 'rotated' : ''} aria-hidden="true" />
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="lab-month-content">
+                      <div className="module-grid">
+                        {monthLabs.map((lab) => (
+                          <ExerciseCard
+                            key={lab.slug}
+                            lab={lab}
+                            isDone={doneLabs.includes(lab.slug)}
+                            compact
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </section>
+              )
+            })}
+          </div>
+        )
       ) : (
         <div className="card empty-card">
           <p className="muted">Tidak ada soal lab yang cocok dengan filter atau pencarian saat ini.</p>
@@ -114,29 +159,31 @@ export function LabList() {
 
       {upcomingPractice.length > 0 && (
         <section className="section-block" aria-labelledby="upcoming-labs-heading">
-          <div className="section-top">
-            <div>
-              <h2 id="upcoming-labs-heading">Agenda Praktik Bulan Berikutnya</h2>
-              <p className="muted">Rencana praktikum terjadwal sesuai roadmap (menunggu penulisan modul lab lengkap).</p>
-            </div>
-          </div>
-
-          <div className="upcoming-lab-list">
-            {upcomingPractice.map((m) => (
-              <div className="card upcoming-lab-item" key={m.id}>
-                <div className="upcoming-lab-head">
-                  <span className="month-pill">{monthName(m.id)}</span>
-                  <span className="roadmap-status status-planned">Terjadwal</span>
-                </div>
-                <strong>{m.title}</strong>
-                <ul>
-                  {m.praktik.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+          <details className="upcoming-practice-details">
+            <summary>
+              <span id="upcoming-labs-heading">Agenda praktik bulan berikutnya ({upcomingPractice.length} bulan)</span>
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            <div className="upcoming-practice-content">
+              <p className="muted">Rencana praktikum terjadwal sesuai roadmap.</p>
+              <div className="upcoming-lab-list">
+                {upcomingPractice.map((m) => (
+                  <div className="card upcoming-lab-item" key={m.id}>
+                    <div className="upcoming-lab-head">
+                      <span className="month-pill">{monthName(m.id)}</span>
+                      <span className="roadmap-status status-planned">Terjadwal</span>
+                    </div>
+                    <strong>{m.title}</strong>
+                    <ul>
+                      {m.praktik.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          </details>
         </section>
       )}
     </div>

@@ -8,7 +8,7 @@ export default function RoadmapCard({ item, filter = 'all', isCurrent = false })
 
   const visibleModules = modules
     .filter((m) => filter === 'all' || filter === m.id)
-    .filter((m) => (item[m.id] || []).length > 0 || m.lessons.some((l) => l.month === item.id))
+    .filter((m) => m.lessons.some((l) => l.month === item.id))
 
   const monthLessons = visibleModules.flatMap((m) => m.lessons.filter((l) => l.month === item.id))
   const monthLabs = labs.filter((l) => l.month === item.id && (filter === 'all' || filter === l.track))
@@ -37,7 +37,7 @@ export default function RoadmapCard({ item, filter = 'all', isCurrent = false })
       <div className="roadmap-month-head">
         <div>
           <span className="month-index">{item.tingkat && `Tahap ${item.tingkat} · `}{item.phase} · {monthName(item.id)}</span>
-          <h3>{item.title}</h3>
+          <h3 id={`roadmap-month-title-${item.id}`}>{item.title}</h3>
         </div>
         <span className={`roadmap-status ${statusClass}`}>{statusText}</span>
       </div>
@@ -48,7 +48,6 @@ export default function RoadmapCard({ item, filter = 'all', isCurrent = false })
 
       <div className="track-cols">
         {visibleModules.map((mod) => {
-          const topics = item[mod.id] || []
           const linkedLessons = mod.lessons.filter((l) => l.month === item.id)
           return (
             <div className="track-col" key={mod.id}>
@@ -56,11 +55,6 @@ export default function RoadmapCard({ item, filter = 'all', isCurrent = false })
                 <span className={`mod-dot mod-dot-${mod.id}`} aria-hidden="true" />
                 {mod.title}
               </h4>
-              <ul>
-                {topics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
 
               {linkedLessons.length > 0 && (
                 <div className="linked-lessons">

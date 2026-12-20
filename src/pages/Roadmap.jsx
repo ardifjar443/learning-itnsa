@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Calendar, ShieldCheck } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Calendar, ShieldCheck, X } from 'lucide-react'
 import Breadcrumbs from '../components/Breadcrumbs'
 import ProgressIndicator from '../components/ProgressIndicator'
 import ProgressTracker from '../components/ProgressTracker'
@@ -9,11 +9,21 @@ import { labs, modules, roadmap, useStored } from '../lib/content'
 
 export default function Roadmap() {
   const [filter, setFilter] = useState('all')
+  const [selectedMonth, setSelectedMonth] = useState(null)
   const [doneLessons] = useStored('itnsa-done-lessons', [])
   const [doneLabs] = useStored('itnsa-done-labs', [])
+  const roadmapDetailsDialogRef = useRef(null)
 
   const now = new Date()
   const todayId = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  const selectedItem = roadmap.find((item) => item.id === selectedMonth)
+
+  useEffect(() => {
+    const dialog = roadmapDetailsDialogRef.current
+    if (!dialog) return
+    if (selectedItem && !dialog.open) dialog.showModal()
+    else if (!selectedItem && dialog.open) dialog.close()
+  }, [selectedItem])
 
   const totalLessons = modules.reduce((s, m) => s + m.lessons.length, 0)
   const doneLessonsCount = modules.reduce(
@@ -53,47 +63,74 @@ export default function Roadmap() {
         </div>
       </div>
 
-      <RoadmapMap items={roadmap} modules={modules} />
+      <RoadmapMap
+        items={roadmap}
+        modules={modules}
+        selectedMonth={selectedMonth}
+        onSelectMonth={(monthId) => setSelectedMonth((current) => current === monthId ? null : monthId)}
+      />
 
-      <section className="roadmap-details" aria-labelledby="roadmap-details-heading">
-        <div className="section-top">
-          <div>
-            <h2 id="roadmap-details-heading">Rincian Materi per Bulan</h2>
-            <p className="muted">Pilih modul untuk melihat topik, materi tertulis, dan praktik terjadwal.</p>
-          </div>
-        </div>
+      <dialog
+        className="roadmap-details-dialog"
+        id="roadmap-details"
+        ref={roadmapDetailsDialogRef}
+        aria-labelledby={selectedItem ? `roadmap-month-title-${selectedItem.id}` : undefined}
+        onCancel={() => setSelectedMonth(null)}
+        onClose={() => setSelectedMonth(null)}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            setSelectedMonth(null)
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setSelectedMonth(null)
+        }}
+      >
+        {selectedItem && (
+          <>
+            <div className="roadmap-dialog-top">
+              <span>Rincian materi dan latihan</span>
+              <button
+                type="button"
+                className="roadmap-dialog-close"
+                aria-label="Tutup rincian"
+                onClick={() => setSelectedMonth(null)}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
 
-        <div className="filters" role="tablist" aria-label="Filter modul roadmap">
-          <button
-            type="button"
-            className={filter === 'all' ? 'active' : ''}
-            onClick={() => setFilter('all')}
-          >
-            Semua Modul
-          </button>
-          {modules.map((mod) => (
-            <button
-              type="button"
-              key={mod.id}
-              className={filter === mod.id ? 'active' : ''}
-              onClick={() => setFilter(mod.id)}
-            >
-              {mod.title}
-            </button>
-          ))}
-        </div>
+            <div className="roadmap-dialog-body">
+              <div className="filters" role="tablist" aria-label="Filter modul roadmap">
+                <button
+                  type="button"
+                  className={filter === 'all' ? 'active' : ''}
+                  onClick={() => setFilter('all')}
+                >
+                  Semua Modul
+                </button>
+                {modules.map((mod) => (
+                  <button
+                    type="button"
+                    key={mod.id}
+                    className={filter === mod.id ? 'active' : ''}
+                    onClick={() => setFilter(mod.id)}
+                  >
+                    {mod.title}
+                  </button>
+                ))}
+              </div>
 
-        <div className="roadmap-list">
-          {roadmap.map((item) => (
-            <RoadmapCard
-              item={item}
-              filter={filter}
-              isCurrent={item.id === todayId}
-              key={item.id}
-            />
-          ))}
-        </div>
-      </section>
+              <RoadmapCard
+                item={selectedItem}
+                filter={filter}
+                isCurrent={selectedItem.id === todayId}
+              />
+            </div>
+          </>
+        )}
+      </dialog>
 
       <ProgressTracker />
 

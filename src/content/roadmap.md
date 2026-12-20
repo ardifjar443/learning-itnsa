@@ -185,6 +185,7 @@ Menggabungkan layanan Windows Server dan Debian Linux secara menyeluruh termasuk
 - Verifikasi, debugging playbook (`--syntax-check`, `--check --diff`), dan uji idempotensi
 ### Praktik
 - Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)
+- Lab 17: Simulasi Modul C Provinsi 2024 (site Utara Linux dan site Selatan Windows Server)
 - Menghubungkan zona `provinsi.local` (Windows DNS) dan `app.local` (BIND9) serta menguji layanan email, web, dan file share lintas OS.
 ### Output
 Lingkungan hybrid Windows Server dan Debian Linux saling terhubung penuh melalui DNS Conditional Forwarder dan lulus uji akses layanan dari sisi client.

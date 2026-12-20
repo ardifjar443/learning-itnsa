@@ -1,5 +1,29 @@
+import { Link } from 'react-router-dom'
 import { Trophy } from 'lucide-react'
 import { monthName } from '../lib/content'
+
+const IGNORED_TOPIC_WORDS = new Set([
+  'dan', 'dengan', 'untuk', 'pada', 'dalam', 'dari', 'sebagai', 'yang', 'atau',
+  'secara', 'setelah', 'sesuai', 'melalui', 'terhadap', 'antar', 'seluruh',
+  'dasar', 'pengenalan', 'pengantar', 'pengayaan', 'lanjutan', 'konfigurasi',
+  'server', 'modul', 'materi', 'jaringan', 'sistem',
+])
+
+function findRelatedLesson(topic, lessons) {
+  const topicWords = new Set(
+    topic.toLowerCase().match(/[a-z0-9]+/g)?.filter((word) => word.length > 2 && !IGNORED_TOPIC_WORDS.has(word)) || [],
+  )
+  const candidates = lessons.map((lesson) => {
+    const lessonWords = new Set(
+      `${lesson.title} ${lesson.summary}`.toLowerCase().match(/[a-z0-9]+/g)?.filter((word) => word.length > 2 && !IGNORED_TOPIC_WORDS.has(word)) || [],
+    )
+    const matches = [...topicWords].filter((word) => lessonWords.has(word)).length
+    return { lesson, matches, ratio: matches / Math.max(topicWords.size, 1) }
+  }).sort((a, b) => b.matches - a.matches || b.ratio - a.ratio)
+
+  const best = candidates[0]
+  return best && (best.matches >= 2 || lessons.length === 1) ? best.lesson : null
+}
 
 const levelClass = (level = '') => {
   const normalized = level.toLowerCase()
@@ -15,8 +39,10 @@ const MODULE_LABELS = {
   devops: 'Infrastructure Programmable & Automation',
 }
 
-function ModuleNode({ module, topics, side }) {
+function ModuleNode({ module, topics, month, side }) {
   const displayName = MODULE_LABELS[module.id] || module.title
+  const monthLessons = module.lessons.filter((lesson) => lesson.month === month)
+
   return (
     <article className={`roadmap-map-module roadmap-map-side-${side} roadmap-map-module-${module.id}`}>
       <h3>
@@ -24,21 +50,37 @@ function ModuleNode({ module, topics, side }) {
         {displayName}
       </h3>
       <ul>
-        {topics.map((topic) => <li key={topic}>{topic}</li>)}
+        {topics.map((topic) => {
+          const lesson = findRelatedLesson(topic, monthLessons)
+          return (
+            <li key={topic}>
+              {lesson ? (
+                <Link
+                  className="roadmap-map-topic-link"
+                  to={`/materi/${module.id}/${lesson.slug}`}
+                  aria-label={`Buka materi ${lesson.title} terkait topik ${topic}`}
+                  title={`Buka materi: ${lesson.title}`}
+                >
+                  {topic}
+                </Link>
+              ) : topic}
+            </li>
+          )
+        })}
       </ul>
     </article>
   )
 }
 
-function PhaseNode({ item, modules }) {
+function PhaseNode({ item, modules, selectedMonth, onSelectMonth }) {
   const activeModules = modules.filter((module) => (item[module.id] || []).length > 0)
   const [leftModule, ...rightModules] = activeModules
-  const detailId = `roadmap-month-${item.id}`
+  const isSelected = selectedMonth === item.id
 
   return (
     <article className="roadmap-map-row">
       {leftModule && (
-        <ModuleNode module={leftModule} topics={item[leftModule.id]} side="left" />
+        <ModuleNode module={leftModule} topics={item[leftModule.id]} month={item.id} side="left" />
       )}
 
       <div className="roadmap-map-center">
@@ -47,10 +89,11 @@ function PhaseNode({ item, modules }) {
         </span>
         <button
           type="button"
-          className={`roadmap-map-node roadmap-map-node-${levelClass(item.level)} roadmap-map-stage-${item.tingkat.toLowerCase()}`}
-          onClick={() => document.getElementById(detailId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className={`roadmap-map-node roadmap-map-node-${levelClass(item.level)} roadmap-map-stage-${item.tingkat.toLowerCase()} ${isSelected ? 'is-selected' : ''}`}
+          onClick={() => onSelectMonth(item.id)}
           aria-label={`Buka rincian ${monthName(item.id)}: ${item.title}`}
-          aria-controls={detailId}
+          aria-controls="roadmap-details"
+          aria-expanded={isSelected}
         >
           <small>{item.phase} · {monthName(item.id)}</small>
           <strong>{item.title}</strong>
@@ -64,6 +107,7 @@ function PhaseNode({ item, modules }) {
               key={module.id}
               module={module}
               topics={item[module.id]}
+              month={item.id}
               side="right"
             />
           ))}
@@ -73,7 +117,7 @@ function PhaseNode({ item, modules }) {
   )
 }
 
-export default function RoadmapMap({ items, modules }) {
+export default function RoadmapMap({ items, modules, selectedMonth, onSelectMonth }) {
   const district = items.filter((item) => item.tingkat === 'Kabupaten')
   const province = items.filter((item) => item.tingkat === 'Provinsi')
   const districtGoal = district[district.length - 1]?.output
@@ -83,7 +127,7 @@ export default function RoadmapMap({ items, modules }) {
       <div className="roadmap-map-heading">
         <div>
           <h2 id="roadmap-map-heading">Peta Jalur Belajar</h2>
-          <p className="muted">Ikuti node dari atas ke bawah. Cabang menunjukkan modul dan topik pada setiap fase.</p>
+          <p className="muted">Klik node bulan untuk membuka popup rincian materi dan latihan. Tutup dengan tombol Tutup atau tekan Esc.</p>
         </div>
         <div className="roadmap-map-legend" aria-label="Legenda tingkat materi">
           {[
@@ -101,7 +145,15 @@ export default function RoadmapMap({ items, modules }) {
       <div className="roadmap-map-flow">
         <div className="roadmap-map-root">Persiapan LKS ITNSA 2027</div>
 
-        {district.map((item) => <PhaseNode key={item.id} item={item} modules={modules} />)}
+        {district.map((item) => (
+          <PhaseNode
+            key={item.id}
+            item={item}
+            modules={modules}
+            selectedMonth={selectedMonth}
+            onSelectMonth={onSelectMonth}
+          />
+        ))}
 
         <div className="roadmap-map-goal">
           <Trophy size={20} aria-hidden="true" />
@@ -115,7 +167,15 @@ export default function RoadmapMap({ items, modules }) {
         {province.length > 0 && (
           <div className="roadmap-map-transition">Lanjut ke tahap Provinsi</div>
         )}
-        {province.map((item) => <PhaseNode key={item.id} item={item} modules={modules} />)}
+        {province.map((item) => (
+          <PhaseNode
+            key={item.id}
+            item={item}
+            modules={modules}
+            selectedMonth={selectedMonth}
+            onSelectMonth={onSelectMonth}
+          />
+        ))}
       </div>
     </section>
   )

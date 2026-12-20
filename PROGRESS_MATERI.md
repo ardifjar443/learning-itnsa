@@ -20,6 +20,8 @@ Terakhir diperbarui: 19 Desember 2026
 - **20 Des 2026 (Infra Automation Tingkat Provinsi — Acuan Modul B 2024):** Ditambahkan 5 materi Ansible (`ansible-arsitektur-inventory-dan-idempotensi`, `ansible-otomasi-linux-hostname-dns-dan-client`, `ansible-otomasi-nginx-jinja2-dan-users-csv`, `ansible-otomasi-windows-server-winrm`, `ansible-verifikasi-debugging-dan-best-practice`) dan soal `lab-15-otomasi-ansible-linux-dan-windows.md`.
 - **20 Des 2026 (Penyesuaian Network Systems dengan Modul A Provinsi 2024):** Setelah audit cakupan terhadap soal Modul A, ditambahkan 6 materi Network yang belum ada tanpa menghapus materi lama: `konfigurasi-dasar-seluruh-perangkat` (2026-12), `vtp-v2-sinkronisasi-vlan` (2027-01), `link-wan-serial-dan-loopback` (2027-02), `pat-acl-bernama-dan-ssh-v2-isp` dan `hsrp-v1-v2-dan-interface-tracking` (2027-03), serta `studi-kasus-modul-a-provinsi-2024` (2027-06). Ditambahkan juga `lab-16-simulasi-modul-a-provinsi-2024.md` dan topik baru di `src/content/network/_modul.md`.
 
+- **20 Des 2026 (Penyesuaian Client Server dengan Modul C Provinsi 2024):** Setelah audit cakupan terhadap soal Modul C, ditambahkan 7 materi Client Server yang belum ada tanpa menghapus materi lama: `bind9-master-slave-dan-forward-zone` dan `web-header-basic-auth-dan-file-server` (2027-02), `mail-server-tls-alias-dan-roundcube`, `load-balancer-haproxy-https-dan-nginx-reverse-proxy`, `firewall-antar-site-stateful-dnat-dns-dan-icmp`, dan `ssh-user-file-port-kustom-dan-key-based` (2027-03), serta `windows-server-iis-basic-auth-dan-backup` (2027-06). Ditambahkan juga `lab-17-simulasi-modul-c-provinsi-2024.md` serta topik baru di `src/content/linux/_modul.md` dan `src/content/roadmap.md`.
+
 ## Materi yang sudah tersedia
 
 | Periode | Linux | Network | Modul tingkat Provinsi |
@@ -52,6 +54,7 @@ Terakhir diperbarui: 19 Desember 2026
 | Lab 14 | Juni 2027 | Linux (Client Server - Provinsi) | Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS, SMB & NTFS) |
 | Lab 15 | Juli 2027 | DevOps (Infra Automation - Provinsi) | Otomasi infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B 2024) |
 | Lab 16 | Juni 2027 | Network (Provinsi) | Simulasi Modul A 2024: EtherChannel LACP, VTPv2, STP, OSPF process 5, HSRP v1/v2, DHCP, PAT, SSH v2 |
+| Lab 17 | Juli 2027 | Linux (Client Server - Provinsi) | Simulasi Modul C 2024: DHCP, DNS master-slave, CA, web, mail, SSH, HAProxy, firewall, AD DS, IIS, backup, reverse proxy |
 
 Semua soal mengikuti format `AGENTS.md`: berisi tugas dan kondisi akhir yang dapat diuji, tanpa langkah atau perintah solusi.
 

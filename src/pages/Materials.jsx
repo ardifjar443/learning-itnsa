@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, Clock, GitBranch, List, Network, Search, Terminal, Wrench } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Clock, List, Search } from 'lucide-react'
 import Breadcrumbs from '../components/Breadcrumbs'
 import LessonCard from '../components/LessonCard'
 import MarkdownRenderer from '../components/MarkdownRenderer'
@@ -10,17 +10,11 @@ import ProgressIndicator from '../components/ProgressIndicator'
 import TableOfContents from '../components/TableOfContents'
 import { modules, monthName, recordActivity, useStored } from '../lib/content'
 
-const moduleIcons = {
-  linux: Terminal,
-  network: Network,
-  troubleshooting: Wrench,
-  devops: GitBranch,
-}
-
 export function MaterialList() {
   const [done] = useStored('itnsa-done-lessons', [])
   const [filter, setFilter] = useState('all')
   const [query, setQuery] = useState('')
+  const [expandedModules, setExpandedModules] = useState({})
   const [expandedSyllabus, setExpandedSyllabus] = useState({})
 
   const q = query.trim().toLowerCase()
@@ -40,6 +34,7 @@ export function MaterialList() {
         })
         return { ...mod, modNumber, filteredLessons }
       })
+      .filter((mod) => !q || mod.filteredLessons.length > 0)
   }, [filter, q])
 
   const toggleSyllabus = (id) => {
@@ -54,129 +49,141 @@ export function MaterialList() {
         <span className="eyebrow">Kurikulum Belajar · Kabupaten dan Provinsi</span>
         <h1>Materi Pembelajaran</h1>
         <p className="lead">
-          Materi Kabupaten berfokus pada Client Server Environment (Debian Linux + pengantar Windows Server) dan Network Systems - Cisco Packet Tracer. Modul Network Troubleshooting - Packet Tracer dan Infrastructure Programmable &amp; Automation menjadi pengantar tambahan untuk tahap Provinsi.
+          Jelajahi subbab per modul atau cari materi berdasarkan judul, ringkasan, dan isi.
         </p>
       </div>
 
       <div className="materials-toolbar">
-        <div className="filters" role="tablist" aria-label="Filter modul">
-          <button
-            type="button"
-            className={filter === 'all' ? 'active' : ''}
-            onClick={() => setFilter('all')}
+        <label className="materials-filter-select">
+          <span>Modul</span>
+          <select
+            aria-label="Filter modul"
+            value={filter}
+            onChange={(event) => {
+              setFilter(event.target.value)
+              setExpandedModules({})
+            }}
           >
-            Semua Modul
-          </button>
-          {modules.map((mod) => {
-            return (
-              <button
-                type="button"
-                key={mod.id}
-                className={filter === mod.id ? 'active' : ''}
-                onClick={() => setFilter(mod.id)}
-              >
-                {mod.title}
-              </button>
-            )
-          })}
-        </div>
+            <option value="all">Semua Modul</option>
+            {modules.map((mod) => <option key={mod.id} value={mod.id}>{mod.shortTitle}</option>)}
+          </select>
+        </label>
 
         <label className="search-box">
           <Search size={15} aria-hidden="true" />
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari sub bab, perintah, atau topik..."
+            onChange={(event) => {
+              setQuery(event.target.value)
+              setExpandedModules({})
+            }}
+            placeholder="Cari materi"
             aria-label="Cari materi"
           />
         </label>
       </div>
 
-      <div className="tracks-stack">
-        {orderedModules.map((mod) => {
-          const Icon = moduleIcons[mod.id] || Terminal
-          const finishedCount = mod.lessons.filter((l) => done.includes(`${mod.id}/${l.slug}`)).length
-          const isOpen = Boolean(expandedSyllabus[mod.id])
+      {orderedModules.length > 0 ? (
+        <div className="tracks-stack">
+          {orderedModules.map((mod) => {
+            const finishedCount = mod.lessons.filter((l) => done.includes(`${mod.id}/${l.slug}`)).length
+            const isOpen = Object.prototype.hasOwnProperty.call(expandedModules, mod.id)
+              ? expandedModules[mod.id]
+              : Boolean(q || filter === mod.id)
 
-          return (
-            <section className="card track-section" key={mod.id}>
-              <div className="track-section-head">
-                <div>
-                  <div className="track-badges">
-                    <span className={`module-badge module-badge-${mod.id}`}>
-                      <Icon size={15} aria-hidden="true" />
-                      {mod.shortTitle}
-                    </span>
-                    <span className="meta-chip">Level: {mod.difficulty}</span>
-                    <span className="meta-chip">{mod.syllabus.length} topik kurikulum</span>
-                  </div>
-                  <h2>{mod.title}</h2>
-                  <p className="muted">{mod.summary}</p>
-                </div>
-
-                <div className="track-progress-box">
-                  <ProgressIndicator
-                    label="Progres sub bab tersedia"
-                    current={finishedCount}
-                    total={mod.lessons.length}
-                  />
-                </div>
-              </div>
-
-              <div className="track-lessons-block">
-                <h3>Sub Bab Tersedia ({mod.filteredLessons.length})</h3>
-                {mod.filteredLessons.length > 0 ? (
-                  <div className="lesson-cards-stack">
-                    {mod.filteredLessons.map((lesson) => {
-                      const realIndex = mod.lessons.findIndex((item) => item.slug === lesson.slug)
-                      return (
-                        <LessonCard
-                          key={lesson.slug}
-                          moduleId={mod.id}
-                          moduleNumber={mod.modNumber}
-                          index={realIndex}
-                          lesson={lesson}
-                          isDone={done.includes(`${mod.id}/${lesson.slug}`)}
-                        />
-                      )
-                    })}
-                  </div>
-                ) : (
-                  <p className="muted empty-state">
-                    {q ? `Tidak ada sub bab yang cocok dengan "${query}".` : 'Belum ada sub bab tertulis pada modul ini.'}
-                  </p>
-                )}
-              </div>
-
-              {mod.syllabus.length > 0 && (
-                <div className="syllabus-block">
-                  <button
-                    type="button"
-                    className="syllabus-toggle"
-                    onClick={() => toggleSyllabus(mod.id)}
-                    aria-expanded={isOpen}
-                  >
-                    <span>Peta Topik Kurikulum Lengkap ({mod.syllabus.length} topik)</span>
+            return (
+              <section className="card track-section" key={mod.id}>
+                <button
+                  type="button"
+                  className="track-section-toggle"
+                  aria-expanded={isOpen}
+                  onClick={() => setExpandedModules((previous) => ({
+                    ...previous,
+                    [mod.id]: !isOpen,
+                  }))}
+                >
+                  <span className="track-section-toggle-main">
+                    <strong>{mod.title}</strong>
+                  </span>
+                  <span className="track-section-toggle-meta">
+                    <span>{q ? `${mod.filteredLessons.length} hasil` : `${mod.lessons.length} subbab`}</span>
+                    <span>{finishedCount}/{mod.lessons.length} selesai</span>
                     <ChevronDown size={16} className={isOpen ? 'rotated' : ''} aria-hidden="true" />
-                  </button>
+                  </span>
+                </button>
 
-                  {isOpen && (
-                    <ol className="syllabus-list">
-                      {mod.syllabus.map((topic, idx) => (
-                        <li key={topic}>
-                          <span className="syllabus-num">{String(idx + 1).padStart(2, '0')}</span>
-                          <span>{topic}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                </div>
-              )}
-            </section>
-          )
-        })}
-      </div>
+                {isOpen && (
+                  <div className="track-section-content">
+                    <div className="track-section-head">
+                      <p className="muted">{mod.summary}</p>
+                      <div className="track-progress-box">
+                        <ProgressIndicator
+                          label="Progres sub bab tersedia"
+                          current={finishedCount}
+                          total={mod.lessons.length}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="track-lessons-block">
+                      <h3>Subbab tersedia ({mod.filteredLessons.length})</h3>
+                      <div className="lesson-cards-stack">
+                        {mod.filteredLessons.map((lesson) => {
+                          const realIndex = mod.lessons.findIndex((item) => item.slug === lesson.slug)
+                          return (
+                            <LessonCard
+                              key={lesson.slug}
+                              moduleId={mod.id}
+                              moduleNumber={mod.modNumber}
+                              index={realIndex}
+                              lesson={lesson}
+                              isDone={done.includes(`${mod.id}/${lesson.slug}`)}
+                            />
+                          )
+                        })}
+                      </div>
+                    </div>
+
+                    {mod.syllabus.length > 0 && (
+                      <div className="syllabus-block">
+                        <button
+                          type="button"
+                          className="syllabus-toggle"
+                          onClick={() => toggleSyllabus(mod.id)}
+                          aria-expanded={Boolean(expandedSyllabus[mod.id])}
+                        >
+                          <span>Peta topik kurikulum ({mod.syllabus.length})</span>
+                          <ChevronDown
+                            size={16}
+                            className={expandedSyllabus[mod.id] ? 'rotated' : ''}
+                            aria-hidden="true"
+                          />
+                        </button>
+
+                        {expandedSyllabus[mod.id] && (
+                          <ol className="syllabus-list">
+                            {mod.syllabus.map((topic, idx) => (
+                              <li key={topic}>
+                                <span className="syllabus-num">{String(idx + 1).padStart(2, '0')}</span>
+                                <span>{topic}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </section>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="card empty-card">
+          <p className="muted">Tidak ada materi yang cocok dengan pencarian ini.</p>
+        </div>
+      )}
     </div>
   )
 }

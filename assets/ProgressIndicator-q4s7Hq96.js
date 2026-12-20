@@ -1,4 +1,4 @@
-import{a as e,c as t,n,t as r}from"./index-CnMUHj7v.js";var i={name:`arrow-right`,size:24,node:[[`path`,{d:`M5 12h14`,key:`1ays0h`}],[`path`,{d:`m12 5 7 7-7 7`,key:`xquz4c`}]]};i.node;var a=n(i),o={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};o.node;var s=n(o),c={name:`wrench`,size:24,node:[[`path`,{d:`M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z`,key:`1ngwbx`}]]};c.node;var l=n(c),u=t(e(),1),d=Object.assign({"../content/roadmap.md":`<!-- Format: "## YYYY-MM | Judul", lalu ### Tingkat, ### Level, ### Tujuan, bagian modul, ### Praktik, dan ### Output. -->\r
+import{a as e,c as t,n,t as r}from"./index-Dhx676XR.js";var i={name:`arrow-right`,size:24,node:[[`path`,{d:`M5 12h14`,key:`1ays0h`}],[`path`,{d:`m12 5 7 7-7 7`,key:`xquz4c`}]]};i.node;var a=n(i),o={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};o.node;var s=n(o),c={name:`wrench`,size:24,node:[[`path`,{d:`M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z`,key:`1ngwbx`}]]};c.node;var l=n(c),u=t(e(),1),d=Object.assign({"../content/roadmap.md":`<!-- Format: "## YYYY-MM | Judul", lalu ### Tingkat, ### Level, ### Tujuan, bagian modul, ### Praktik, dan ### Output. -->\r
 \r
 ## 2026-12 | Fondasi Client Server dan Jaringan\r
 ### Tingkat\r
@@ -61,6 +61,8 @@ Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus memban
 - ISC/Kea DHCP Server untuk distribusi IP otomatis\r
 - Web Server (Apache/Nginx) dengan multiple Virtual Host\r
 - Konfigurasi HTTPS menggunakan Certificate Authority (CA) internal dengan OpenSSL\r
+- BIND9 master-slave, transfer zona, record NS/MX ganda, dan forward zone lintas domain\r
+- Web server lanjutan: timezone, header HTTP kustom, basic authentication, dan file server HTTPS\r
 ### Network\r
 - Static route dan default route antar jaringan\r
 - Dynamic routing OSPF single-area\r
@@ -84,6 +86,10 @@ Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi g
 - SSH hardening, strategi backup, dan prosedur recovery\r
 - File sharing Samba dan VPN server dengan OpenVPN\r
 - Pengayaan sesuai kisi-kisi: Mail Server, LDAP, atau reverse proxy HAProxy\r
+- Mail server lengkap: TLS negotiable, alias email, dan webmail Roundcube dengan HTTPS\r
+- Load balancer HAProxy HTTPS (round-robin) dan reverse proxy Nginx\r
+- Firewall antar site: stateful, DNAT untuk DNS lewat IP eksternal, dan aturan ICMP\r
+- SSH user file server: port kustom, tanpa sudo, dan login berbasis kunci\r
 ### Network\r
 - Access Control List (ACL) standard dan extended\r
 - Konfigurasi NAT statis, dinamis, dan PAT (NAT Overload)\r
@@ -147,6 +153,7 @@ Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Foku
 - Windows Server: Active Directory (AD DS), DNS terintegrasi, OU/User/Group, dan Domain Join\r
 - Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)\r
 - Windows Server: IIS Web Server, SMB Share, dan NTFS Permission\r
+- Windows Server: IIS multi-situs dengan host header, Basic Authentication, dan Windows Server Backup terjadwal\r
 ### Network\r
 - Studi kasus integrasi Modul A Provinsi 2024 (Cisco Packet Tracer): dasar perangkat, L2, L3, layanan, dan matriks verifikasi\r
 ### Troubleshooting\r
@@ -1044,31 +1051,38 @@ Jika alur otomatis gagal, pada tahap pengantar cukup identifikasi bagian yang ga
 - [ ] Saya memahami urutan version control, CI, delivery/deployment, dan monitoring.\r
 - [ ] Saya dapat membedakan CI, continuous delivery, dan continuous deployment.\r
 - [ ] Saya memahami risiko credential dan kebutuhan verifikasi sebelum rilis.\r
-`,"../content/linux/_modul.md":`---
-title: Client Server Environment
-shortTitle: Client Server
-difficulty: Pemula → Menengah
-summary: Penguasaan lingkungan client-server berbasis Debian Linux (fokus utama tingkat Kabupaten) beserta pengenalan awal Windows Server sebagai bekal cadangan dan transisi ke Provinsi.
----
-
-- Instalasi Debian Server di virtual machine
-- Manajemen filesystem, direktori, dan perintah CLI dasar
-- Manajemen user, group, dan permission/ownership
-- Manajemen paket perangkat lunak dengan APT
-- Manajemen proses dan layanan dengan systemd
-- Konfigurasi IP statis, hostname, dan layanan SSH
-- Pendahuluan Windows Server (peran dasar, AD DS, DNS, DHCP, dan perbandingan dengan Linux)
-- Manajemen storage, partisi, mount, RAID, dan LVM
-- DNS Server (BIND9 forward & reverse zone)
-- DHCP Server untuk distribusi alamat IP otomatis
-- Web Server (Apache/Nginx), Virtual Host, dan HTTPS
-- Firewall host dengan nftables
-- Backup, recovery, dan hardening dasar server
-- [Provinsi] Windows Server: AD DS, DNS terintegrasi, OU/User/Group, dan Domain Join
-- [Provinsi] Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)
-- [Provinsi] Windows Server: IIS Web Server, SMB Share, dan NTFS Permission
-- [Provinsi] Linux Mail Server (Postfix & Dovecot) serta DNS MX Record
-- [Provinsi] Integrasi hybrid Windows Server & Debian Linux (DNS Conditional Forwarder)
+`,"../content/linux/_modul.md":`---\r
+title: Client Server Environment\r
+shortTitle: Client Server\r
+difficulty: Pemula → Menengah\r
+summary: Penguasaan lingkungan client-server berbasis Debian Linux (fokus utama tingkat Kabupaten) beserta pengenalan awal Windows Server sebagai bekal cadangan dan transisi ke Provinsi.\r
+---\r
+\r
+- Instalasi Debian Server di virtual machine\r
+- Manajemen filesystem, direktori, dan perintah CLI dasar\r
+- Manajemen user, group, dan permission/ownership\r
+- Manajemen paket perangkat lunak dengan APT\r
+- Manajemen proses dan layanan dengan systemd\r
+- Konfigurasi IP statis, hostname, dan layanan SSH\r
+- Pendahuluan Windows Server (peran dasar, AD DS, DNS, DHCP, dan perbandingan dengan Linux)\r
+- Manajemen storage, partisi, mount, RAID, dan LVM\r
+- DNS Server (BIND9 forward & reverse zone)\r
+- DHCP Server untuk distribusi alamat IP otomatis\r
+- Web Server (Apache/Nginx), Virtual Host, dan HTTPS\r
+- Firewall host dengan nftables\r
+- Backup, recovery, dan hardening dasar server\r
+- [Provinsi] Windows Server: AD DS, DNS terintegrasi, OU/User/Group, dan Domain Join\r
+- [Provinsi] Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)\r
+- [Provinsi] Windows Server: IIS Web Server, SMB Share, dan NTFS Permission\r
+- [Provinsi] Linux Mail Server (Postfix & Dovecot) serta DNS MX Record\r
+- [Provinsi] Integrasi hybrid Windows Server & Debian Linux (DNS Conditional Forwarder)\r
+- [Provinsi] BIND9 master-slave, transfer zona, record NS/MX ganda, dan forward zone lintas domain\r
+- [Provinsi] Web server lanjutan: timezone, header HTTP kustom, basic authentication, dan file server HTTPS\r
+- [Provinsi] Mail server lengkap: TLS negotiable, alias email, dan webmail Roundcube\r
+- [Provinsi] Load balancer HAProxy HTTPS dan reverse proxy Nginx\r
+- [Provinsi] Firewall antar site: stateful, DNAT DNS, dan aturan ICMP\r
+- [Provinsi] SSH user file server: port kustom, tanpa sudo, dan login berbasis kunci\r
+- [Provinsi] Windows Server: IIS multi-situs, basic authentication, dan Windows Server Backup\r
 `,"../content/linux/bind9-dns-server.md":`---
 title: DNS Server dengan BIND9 (Forward dan Reverse Zone)
 month: 2027-02
@@ -1335,6 +1349,296 @@ Jika BIND9 gagal start atau tidak menjawab:
 - [ ] Saya dapat membuat forward dan reverse zone di BIND9
 - [ ] Saya dapat memvalidasi file zone dengan named-checkzone
 - [ ] Saya dapat menguji DNS dengan dig dan nslookup
+`,"../content/linux/bind9-master-slave-dan-forward-zone.md":`---
+title: BIND9 Master-Slave, Transfer Zona, dan Forward Zone Lintas Domain
+month: 2027-02
+order: 5
+difficulty: Menengah
+duration: 60 menit
+prerequisites: BIND9 DNS Server (forward dan reverse zone), IP statis, dan dasar firewall
+summary: Membangun dua DNS server (master dan slave) untuk satu domain dengan transfer zona, record NS ganda, A, dan MX, menambahkan forward zone agar domain milik site lain dapat diresolusi, serta memverifikasi sinkronisasi zona.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Menjelaskan peran DNS master (primary) dan slave (secondary) serta alur transfer zona.
+- Mengonfigurasi zona master dengan \`allow-transfer\` dan \`also-notify\`.
+- Mengonfigurasi zona slave yang menyalin data dari master.
+- Membuat record NS ganda, A, dan MX pada zona.
+- Menambahkan forward zone ke DNS server site lain agar domain tersebut dapat diresolusi.
+- Memverifikasi sinkronisasi zona dan memperbaiki kesalahan umum.
+
+## Prasyarat
+
+- Materi BIND9 DNS Server (forward zone, reverse zone, dan forwarder).
+- Materi DHCP Server dan IP statis Debian.
+- Dua server Debian pada satu jaringan.
+
+## Penjelasan Konsep
+
+Satu domain sebaiknya dilayani minimal dua name server agar tetap dapat diresolusi saat salah satu mati. Data zona hanya diedit di **master**, lalu **slave** menyalinnya otomatis lewat **transfer zona** (AXFR/IXFR).
+
+| Peran | Fungsi | Berkas zona |
+|---|---|---|
+| Master (primary) | Sumber data, tempat zona diedit | \`/etc/bind/db.<domain>\` |
+| Slave (secondary) | Salinan read-only dari master | \`/var/cache/bind/db.<domain>\` |
+
+Alur sinkronisasi:
+
+1. Master menaikkan **serial** pada SOA setelah zona diubah.
+2. Master mengirim pesan \`NOTIFY\` ke slave (\`also-notify\`).
+3. Slave membandingkan serial, lalu meminta transfer bila serial master lebih besar.
+4. Master hanya melayani transfer ke alamat yang tercantum pada \`allow-transfer\`.
+
+> [!WARNING]
+> Jika serial tidak dinaikkan setelah mengedit zona, slave tidak menyalin perubahan dan kedua server memberi jawaban berbeda.
+
+Jenis record yang dipakai pada materi ini:
+
+| Tipe | Contoh | Keterangan |
+|---|---|---|
+| NS | \`@ IN NS ns1.utara.site.\` | Daftar name server resmi domain |
+| A | \`ns1 IN A 192.168.10.11\` | Nama ke alamat IPv4 |
+| MX | \`@ IN MX 10 mail.utara.site.\` | Server email, angka kecil berarti prioritas lebih tinggi |
+
+**Forward zone** (\`type forward\`) mengarahkan query untuk domain tertentu ke DNS server lain. Ini berbeda dari \`forwarders\` global yang berlaku untuk semua domain.
+
+> [!NOTE]
+> Pada BIND 9.18 (Debian 12), istilah \`primary\` dan \`secondary\` menggantikan \`master\` dan \`slave\`. Kedua istilah lama tetap diterima.
+
+## Contoh Praktis
+
+Site utara memiliki \`LINSRV1\` (master) dan \`LINSRV2\` (slave) untuk domain \`utara.site\`. Domain \`selatan.site\` dilayani DNS server lain di \`103.10.70.120\`.
+
+\`\`\`topology
+title: DNS Master-Slave dan Forward Zone
+subtitle: LINSRV1 master, LINSRV2 slave, dan forward ke DNS site selatan
+zone "Utara Site 192.168.10.0/24" 0,0 2,1
+node srv1 [linux] "LINSRV1 (Master)" ip: 192.168.10.11/24 @ 0,0
+node srv2 [linux] "LINSRV2 (Slave)" ip: 192.168.10.12/24 @ 2,0
+node clt [pc] "LINCLT" ip: DHCP @ 1,1
+node fw [firewall] "FW-UTARA" ip: 192.168.10.1/24 @ 1,2
+node sel [server] "DNS Selatan" ip: 103.10.70.120/23 @ 1,3
+link srv1 -- srv2 "Transfer zona (TCP 53)"
+link clt -- srv1 "Query DNS"
+link srv1 -- fw "Gateway"
+link fw -. sel "Forward selatan.site"
+note: Zona hanya diedit di master. Slave menyalin lewat transfer zona.
+\`\`\`
+
+| Record | Nama | Nilai |
+|---|---|---|
+| NS | \`utara.site\` | \`ns1.utara.site\`, \`ns2.utara.site\` |
+| A | \`ns1\` | \`192.168.10.11\` |
+| A | \`ns2\` | \`192.168.10.12\` |
+| A | \`linsrv1\` | \`192.168.10.11\` |
+| A | \`linsrv2\` | \`192.168.10.12\` |
+| A | \`www\` | \`103.10.70.110\` |
+| A | \`file\` | \`192.168.10.12\` |
+| MX | \`utara.site\` | \`10 mail.utara.site\` |
+
+## Perintah dan Konfigurasi
+
+### 1. Memasang BIND9 pada kedua server
+
+\`\`\`bash
+apt update
+apt install -y bind9 bind9-utils dnsutils
+systemctl enable --now named
+\`\`\`
+
+### 2. Opsi global pada \`LINSRV1\`
+
+Edit \`/etc/bind/named.conf.options\`:
+
+\`\`\`text
+options {
+    directory "/var/cache/bind";
+    recursion yes;
+    allow-query { any; };
+    dnssec-validation no;
+    listen-on { any; };
+};
+\`\`\`
+
+### 3. Zona master pada \`LINSRV1\`
+
+Edit \`/etc/bind/named.conf.local\`:
+
+\`\`\`text
+zone "utara.site" {
+    type master;
+    file "/etc/bind/db.utara.site";
+    notify yes;
+    allow-transfer { 192.168.10.12; };
+    also-notify { 192.168.10.12; };
+};
+
+zone "selatan.site" {
+    type forward;
+    forward only;
+    forwarders { 103.10.70.120; };
+};
+\`\`\`
+
+Buat \`/etc/bind/db.utara.site\`:
+
+\`\`\`text
+$TTL 604800
+@   IN  SOA ns1.utara.site. admin.utara.site. (
+            2024050101 ; serial
+            604800     ; refresh
+            86400      ; retry
+            2419200    ; expire
+            604800 )   ; negative cache
+
+@       IN  NS  ns1.utara.site.
+@       IN  NS  ns2.utara.site.
+@       IN  MX  10 mail.utara.site.
+
+ns1     IN  A   192.168.10.11
+ns2     IN  A   192.168.10.12
+linsrv1 IN  A   192.168.10.11
+linsrv2 IN  A   192.168.10.12
+www     IN  A   103.10.70.110
+file    IN  A   192.168.10.12
+mail    IN  A   192.168.10.11
+\`\`\`
+
+Record \`mail\` ditambahkan agar nama pada MX dapat diresolusi.
+
+Validasi dan muat ulang:
+
+\`\`\`bash
+named-checkconf
+named-checkzone utara.site /etc/bind/db.utara.site
+systemctl restart named
+\`\`\`
+
+### 4. Zona slave pada \`LINSRV2\`
+
+Edit \`/etc/bind/named.conf.local\`:
+
+\`\`\`text
+zone "utara.site" {
+    type slave;
+    file "/var/cache/bind/db.utara.site";
+    masters { 192.168.10.11; };
+};
+\`\`\`
+
+Pada \`named.conf.options\` di \`LINSRV2\`, aktifkan \`recursion yes;\` dan \`allow-query { any; };\`. Lalu:
+
+\`\`\`bash
+named-checkconf
+systemctl restart named
+ls -l /var/cache/bind/
+\`\`\`
+
+Berkas \`db.utara.site\` muncul di \`/var/cache/bind/\` setelah transfer berhasil.
+
+### 5. Firewall
+
+Bila nftables aktif, izinkan DNS UDP dan TCP 53. Transfer zona memakai **TCP**:
+
+\`\`\`text
+        udp dport 53 accept
+        tcp dport 53 accept
+\`\`\`
+
+### 6. Mengubah zona dan menguji sinkronisasi
+
+Pada master, tambahkan record, naikkan serial, lalu muat ulang zona:
+
+\`\`\`bash
+rndc reload utara.site
+\`\`\`
+
+Pada slave, periksa serial:
+
+\`\`\`bash
+dig @192.168.10.12 utara.site SOA +short
+\`\`\`
+
+### 7. Verifikasi
+
+\`\`\`bash
+dig @192.168.10.11 utara.site NS +short
+dig @192.168.10.12 utara.site NS +short
+dig @192.168.10.12 www.utara.site +short
+dig @192.168.10.11 utara.site MX +short
+dig @192.168.10.11 www.selatan.site +short
+dig @192.168.10.11 utara.site AXFR
+journalctl -u named --no-pager | tail -20
+\`\`\`
+
+Perintah \`AXFR\` dari host yang tidak tercantum pada \`allow-transfer\` harus ditolak.
+
+## Output yang Diharapkan
+
+\`\`\`text
+$ dig @192.168.10.12 utara.site NS +short
+ns1.utara.site.
+ns2.utara.site.
+\`\`\`
+
+\`\`\`text
+$ dig @192.168.10.12 utara.site MX +short
+10 mail.utara.site.
+\`\`\`
+
+\`\`\`text
+$ dig @192.168.10.11 utara.site SOA +short
+ns1.utara.site. admin.utara.site. 2024050101 604800 86400 2419200 604800
+\`\`\`
+
+Serial pada master dan slave sama. Query ke \`www.selatan.site\` dijawab lewat forward zone.
+
+## Kesalahan Umum
+
+- **Serial tidak dinaikkan:** Slave tidak menyalin perubahan.
+- **\`allow-transfer\` salah alamat:** Transfer ditolak dan zona slave kosong.
+- **TCP 53 diblokir firewall:** Transfer gagal walau query UDP berhasil.
+- **Titik di akhir nama lengkap terlupa:** Nama dibaca sebagai \`ns1.utara.site.utara.site\`.
+- **Record NS menunjuk nama tanpa record A:** Name server tidak dapat diresolusi.
+- **Nama pada MX tidak punya record A:** Email tidak dapat dikirim.
+- **Zona slave memakai nama berkas di \`/etc/bind\` tanpa izin tulis:** Gunakan \`/var/cache/bind\`.
+- **Forward zone tanpa jalur ke DNS tujuan:** Query domain lain time out.
+
+## Troubleshooting
+
+Jika slave tidak memiliki data zona:
+
+1. \`journalctl -u named --no-pager | tail -30\` pada slave untuk melihat pesan transfer.
+2. \`dig @192.168.10.11 utara.site AXFR\` dari slave untuk menguji izin transfer.
+3. Pastikan TCP 53 terbuka dan master dapat dijangkau dengan \`ping\`.
+4. Bandingkan serial master dan slave dengan \`dig SOA\`.
+5. \`named-checkconf\` dan \`named-checkzone\` pada master.
+6. Paksa transfer dari slave dengan \`rndc retransfer utara.site\`.
+
+Jika domain site lain tidak terselesaikan:
+
+1. \`dig @192.168.10.11 www.selatan.site\` dan perhatikan status jawaban.
+2. Pastikan alamat forwarder benar dan dapat dijangkau.
+3. Pastikan firewall di antara kedua site mengizinkan DNS.
+
+## Latihan Praktik
+
+1. Konfigurasikan \`LINSRV1\` sebagai master dan \`LINSRV2\` sebagai slave untuk \`utara.site\`, lalu buktikan berkas zona muncul di slave.
+2. Tambahkan satu record A di master, naikkan serial, dan buktikan record tersebut dijawab slave.
+3. Hentikan \`named\` pada master dan buktikan slave tetap menjawab.
+4. Buat forward zone untuk \`selatan.site\` dan buktikan resolusinya.
+5. Uji \`AXFR\` dari host yang tidak diizinkan dan buktikan ditolak.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat menjelaskan alur transfer zona master ke slave
+- [ ] Saya dapat mengonfigurasi \`allow-transfer\`, \`also-notify\`, dan zona slave
+- [ ] Saya dapat membuat record NS ganda, A, dan MX
+- [ ] Saya dapat membuat forward zone ke DNS site lain
+- [ ] Saya dapat memverifikasi sinkronisasi dengan membandingkan serial
 `,"../content/linux/cli-filesystem-dan-apt.md":"---\ntitle: Perintah CLI, Filesystem, dan Manajemen Paket APT\nmonth: 2026-12\norder: 5\ndifficulty: Pemula\nduration: 45 menit\nprerequisites: Debian Server sudah terpasang dan dapat login melalui console atau SSH\nsummary: Menguasai navigasi filesystem Linux, operasi file dan direktori, pencarian, redirection, pipe, editor nano, serta instalasi dan pembaruan paket dengan APT.\n---\n\n## Tujuan Belajar\n\nSetelah mempelajari sub bab ini, peserta diharapkan mampu:\n\n- Menjelaskan fungsi direktori penting pada hierarki filesystem Linux (FHS).\n- Membuat, menyalin, memindahkan, dan menghapus file serta direktori melalui CLI.\n- Mencari file dan teks, serta menggabungkan perintah dengan pipe dan redirection.\n- Mengelola paket dengan `apt` dan mengatur sumber repositori.\n\n## Prasyarat\n\n- Debian Server sudah terpasang (materi Instalasi Debian).\n- Dapat login sebagai user biasa dan berpindah ke `root` dengan `su -` atau `sudo`.\n\n## Penjelasan Konsep\n\nLinux memakai satu pohon direktori yang berawal dari `/` (root). Tidak ada drive `C:` atau `D:`; semua perangkat dan partisi di-*mount* ke dalam pohon ini.\n\n| Direktori | Isi |\n|---|---|\n| `/etc` | File konfigurasi sistem dan layanan |\n| `/home` | Direktori pribadi user |\n| `/root` | Direktori pribadi user `root` |\n| `/var` | Data yang berubah: log (`/var/log`), web (`/var/www`), cache |\n| `/usr` | Program dan pustaka |\n| `/bin`, `/sbin` | Perintah dasar sistem |\n| `/tmp` | File sementara |\n| `/mnt`, `/media` | Titik mount disk tambahan |\n| `/dev` | File perangkat (disk, terminal) |\n| `/proc` | Informasi proses dan kernel |\n\nPath **absolut** diawali `/` (contoh `/etc/network/interfaces`), sedangkan path **relatif** dihitung dari direktori aktif (contoh `../log`).\n\n**APT** (*Advanced Package Tool*) adalah pengelola paket Debian. Paket diambil dari repositori yang didaftarkan pada `/etc/apt/sources.list` dan `/etc/apt/sources.list.d/`.\n\n## Contoh Praktis\n\nPada soal lomba, Anda sering diminta menyiapkan struktur direktori kerja, mengedit file konfigurasi, mencari baris tertentu pada log, dan memasang paket layanan. Contoh: membuat folder `/opt/lks/backup`, menyalin `/etc/hosts` ke dalamnya, lalu memasang `curl` dan `tree`.\n\n## Perintah dan Konfigurasi\n\n### 1. Navigasi dan operasi file\n\n| Perintah | Fungsi | Contoh |\n|---|---|---|\n| `pwd` | Direktori aktif | `pwd` |\n| `ls -lah` | Daftar file lengkap | `ls -lah /etc` |\n| `cd` | Pindah direktori | `cd /var/log`, `cd ~`, `cd -` |\n| `mkdir -p` | Buat direktori bertingkat | `mkdir -p /opt/lks/backup` |\n| `touch` | Buat file kosong | `touch catatan.txt` |\n| `cp -a` | Salin (mempertahankan atribut) | `cp -a /etc/hosts /opt/lks/backup/` |\n| `mv` | Pindah atau ganti nama | `mv catatan.txt catatan-lama.txt` |\n| `rm -r` | Hapus (hati-hati) | `rm -r /opt/lks/tmp` |\n| `cat`, `less` | Tampilkan isi file | `less /var/log/syslog` |\n| `head`, `tail -n` | Awal dan akhir file | `tail -n 20 /var/log/auth.log` |\n\n> [!WARNING]\n> `rm -rf` tidak meminta konfirmasi dan tidak ada tempat sampah. Periksa path dengan `ls` sebelum menghapus, terutama saat bekerja sebagai `root`.\n\n### 2. Mencari file dan teks\n\n```bash\nfind /etc -name \"*.conf\" -type f\nfind /var/log -mtime -1\ngrep -rn \"PermitRootLogin\" /etc/ssh/\ngrep -v '^#' /etc/ssh/sshd_config | grep -v '^$'\n```\n\nPerintah terakhir menampilkan konfigurasi aktif tanpa komentar dan baris kosong, berguna untuk membaca file konfigurasi dengan cepat.\n\n### 3. Pipe dan redirection\n\n```bash\nip -br address > /root/ip-awal.txt\necho \"catatan tambahan\" >> /root/ip-awal.txt\nss -tulpn | grep LISTEN\ndpkg -l | wc -l\n```\n\n- `>` menimpa file, `>>` menambah di akhir.\n- `|` meneruskan keluaran satu perintah menjadi masukan perintah berikutnya.\n- `2>/dev/null` membuang pesan error.\n\n### 4. Mengedit file dengan nano\n\n```bash\nnano /etc/hosts\n```\n\nPintasan: `Ctrl+O` simpan, `Enter` konfirmasi, `Ctrl+X` keluar, `Ctrl+W` cari.\n\n### 5. Manajemen paket dengan APT\n\n```bash\napt update\napt upgrade -y\napt install -y curl tree vim\napt search nginx\napt show nginx\napt remove nginx\napt purge nginx\napt autoremove\ndpkg -l | grep openssh\ndpkg -L openssh-server\n```\n\n| Perintah | Fungsi |\n|---|---|\n| `apt update` | Menyegarkan daftar paket dari repositori |\n| `apt upgrade` | Memperbarui paket terpasang |\n| `apt remove` | Menghapus paket, konfigurasi dipertahankan |\n| `apt purge` | Menghapus paket beserta konfigurasi |\n\n### 6. Repositori APT\n\nPeriksa isi sumber paket:\n\n```bash\ncat /etc/apt/sources.list\n```\n\nContoh isi untuk Debian 12 (bookworm):\n\n```text\ndeb http://deb.debian.org/debian bookworm main contrib non-free-firmware\ndeb http://deb.debian.org/debian bookworm-updates main contrib non-free-firmware\ndeb http://security.debian.org/debian-security bookworm-security main contrib non-free-firmware\n```\n\nJika instalasi memakai ISO DVD, baris `deb cdrom:` dapat menghalangi `apt update` ketika media tidak terpasang. Beri tanda `#` di depan baris tersebut bila server memakai repositori jaringan.\n\n> [!TIP]\n> Pada soal lomba tanpa internet, repositori lokal atau ISO DVD biasanya disediakan. Baca keterangan soal sebelum mengubah `sources.list`.\n\n## Output yang Diharapkan\n\n```text\n$ tree -L 2 /opt/lks\n/opt/lks\nâ””â”€â”€ backup\n    â””â”€â”€ hosts\n\n2 directories, 1 file\n```\n\n```text\n$ dpkg -l | grep -E 'curl|tree'\nii  curl   7.88.1-10+deb12u5  amd64  command line tool for transferring data with URL syntax\nii  tree   2.1.0-1            amd64  displays directory tree, in color\n```\n\n## Kesalahan Umum\n\n- **Lupa `apt update` sebelum `apt install`:** Paket tidak ditemukan atau versi lama.\n- **Menjalankan `apt` tanpa hak root:** Muncul `Permission denied`. Gunakan `sudo` atau login sebagai `root`.\n- **Salah memakai `>` dan `>>`:** File konfigurasi tertimpa tanpa disadari.\n- **Spasi pada path:** `cd /opt/lks backup` dibaca sebagai dua argumen. Gunakan tanda kutip.\n- **Entri `deb cdrom:` masih aktif:** `apt update` gagal karena media tidak ditemukan.\n\n## Troubleshooting\n\nJika `apt install` gagal:\n\n1. Cek konektivitas dan DNS: `ping -c 2 deb.debian.org`.\n2. Cek `/etc/apt/sources.list` untuk salah ketik atau baris `cdrom`.\n3. Jalankan `apt update` dan baca pesan error pertama.\n4. Jika terkunci (`Could not get lock`), tunggu proses `apt` lain selesai: `ps aux | grep apt`.\n\n## Latihan Praktik\n\n1. Buat struktur `/opt/lks/{backup,log,script}` dengan satu perintah.\n2. Salin `/etc/ssh/sshd_config` ke `/opt/lks/backup/`, lalu tampilkan hanya baris konfigurasi aktif (tanpa komentar).\n3. Pasang paket `tree` dan `curl`, buktikan lewat `dpkg -l`, lalu hapus `tree` dengan `purge`.\n4. Simpan daftar port yang listen ke `/opt/lks/log/port.txt`.\n\n## Checklist Pengetahuan\n\n- [ ] Saya hafal fungsi direktori penting (`/etc`, `/var`, `/home`, `/dev`)\n- [ ] Saya dapat membuat, menyalin, memindahkan, dan menghapus file dengan aman\n- [ ] Saya dapat mencari teks dengan `grep` dan menggabungkan perintah dengan pipe\n- [ ] Saya dapat memasang, memperbarui, dan menghapus paket dengan `apt`\n","../content/linux/cron-dan-bash-scripting.md":`---
 title: Penjadwalan Cron dan Dasar Bash Scripting
 month: 2027-01
@@ -2139,6 +2443,234 @@ Jika client tidak dapat mengakses share:
 - [ ] Saya dapat memeriksa konfigurasi dengan \`testparm\`
 - [ ] Saya dapat mengakses share dari client Linux dan Windows
 - [ ] Saya dapat memperbaiki masalah akses dan permission pada Samba
+`,"../content/linux/firewall-antar-site-stateful-dnat-dns-dan-icmp.md":`---
+title: Firewall Antar Site: Stateful, DNAT untuk DNS, dan Aturan ICMP
+month: 2027-03
+order: 7
+difficulty: Menengah
+duration: 60 menit
+prerequisites: Firewall host dengan nftables, routing dasar Linux, BIND9 DNS Server, dan IP forwarding
+summary: Mengonfigurasi Debian sebagai firewall/gateway antar dua site dengan nftables stateful, DNAT untuk layanan DNS (UDP dan TCP 53) lewat IP eksternal ke DNS server internal, masquerade, serta aturan ICMP agar site tertentu dapat melakukan ping ke site lain.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Memastikan firewall berjalan stateful dengan connection tracking.
+- Mengonfigurasi IP forwarding dan routing pada Debian yang berperan sebagai gateway antar site.
+- Membuat DNAT untuk DNS (UDP dan TCP 53) dari alamat eksternal ke DNS server internal.
+- Mengizinkan ping dari satu site ke site lain secara terkontrol.
+- Memverifikasi aturan dengan \`nft list ruleset\`, \`conntrack\`, dan pengujian dari client.
+
+## Prasyarat
+
+- Materi Firewall Host dengan nftables (table, chain, hook, conntrack, DNAT dasar).
+- Materi BIND9 Master-Slave dan Forward Zone.
+- Dua firewall Debian dengan dua interface (internal dan eksternal).
+
+## Penjelasan Konsep
+
+Firewall **stateful** melacak status koneksi, sehingga balasan dari koneksi yang sah otomatis diizinkan tanpa aturan terpisah. Pada nftables, sifat ini diwujudkan lewat aturan \`ct state\`.
+
+| Status conntrack | Arti |
+|---|---|
+| \`new\` | Paket pertama koneksi baru |
+| \`established\` | Bagian dari koneksi yang sudah berjalan |
+| \`related\` | Koneksi turunan, misalnya pesan galat ICMP |
+| \`invalid\` | Paket tidak cocok dengan koneksi mana pun |
+
+**DNAT** mengubah alamat tujuan paket pada hook \`prerouting\`. Pada soal, DNS server berada di jaringan internal, tetapi pihak luar hanya mengenal **IP eksternal** firewall. Paket DNS ke IP eksternal diteruskan ke DNS server internal.
+
+| Arah | Hook | Fungsi |
+|---|---|---|
+| Paket masuk dari luar | \`prerouting\` | DNAT ke server internal |
+| Paket lewat firewall | \`forward\` | Diizinkan sesuai kebijakan |
+| Paket keluar ke luar | \`postrouting\` | Masquerade bila perlu |
+
+DNS memakai **UDP** untuk query biasa dan **TCP** untuk transfer zona dan jawaban besar, sehingga DNAT dibuat untuk kedua protokol.
+
+> [!WARNING]
+> Kebijakan \`forward\` bernilai drop akan membuang hasil DNAT jika tidak ada aturan yang mengizinkannya. Selalu tambahkan aturan \`ct status dnat accept\` pada chain \`forward\`.
+
+## Contoh Praktis
+
+Site utara dan site selatan terhubung lewat jaringan \`103.10.70.0/23\`. Setiap site memiliki firewall Debian.
+
+\`\`\`topology
+title: Firewall Antar Site
+subtitle: DNAT DNS lewat IP eksternal dan ICMP antar site
+zone "Utara Site 192.168.10.0/24" 0,0 1,2
+zone "Selatan Site 172.16.20.0/24" 4,0 5,2
+node dns1 [linux] "LINSRV1 (DNS)" ip: 192.168.10.11/24 @ 0,0
+node clt [pc] "LINCLT" ip: DHCP @ 0,2
+node fwu [firewall] "FW-UTARA" ip: 103.10.70.110/23 @ 2,1
+node fws [firewall] "FW-SELATAN" ip: 103.10.70.120/23 @ 3,1
+node win [winserver] "WINSRV (DNS)" ip: 172.16.20.11/24 @ 5,1
+link dns1 -- fwu "192.168.10.1"
+link clt -- fwu "192.168.10.1"
+link fwu == fws "103.10.70.0/23"
+link fws -- win "172.16.20.1"
+note: Antar site, DNS dijangkau lewat IP eksternal firewall lalu di-DNAT ke server internal.
+\`\`\`
+
+| Kebutuhan | FW-UTARA | FW-SELATAN |
+|---|---|---|
+| Interface internal | \`192.168.10.1/24\` | \`172.16.20.1/24\` |
+| Interface eksternal | \`103.10.70.110/23\` | \`103.10.70.120/23\` |
+| DNAT DNS ke | \`192.168.10.11\` | \`172.16.20.11\` |
+| Ping ke site lain | Boleh ke \`103.10.70.120\` | Boleh ke \`103.10.70.110\` |
+
+## Perintah dan Konfigurasi
+
+### 1. Forwarding
+
+\`\`\`bash
+sysctl -w net.ipv4.ip_forward=1
+echo "net.ipv4.ip_forward=1" > /etc/sysctl.d/99-forward.conf
+sysctl --system
+\`\`\`
+
+### 2. Ruleset \`FW-UTARA\`
+
+Sesuaikan nama interface dengan \`ip -br link\` (misalnya \`ens33\` internal dan \`ens36\` eksternal). Edit \`/etc/nftables.conf\`:
+
+\`\`\`text
+#!/usr/sbin/nft -f
+flush ruleset
+
+table inet filter {
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iif lo accept
+        ct state established,related accept
+        ct state invalid drop
+        ip protocol icmp accept
+        tcp dport 22 accept
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        ct status dnat accept
+        iifname "ens33" accept
+        ip protocol icmp accept
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}
+
+table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority -100;
+        iifname "ens36" ip daddr 103.10.70.110 udp dport 53 dnat to 192.168.10.11
+        iifname "ens36" ip daddr 103.10.70.110 tcp dport 53 dnat to 192.168.10.11
+    }
+    chain postrouting {
+        type nat hook postrouting priority 100;
+        oifname "ens36" masquerade
+    }
+}
+\`\`\`
+
+Pada \`FW-SELATAN\`, ganti alamat eksternal dengan \`103.10.70.120\` dan tujuan DNAT dengan \`172.16.20.11\`.
+
+> [!NOTE]
+> Aturan \`ip protocol icmp accept\` pada chain \`input\` membuat firewall menjawab ping, sedangkan pada chain \`forward\` mengizinkan ping yang melewatinya. Persempit dengan \`ip saddr\` bila soal meminta site tertentu saja.
+
+Batasi ping hanya dari site lawan pada chain \`input\` bila diminta:
+
+\`\`\`text
+        ip saddr 192.168.10.0/24 icmp type echo-request accept
+\`\`\`
+
+### 3. Menerapkan dan memeriksa sintaks
+
+\`\`\`bash
+nft -c -f /etc/nftables.conf
+systemctl enable --now nftables
+systemctl restart nftables
+nft list ruleset
+\`\`\`
+
+### 4. Rute antar site
+
+Pastikan masing-masing site mengetahui jaringan lawan lewat firewall. Pada server internal, default gateway diarahkan ke firewall. Bila soal memakai \`masquerade\`, rute balik tidak diperlukan pada server.
+
+### 5. Verifikasi
+
+Dari firewall dan client:
+
+\`\`\`bash
+ping -c 3 103.10.70.120
+dig @103.10.70.110 www.utara.site +short
+dig @103.10.70.110 www.utara.site +tcp +short
+conntrack -L | head
+nft list chain ip nat prerouting
+tcpdump -ni ens36 port 53
+\`\`\`
+
+Paket pada \`tcpdump\` menunjukkan query tiba di IP eksternal, sedangkan \`tcpdump\` di sisi internal menunjukkan paket sudah menuju \`192.168.10.11\`.
+
+## Output yang Diharapkan
+
+\`\`\`text
+$ ping -c 3 103.10.70.120
+64 bytes from 103.10.70.120: icmp_seq=1 ttl=64 time=0.6 ms
+3 packets transmitted, 3 received, 0% packet loss
+\`\`\`
+
+\`\`\`text
+$ dig @103.10.70.110 www.utara.site +short
+103.10.70.110
+\`\`\`
+
+\`\`\`text
+$ conntrack -L | head -3
+udp 17 25 src=103.10.70.120 dst=103.10.70.110 sport=41200 dport=53 ... [UNREPLIED]
+\`\`\`
+
+Query DNS ke IP eksternal dijawab oleh DNS server internal, dan ping antar site berhasil.
+
+## Kesalahan Umum
+
+- **Tidak ada \`ct state established,related accept\`:** Firewall tidak stateful dan balasan terblokir.
+- **DNAT hanya untuk UDP:** Jawaban besar dan transfer zona gagal.
+- **Chain \`forward\` drop tanpa \`ct status dnat accept\`:** DNAT tidak bekerja.
+- **IP forwarding belum aktif:** Paket tidak diteruskan.
+- **Nama interface salah pada aturan DNAT atau masquerade:** Aturan tidak pernah cocok.
+- **ICMP tidak diizinkan pada chain \`input\`:** Firewall tidak menjawab ping.
+- **Aturan tidak disimpan ke \`/etc/nftables.conf\`:** Hilang setelah reboot.
+- **Policy drop pada \`input\` tanpa aturan SSH:** Sesi terputus.
+
+## Troubleshooting
+
+Jika DNS lewat IP eksternal tidak dijawab:
+
+1. \`nft list ruleset\` dan periksa urutan aturan serta kebijakan.
+2. \`sysctl net.ipv4.ip_forward\` harus bernilai \`1\`.
+3. \`tcpdump -ni <eksternal> port 53\` untuk memastikan paket tiba.
+4. \`tcpdump -ni <internal> port 53\` untuk memastikan paket diteruskan.
+5. Pastikan DNS server internal mendengarkan (\`ss -ulnp | grep 53\`) dan mengizinkan query dari alamat firewall.
+6. \`conntrack -L\` untuk melihat apakah koneksi tercatat.
+
+## Latihan Praktik
+
+1. Konfigurasikan firewall stateful dan buktikan balasan koneksi yang sah diterima tanpa aturan terpisah.
+2. Buat DNAT UDP dan TCP 53 dari IP eksternal ke DNS internal, lalu buktikan dengan \`dig\` dari site lain.
+3. Izinkan ping dari site lawan dan buktikan berhasil, lalu batasi hanya ke satu alamat.
+4. Hapus \`ct status dnat accept\`, amati dampaknya, lalu pulihkan.
+5. Reboot firewall dan buktikan seluruh aturan tetap aktif.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat menjelaskan firewall stateful dan status conntrack
+- [ ] Saya dapat membuat DNAT UDP dan TCP untuk layanan DNS
+- [ ] Saya dapat mengizinkan ICMP antar site secara terkontrol
+- [ ] Saya dapat memeriksa aturan dengan \`nft\`, \`conntrack\`, dan \`tcpdump\`
 `,"../content/linux/firewall-nftables.md":`---
 title: Firewall Host dengan nftables (Filtering, NAT, dan Port Forwarding)
 month: 2027-03
@@ -3389,6 +3921,556 @@ drwx------ 5 bob bob 4096 Jul  1 10:15 ..
 - [ ] Saya memahami alur kerja DNS MX, SMTP (Postfix), dan IMAP (Dovecot)
 - [ ] Saya dapat menyamakan konfigurasi \`Maildir/\` pada Postfix dan Dovecot
 - [ ] Saya dapat mendiagnosa antrean email dan log pengiriman
+`,"../content/linux/load-balancer-haproxy-https-dan-nginx-reverse-proxy.md":`---
+title: Load Balancer HAProxy HTTPS dan Reverse Proxy Nginx
+month: 2027-03
+order: 6
+difficulty: Menengah
+duration: 60 menit
+prerequisites: Web Server dan Virtual Host, HTTPS dengan CA internal OpenSSL, dan pengayaan HAProxy dasar
+summary: Membangun load balancer HTTP/HTTPS dengan HAProxy (terminasi TLS, round-robin, redirect, health check) untuk dua web server, serta reverse proxy HTTPS dengan Nginx di depan web server backend (misalnya IIS pada Windows Server), lengkap dengan verifikasi tanpa peringatan sertifikat.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Menjelaskan perbedaan load balancer dan reverse proxy serta kegunaan terminasi TLS.
+- Menyiapkan berkas sertifikat gabungan (\`.pem\`) untuk HAProxy.
+- Mengonfigurasi frontend HTTP dan HTTPS, backend round-robin, dan health check pada HAProxy.
+- Mengonfigurasi Nginx sebagai reverse proxy HTTPS menuju backend HTTP.
+- Memverifikasi pembagian beban dan akses tanpa peringatan sertifikat.
+
+## Prasyarat
+
+- Materi Web Server dan Virtual Host, serta Web Server Lanjutan (header \`X-Served-By\`).
+- Materi HTTPS dengan CA Internal OpenSSL.
+- Materi Pengayaan Reverse Proxy HAProxy (konsep frontend dan backend).
+
+## Penjelasan Konsep
+
+| Komponen | Fungsi |
+|---|---|
+| Load balancer | Membagi permintaan ke beberapa server backend agar beban merata dan layanan tetap hidup saat satu server mati |
+| Reverse proxy | Menerima permintaan atas nama backend, menambah HTTPS, dan menyembunyikan alamat backend |
+| Terminasi TLS | Enkripsi diakhiri di proxy, lalu diteruskan ke backend lewat HTTP |
+
+Algoritma \`roundrobin\` memberi giliran bergantian ke setiap backend. Header \`X-Served-By\` pada tiap backend memudahkan pembuktian bahwa giliran benar-benar bergantian.
+
+HAProxy membaca sertifikat dan kunci dari **satu berkas** gabungan:
+
+\`\`\`text
+cat server.crt server.key > server.pem
+\`\`\`
+
+> [!WARNING]
+> Berkas \`.pem\` gabungan memuat kunci privat. Batasi izinnya (\`chmod 600\`) dan jangan simpan di direktori yang dapat dibaca user lain.
+
+## Contoh Praktis
+
+\`www.utara.site\` dilayani \`LINSRV1\` (Apache) dan \`LINSRV2\` (Nginx). Load balancer HAProxy menerima HTTP dan HTTPS, lalu membagi ke keduanya. Di site selatan, Nginx pada \`FW-SELATAN\` menjadi reverse proxy HTTPS untuk \`www.selatan.site\` yang di-host \`WINSRV\`.
+
+\`\`\`topology
+title: Load Balancer dan Reverse Proxy
+subtitle: HAProxy membagi beban www.utara.site, Nginx meneruskan www.selatan.site
+zone "Utara Site" 0,0 2,2
+zone "Selatan Site" 4,0 5,2
+node clt [pc] "LINCLT" ip: DHCP @ 0,1
+node lb [linux] "HAProxy" ip: 192.168.10.1/24 @ 1,1
+node srv1 [linux] "LINSRV1 Â· Apache" ip: 192.168.10.11/24 @ 2,0
+node srv2 [linux] "LINSRV2 Â· Nginx" ip: 192.168.10.12/24 @ 2,2
+node rp [linux] "Nginx Reverse Proxy" ip: 172.16.20.1/24 @ 4,1
+node win [winserver] "WINSRV Â· IIS" ip: 172.16.20.11/24 @ 5,1
+link clt -- lb "HTTP 80 Â· HTTPS 443"
+link lb -- srv1 "roundrobin :80"
+link lb -- srv2 "roundrobin :80"
+link rp -- win "HTTP :80"
+note: Pada soal, peran load balancer ditempatkan pada host yang ditentukan dokumen requirement.
+\`\`\`
+
+| Elemen | Nilai |
+|---|---|
+| Nama situs | \`www.utara.site\` |
+| Backend | \`192.168.10.11:80\` dan \`192.168.10.12:80\` |
+| Algoritma | \`roundrobin\` |
+| Sertifikat | Dari CA \`Jabar 2024 CA\`, \`CN = www.utara.site\` |
+| Reverse proxy selatan | \`www.selatan.site\` menuju \`172.16.20.11:80\` |
+
+## Perintah dan Konfigurasi
+
+### 1. HAProxy
+
+\`\`\`bash
+apt update
+apt install -y haproxy
+mkdir -p /etc/haproxy/certs
+cat www.utara.site.crt www.utara.site.key > /etc/haproxy/certs/www.utara.site.pem
+chmod 600 /etc/haproxy/certs/www.utara.site.pem
+\`\`\`
+
+Tambahkan di akhir \`/etc/haproxy/haproxy.cfg\`:
+
+\`\`\`text
+frontend web_http
+    bind *:80
+    mode http
+    redirect scheme https code 301 if !{ ssl_fc }
+
+frontend web_https
+    bind *:443 ssl crt /etc/haproxy/certs/www.utara.site.pem
+    mode http
+    default_backend web_servers
+
+backend web_servers
+    mode http
+    balance roundrobin
+    option httpchk GET /
+    server linsrv1 192.168.10.11:80 check
+    server linsrv2 192.168.10.12:80 check
+\`\`\`
+
+Jika soal meminta HTTP tetap dilayani tanpa redirect, hapus baris \`redirect\` dan arahkan \`frontend web_http\` ke \`default_backend web_servers\`.
+
+\`\`\`bash
+haproxy -c -f /etc/haproxy/haproxy.cfg
+systemctl restart haproxy
+systemctl enable haproxy
+ss -tlnp | grep haproxy
+\`\`\`
+
+### 2. Nginx sebagai reverse proxy
+
+\`\`\`bash
+apt install -y nginx
+mkdir -p /etc/nginx/ssl
+cp www.selatan.site.crt www.selatan.site.key /etc/nginx/ssl/
+chmod 600 /etc/nginx/ssl/www.selatan.site.key
+\`\`\`
+
+Buat \`/etc/nginx/sites-available/selatan\`:
+
+\`\`\`text
+server {
+    listen 80;
+    server_name www.selatan.site;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name www.selatan.site;
+
+    ssl_certificate     /etc/nginx/ssl/www.selatan.site.crt;
+    ssl_certificate_key /etc/nginx/ssl/www.selatan.site.key;
+
+    location / {
+        proxy_pass http://172.16.20.11:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+\`\`\`
+
+\`\`\`bash
+ln -s /etc/nginx/sites-available/selatan /etc/nginx/sites-enabled/selatan
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+systemctl reload nginx
+\`\`\`
+
+Direktif \`proxy_set_header Host $host\` penting agar IIS memilih situs berdasarkan nama host yang benar.
+
+### 3. Client mempercayai CA
+
+\`\`\`bash
+cp cacert.pem /usr/local/share/ca-certificates/jabar2024.crt
+update-ca-certificates
+\`\`\`
+
+### 4. Verifikasi
+
+\`\`\`bash
+for i in 1 2 3 4; do curl -s -I https://www.utara.site | grep -i x-served-by; done
+curl -I http://www.utara.site
+curl -I https://www.selatan.site
+openssl s_client -connect www.utara.site:443 -servername www.utara.site </dev/null | grep -E 'subject|issuer|Verify'
+\`\`\`
+
+Uji failover: hentikan \`apache2\` pada \`LINSRV1\`, ulangi \`curl\`, dan pastikan semua jawaban datang dari \`LINSRV2\`.
+
+## Output yang Diharapkan
+
+\`\`\`text
+X-Served-By: linsrv1
+X-Served-By: linsrv2
+X-Served-By: linsrv1
+X-Served-By: linsrv2
+\`\`\`
+
+\`\`\`text
+$ curl -I https://www.selatan.site
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html
+\`\`\`
+
+Halaman menampilkan teks sesuai backend dan klien tidak menampilkan peringatan sertifikat.
+
+## Kesalahan Umum
+
+- **Sertifikat dan kunci tidak digabung pada satu berkas HAProxy:** Layanan gagal dimuat.
+- **Port 80 dan 443 dipakai layanan lain:** HAProxy atau Nginx gagal start. Periksa \`ss -tlnp\`.
+- **Lupa \`check\` pada baris server:** Backend mati tetap menerima giliran.
+- **Header \`Host\` tidak diteruskan:** Backend memilih situs yang salah.
+- **Nama pada sertifikat tidak sama dengan nama yang diakses:** Peringatan sertifikat muncul.
+- **CA tidak dipercaya klien:** Peringatan muncul walau konfigurasi benar.
+- **Backend tidak dapat dijangkau dari proxy:** Respons \`502 Bad Gateway\`.
+- **Redirect membuat perulangan:** Backend ikut mengalihkan ke HTTPS padahal proxy memakai HTTP.
+- **Firewall memblokir 80 atau 443:** Klien time out.
+
+## Troubleshooting
+
+Jika layanan tidak berjalan atau beban tidak terbagi:
+
+1. \`haproxy -c -f /etc/haproxy/haproxy.cfg\` atau \`nginx -t\` untuk memeriksa sintaks.
+2. \`systemctl status haproxy nginx --no-pager\` dan \`journalctl -u haproxy --no-pager | tail -20\`.
+3. \`ss -tlnp | grep -E ':(80|443)\\b'\` untuk memastikan port mendengarkan.
+4. \`curl -I http://192.168.10.11\` dan \`http://192.168.10.12\` langsung ke backend.
+5. \`502\` atau \`503\`: periksa backend, firewall, dan alamat pada konfigurasi.
+6. Peringatan sertifikat: bandingkan \`CN\` dengan nama yang diakses dan periksa rantai CA.
+
+## Latihan Praktik
+
+1. Konfigurasikan HAProxy HTTP dan HTTPS dengan round-robin untuk dua web server dan buktikan giliran lewat header \`X-Served-By\`.
+2. Matikan satu backend dan buktikan layanan tetap berjalan.
+3. Konfigurasikan Nginx reverse proxy HTTPS untuk web server backend pada host lain.
+4. Buktikan klien mengakses kedua alamat tanpa peringatan sertifikat.
+5. Hapus header \`Host\` dari konfigurasi proxy, amati dampaknya, lalu pulihkan.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat membedakan load balancer dan reverse proxy
+- [ ] Saya dapat membuat berkas \`.pem\` gabungan untuk HAProxy
+- [ ] Saya dapat mengonfigurasi frontend HTTPS dan backend round-robin
+- [ ] Saya dapat mengonfigurasi Nginx reverse proxy HTTPS
+- [ ] Saya dapat memverifikasi pembagian beban dan failover
+`,"../content/linux/mail-server-tls-alias-dan-roundcube.md":`---
+title: Mail Server Lengkap: TLS Negotiable, Alias, dan Webmail Roundcube
+month: 2027-03
+order: 5
+difficulty: Menengah
+duration: 75 menit
+prerequisites: BIND9 (record MX), HTTPS dengan CA internal OpenSSL, Web Server Apache, dan Linux Mail Server dasar (Postfix dan Dovecot)
+summary: Melengkapi mail server Postfix dan Dovecot dengan TLS negotiable (STARTTLS) pada SMTP 25 dan IMAP 143 memakai sertifikat CA internal, membuat akun virtual-sederhana dan alias email, menyajikan webmail Roundcube di mail.utara.site dengan HTTPS, serta menguji kirim-terima email.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Mengaktifkan TLS negotiable (STARTTLS) pada Postfix (port 25) dan Dovecot (port 143) memakai sertifikat dari CA internal.
+- Membuat akun email \`admin@\` dan \`user@\` dengan password yang ditentukan.
+- Membuat alias email agar surat untuk satu alamat diterima alamat lain.
+- Memasang Roundcube dan menyajikannya di \`mail.utara.site\` dengan HTTPS.
+- Menguji pengiriman email antar akun dan lewat alias, serta memverifikasi TLS.
+
+## Prasyarat
+
+- Materi Linux Mail Server dasar (Postfix, Dovecot, Maildir, record MX).
+- Materi BIND9 Master-Slave (record MX dan \`mail\` pada zona).
+- Materi HTTPS dengan CA Internal OpenSSL (penerbitan sertifikat).
+- Materi Web Server dan Virtual Host Apache.
+
+## Penjelasan Konsep
+
+Pada materi mail dasar, email hanya berjalan antar user lokal tanpa enkripsi. Soal tingkat Provinsi meminta layanan yang lebih lengkap.
+
+| Kebutuhan | Komponen |
+|---|---|
+| Kirim email (SMTP) | Postfix, port 25 |
+| Baca email (IMAP) | Dovecot, port 143 |
+| Enkripsi jalur | TLS negotiable (STARTTLS) |
+| Antarmuka web | Roundcube |
+| Alamat tambahan | Alias |
+| Identitas server | Sertifikat \`mail.utara.site\` dari CA internal |
+
+**TLS negotiable** berarti koneksi dimulai tanpa enkripsi lalu ditingkatkan lewat perintah \`STARTTLS\`, jika client mendukung. Ini berbeda dari TLS implisit pada port 465 atau 993.
+
+| Parameter Postfix | Arti |
+|---|---|
+| \`smtpd_tls_security_level = may\` | TLS ditawarkan, tidak dipaksa (negotiable) |
+| \`smtpd_tls_security_level = encrypt\` | TLS dipaksa |
+
+| Parameter Dovecot | Arti |
+|---|---|
+| \`ssl = yes\` | TLS tersedia dan ditawarkan |
+| \`ssl = required\` | TLS dipaksa |
+
+**Alias** memetakan satu alamat ke alamat lain. Surat ke \`contact@utara.site\` akan masuk ke kotak surat \`admin\`.
+
+> [!WARNING]
+> Kunci privat sertifikat mail harus hanya dapat dibaca root dan layanan yang memerlukannya. Jangan menyalin kunci ke direktori yang dapat dibaca semua user.
+
+## Contoh Praktis
+
+\`LINSRV1\` menjalankan Postfix, Dovecot, Apache, dan Roundcube untuk domain \`utara.site\`. Sertifikat \`mail.utara.site\` diterbitkan dari CA \`Jabar 2024 CA\` pada \`LINSRV2\`.
+
+\`\`\`topology
+title: Mail Server Utara Site
+subtitle: Postfix, Dovecot, dan Roundcube dengan TLS dari CA internal
+zone "Utara Site 192.168.10.0/24" 0,0 2,1
+node srv1 [linux] "LINSRV1 Â· Mail" ip: 192.168.10.11/24 @ 0,0
+node ca [linux] "LINSRV2 Â· CA" ip: 192.168.10.12/24 @ 2,0
+node clt [pc] "LINCLT" ip: DHCP @ 1,1
+link clt -- srv1 "SMTP 25 Â· IMAP 143 Â· HTTPS 443"
+link ca -. srv1 "Sertifikat mail.utara.site"
+note: Webmail diakses melalui https://mail.utara.site dari LINCLT.
+\`\`\`
+
+| Elemen | Nilai |
+|---|---|
+| Domain | \`utara.site\` |
+| Nama host mail | \`mail.utara.site\` |
+| Akun | \`admin@utara.site\` dan \`user@utara.site\` |
+| Password | \`Skills39s\` |
+| Alias | \`contact@utara.site\` menuju \`admin@utara.site\` |
+| Sertifikat | \`/etc/ssl/mail/mail.utara.site.crt\` dan \`.key\` |
+
+## Perintah dan Konfigurasi
+
+### 1. Memasang paket
+
+\`\`\`bash
+apt update
+DEBIAN_FRONTEND=noninteractive apt install -y postfix dovecot-imapd mailutils
+\`\`\`
+
+Pilih tipe \`Internet Site\` dan nama sistem \`utara.site\` bila diminta.
+
+### 2. Akun dan password
+
+\`\`\`bash
+useradd -m -s /usr/sbin/nologin admin
+useradd -m -s /usr/sbin/nologin user
+echo 'admin:Skills39s' | chpasswd
+echo 'user:Skills39s' | chpasswd
+\`\`\`
+
+Akun ini adalah user sistem, sehingga alamat email-nya menjadi \`admin@utara.site\` dan \`user@utara.site\`.
+
+### 3. Sertifikat dari CA internal
+
+Terbitkan sertifikat dengan \`CN = mail.utara.site\` dari CA (lihat materi HTTPS dengan CA internal), lalu tempatkan:
+
+\`\`\`bash
+mkdir -p /etc/ssl/mail
+cp mail.utara.site.crt mail.utara.site.key cacert.pem /etc/ssl/mail/
+chmod 600 /etc/ssl/mail/mail.utara.site.key
+\`\`\`
+
+### 4. Konfigurasi Postfix
+
+\`\`\`bash
+postconf -e "myhostname = mail.utara.site"
+postconf -e "mydomain = utara.site"
+postconf -e "myorigin = \\$mydomain"
+postconf -e "inet_interfaces = all"
+postconf -e "mydestination = \\$myhostname, localhost.\\$mydomain, localhost, \\$mydomain"
+postconf -e "mynetworks = 127.0.0.0/8 192.168.10.0/24"
+postconf -e "home_mailbox = Maildir/"
+postconf -e "smtpd_tls_cert_file = /etc/ssl/mail/mail.utara.site.crt"
+postconf -e "smtpd_tls_key_file = /etc/ssl/mail/mail.utara.site.key"
+postconf -e "smtpd_tls_security_level = may"
+postconf -e "smtp_tls_security_level = may"
+postconf -e "alias_maps = hash:/etc/aliases"
+\`\`\`
+
+### 5. Alias email
+
+Tambahkan baris pada \`/etc/aliases\`:
+
+\`\`\`text
+contact: admin
+\`\`\`
+
+Lalu bangun ulang basis alias:
+
+\`\`\`bash
+newaliases
+postfix check
+systemctl restart postfix
+\`\`\`
+
+### 6. Konfigurasi Dovecot
+
+Edit \`/etc/dovecot/conf.d/10-mail.conf\`:
+
+\`\`\`text
+mail_location = maildir:~/Maildir
+\`\`\`
+
+Edit \`/etc/dovecot/conf.d/10-ssl.conf\`:
+
+\`\`\`text
+ssl = yes
+ssl_cert = </etc/ssl/mail/mail.utara.site.crt
+ssl_key = </etc/ssl/mail/mail.utara.site.key
+\`\`\`
+
+Pastikan \`/etc/dovecot/conf.d/10-auth.conf\` memuat \`disable_plaintext_auth = no\` bila soal mengizinkan login tanpa TLS, lalu:
+
+\`\`\`bash
+systemctl restart dovecot
+\`\`\`
+
+### 7. Roundcube
+
+Roundcube memerlukan web server dan basis data. Pada Debian 12:
+
+\`\`\`bash
+apt install -y apache2 roundcube roundcube-sqlite3 php-intl
+\`\`\`
+
+Jawab \`Yes\` untuk konfigurasi basis data otomatis (\`dbconfig-common\`) dan pilih \`sqlite3\` bila tidak memakai MySQL.
+
+Edit \`/etc/roundcube/config.inc.php\`:
+
+\`\`\`text
+$config['imap_host'] = 'localhost:143';
+$config['smtp_host'] = 'localhost:25';
+$config['smtp_user'] = '';
+$config['smtp_pass'] = '';
+$config['imap_conn_options'] = array('ssl' => array('verify_peer' => false, 'verify_peer_name' => false));
+\`\`\`
+
+Buat virtual host HTTPS \`/etc/apache2/sites-available/mail.conf\`:
+
+\`\`\`text
+<VirtualHost *:80>
+    ServerName mail.utara.site
+    Redirect permanent / https://mail.utara.site/
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName mail.utara.site
+    DocumentRoot /usr/share/roundcube
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/mail/mail.utara.site.crt
+    SSLCertificateKeyFile /etc/ssl/mail/mail.utara.site.key
+    <Directory /usr/share/roundcube>
+        Require all granted
+    </Directory>
+</VirtualHost>
+\`\`\`
+
+\`\`\`bash
+a2enmod ssl
+a2ensite mail.conf
+apachectl configtest
+systemctl reload apache2
+\`\`\`
+
+> [!NOTE]
+> Apache pada \`LINSRV1\` juga melayani \`www.utara.site\` lewat HTTP. Virtual host berbasis nama memisahkan keduanya, jadi pastikan \`ServerName\` masing-masing berbeda.
+
+### 8. Client mempercayai CA
+
+Pada \`LINCLT\`:
+
+\`\`\`bash
+cp cacert.pem /usr/local/share/ca-certificates/jabar2024.crt
+update-ca-certificates
+\`\`\`
+
+Impor CA juga pada browser bila memakai Firefox.
+
+### 9. Uji kirim-terima dan alias
+
+\`\`\`bash
+echo "Tes dari user" | mail -s "Tes 1" admin@utara.site
+echo "Tes alias" | mail -s "Tes 2" contact@utara.site
+ls /home/admin/Maildir/new/
+sudo -u admin cat /home/admin/Maildir/new/* | head -20
+\`\`\`
+
+Jalankan perintah \`mail\` sebagai user \`user\`. Untuk memeriksa TLS:
+
+\`\`\`bash
+openssl s_client -connect mail.utara.site:25 -starttls smtp
+openssl s_client -connect mail.utara.site:143 -starttls imap
+\`\`\`
+
+### 10. Verifikasi
+
+\`\`\`bash
+ss -tlnp | grep -E ':(25|143|443)\\b'
+postconf -n | grep -E 'tls|alias'
+doveconf -n | grep -E 'ssl|mail_location'
+postqueue -p
+journalctl -u postfix -u dovecot --no-pager | tail -20
+curl -I https://mail.utara.site
+\`\`\`
+
+## Output yang Diharapkan
+
+\`\`\`text
+$ openssl s_client -connect mail.utara.site:25 -starttls smtp
+CONNECTED(00000003)
+...
+subject=CN = mail.utara.site
+issuer=C = ID, O = LKS Jawa Barat, CN = Jabar 2024 CA
+Verify return code: 0 (ok)
+\`\`\`
+
+\`\`\`text
+$ ls /home/admin/Maildir/new/
+1782900900.V801I2345.mail
+1782900912.V801I2346.mail
+\`\`\`
+
+Kedua surat, satu langsung ke \`admin\` dan satu lewat alias \`contact\`, muncul pada \`Maildir/new/\` milik \`admin\`. Halaman \`https://mail.utara.site\` menampilkan form login Roundcube tanpa peringatan sertifikat.
+
+## Kesalahan Umum
+
+- **Lupa \`newaliases\` setelah mengedit \`/etc/aliases\`:** Alias tidak berlaku.
+- **Format mailbox berbeda antara Postfix dan Dovecot:** Kotak masuk client selalu kosong.
+- **Nama sertifikat tidak sama dengan nama host:** \`openssl\` dan browser menampilkan peringatan.
+- **Tanpa rantai CA pada client:** Verifikasi sertifikat gagal walau konfigurasi server benar.
+- **\`smtpd_tls_security_level = encrypt\` saat soal meminta negotiable:** Client tanpa TLS ditolak.
+- **Record MX atau A untuk \`mail\` tidak ada:** Email tidak dapat dikirim.
+- **Virtual host Roundcube bentrok dengan situs lain:** Halaman yang tampil salah.
+- **Kunci privat dapat dibaca user biasa:** Risiko keamanan.
+- **Firewall memblokir 25, 143, atau 443:** Pengujian dari client gagal.
+
+## Troubleshooting
+
+Jika email tidak sampai atau webmail tidak terbuka:
+
+1. \`postqueue -p\` dan \`journalctl -u postfix\` untuk melihat antrean dan galat pengiriman.
+2. \`postfix check\` dan \`doveconf -n\` untuk memeriksa konfigurasi.
+3. \`dig MX utara.site\` dan \`dig mail.utara.site\` memastikan DNS benar.
+4. \`openssl s_client\` memeriksa TLS dan rantai sertifikat.
+5. \`tail -n 20 /var/log/apache2/error.log\` untuk galat Roundcube.
+6. Pastikan Roundcube terhubung ke \`localhost:143\` dan \`localhost:25\`.
+7. Bila login webmail gagal, cek apakah akun ada dan password benar dengan \`doveadm auth test admin Skills39s\`.
+
+## Latihan Praktik
+
+1. Aktifkan TLS negotiable pada Postfix dan Dovecot dengan sertifikat CA internal dan buktikan dengan \`openssl s_client -starttls\`.
+2. Buat akun \`admin\` dan \`user\`, lalu kirim email dari \`user\` ke \`admin\` dan buktikan masuk ke \`Maildir/new/\`.
+3. Buat alias \`contact\` ke \`admin\`, kirim surat ke alias, dan buktikan diterima \`admin\`.
+4. Pasang Roundcube di \`mail.utara.site\` dengan HTTPS dan buktikan login dari \`LINCLT\` tanpa peringatan sertifikat.
+5. Ubah mode TLS menjadi dipaksa, amati dampaknya pada client tanpa TLS, lalu kembalikan.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat membedakan TLS negotiable dan TLS dipaksa
+- [ ] Saya dapat mengonfigurasi sertifikat CA internal pada Postfix dan Dovecot
+- [ ] Saya dapat membuat alias email dan memverifikasinya
+- [ ] Saya dapat memasang Roundcube dengan HTTPS di \`mail.utara.site\`
+- [ ] Saya dapat menguji kirim-terima email dan TLS dari client
 `,"../content/linux/pendahuluan-windows-server.md":`---
 title: Pendahuluan Windows Server (Bekal Client Server Environment)
 month: 2026-12
@@ -4921,6 +6003,208 @@ Jika backup tidak berjalan:
 - [ ] Saya dapat membuat backup dengan tar dan rsync serta menjadwalkannya
 - [ ] Saya dapat menguji restore dan memverifikasi isinya
 - [ ] Saya dapat memulihkan server dari kesalahan sshd, fstab, dan lupa password root
+`,"../content/linux/ssh-user-file-port-kustom-dan-key-based.md":`---
+title: SSH untuk User File Server: Port Kustom, Tanpa Sudo, dan Login Berbasis Kunci
+month: 2027-03
+order: 8
+difficulty: Menengah
+duration: 45 menit
+prerequisites: SSH hardening, user/group/permission, firewall nftables, dan web file server Nginx
+summary: Membuat user khusus file server dengan home direktori /data/file/, memastikan user tidak dapat memakai sudo atau menjadi root, mengganti port SSH ke 2024, dan menyiapkan login tanpa password dengan kunci SSH dari client, termasuk alias nama host dan verifikasi.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Membuat user dengan home direktori kustom dan password yang ditentukan.
+- Memastikan user tidak memiliki hak sudo dan tidak dapat menjadi root.
+- Mengganti port SSH bawaan dan menyesuaikan firewall.
+- Menyiapkan autentikasi kunci dari user pada client tanpa password.
+- Memverifikasi login, pembatasan hak, dan port baru.
+
+## Prasyarat
+
+- Materi SSH Hardening, Strategi Backup, dan Prosedur Recovery.
+- Materi Web Server Lanjutan (direktori \`/data/file/\`).
+- Materi Firewall Host dengan nftables.
+
+## Penjelasan Konsep
+
+User layanan seperti \`file\` hanya perlu mengelola berkas pada satu direktori. Hak yang diberikan harus seminimal mungkin.
+
+| Kebutuhan | Cara |
+|---|---|
+| Home direktori kustom | \`useradd -d /data/file -m\` atau \`-d\` tanpa \`-m\` bila direktori sudah ada |
+| Tidak dapat sudo | Jangan masukkan ke grup \`sudo\` dan jangan buat entri di \`/etc/sudoers\` |
+| Tidak dapat menjadi root | Tidak ada hak sudo dan password root tidak diketahui user; \`su\` memerlukan password root |
+| Tanpa password saat login | Kunci publik di \`~/.ssh/authorized_keys\` |
+| Port kustom | Direktif \`Port\` pada konfigurasi sshd |
+
+Untuk menjamin user tidak dapat memakai \`sudo\`, periksa keanggotaan grup dan sudoers, bukan hanya mengandalkan tidak adanya perintah.
+
+> [!WARNING]
+> Setelah mengganti port, firewall harus mengizinkan port baru sebelum layanan dimuat ulang. Jika tidak, sesi SSH terputus. Pertahankan satu sesi lama sampai login baru berhasil.
+
+## Contoh Praktis
+
+\`LINSRV2\` menjadi file server dengan direktori \`/data/file/\`. User \`file\` memakai password \`Skills39s\`, home di \`/data/file/\`, dan dapat diakses dari user \`user\` pada \`LINCLT\` lewat \`file@linsrv2.utara.site\` tanpa password pada port \`2024\`.
+
+\`\`\`topology
+title: SSH ke File Server dengan Kunci
+subtitle: Port 2024, user file tanpa sudo, login tanpa password
+node clt [pc] "LINCLT" ip: user@linclt @ 0,0
+node srv2 [linux] "LINSRV2" ip: 192.168.10.12/24 @ 1,0
+link clt -- srv2 "SSH :2024 Â· kunci publik"
+note: Nama linsrv2.utara.site harus dapat diresolusi dari client.
+\`\`\`
+
+| Elemen | Nilai |
+|---|---|
+| User | \`file\` |
+| Password | \`Skills39s\` |
+| Home | \`/data/file/\` |
+| Port SSH | \`2024\` |
+| Login client | \`ssh -p 2024 file@linsrv2.utara.site\` sebagai user \`user\` |
+
+## Perintah dan Konfigurasi
+
+### 1. Membuat user
+
+\`\`\`bash
+mkdir -p /data/file
+useradd -d /data/file -s /bin/bash file
+echo 'file:Skills39s' | chpasswd
+chown file:file /data/file
+chmod 755 /data/file
+id file
+\`\`\`
+
+Bila direktori \`/data/file/\` dipakai juga oleh web server, pastikan proses web tetap dapat membacanya, misalnya dengan \`chmod 755\` seperti di atas.
+
+### 2. Memastikan tanpa hak sudo
+
+\`\`\`bash
+groups file
+grep -rn 'file' /etc/sudoers /etc/sudoers.d/ || echo "tidak ada entri sudo"
+sudo -l -U file
+\`\`\`
+
+Jika \`file\` ternyata anggota grup \`sudo\`, keluarkan:
+
+\`\`\`bash
+gpasswd -d file sudo
+\`\`\`
+
+### 3. Mengganti port SSH
+
+Buat \`/etc/ssh/sshd_config.d/20-port.conf\`:
+
+\`\`\`text
+Port 2024
+\`\`\`
+
+Buka port baru di firewall lebih dulu:
+
+\`\`\`bash
+nft add rule inet filter input tcp dport 2024 accept
+nft list ruleset > /etc/nftables.conf
+sshd -t
+systemctl restart ssh
+ss -tlnp | grep sshd
+\`\`\`
+
+Sebelum menyimpan hasil \`nft list ruleset\` ke berkas konfigurasi, pastikan baris awal \`#!/usr/sbin/nft -f\` dan \`flush ruleset\` tetap ada. Alternatifnya, tambahkan aturan langsung ke \`/etc/nftables.conf\` dengan editor.
+
+### 4. Kunci SSH dari client
+
+Di \`LINCLT\`, sebagai user \`user\`:
+
+\`\`\`bash
+ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519
+ssh-copy-id -p 2024 file@linsrv2.utara.site
+\`\`\`
+
+Perintah \`ssh-copy-id\` memerlukan password \`Skills39s\` satu kali. Setelah itu login tidak lagi meminta password.
+
+Bila ingin tidak mengetik port setiap kali, tambahkan \`~/.ssh/config\`:
+
+\`\`\`text
+Host linsrv2.utara.site
+    Port 2024
+    User file
+\`\`\`
+
+\`\`\`bash
+chmod 600 ~/.ssh/config
+\`\`\`
+
+### 5. Verifikasi
+
+\`\`\`bash
+ssh -p 2024 file@linsrv2.utara.site
+ssh -p 2024 -o PasswordAuthentication=no file@linsrv2.utara.site 'id; pwd'
+ssh -p 2024 file@linsrv2.utara.site 'sudo -n true'
+ssh -p 2024 file@linsrv2.utara.site 'su - root'
+\`\`\`
+
+Perintah ketiga harus gagal dengan pesan password diperlukan. Perintah keempat meminta password root, yang tidak diketahui user.
+
+## Output yang Diharapkan
+
+\`\`\`text
+$ ssh -p 2024 -o PasswordAuthentication=no file@linsrv2.utara.site 'id; pwd'
+uid=1001(file) gid=1001(file) groups=1001(file)
+/data/file
+\`\`\`
+
+\`\`\`text
+$ ssh -p 2024 file@linsrv2.utara.site 'sudo -n true'
+sudo: a password is required
+\`\`\`
+
+\`\`\`text
+$ ss -tlnp | grep sshd
+LISTEN 0 128 0.0.0.0:2024 0.0.0.0:* users:(("sshd",pid=812,fd=3))
+\`\`\`
+
+## Kesalahan Umum
+
+- **Port baru belum dibuka di firewall:** Koneksi time out setelah restart sshd.
+- **Menutup sesi lama sebelum menguji port baru:** Terkunci dari server.
+- **User ikut grup \`sudo\`:** Melanggar syarat tanpa hak root.
+- **Permission \`~/.ssh\` salah:** Kunci diabaikan. Gunakan \`700\` untuk direktori dan \`600\` untuk \`authorized_keys\`.
+- **Home \`/data/file/\` dimiliki root:** \`ssh-copy-id\` gagal membuat \`.ssh\`.
+- **Lupa opsi \`-p\`:** Klien mencoba port 22 yang sudah tidak aktif.
+- **Nama host tidak dapat diresolusi:** Pastikan record DNS \`linsrv2\` ada.
+- **Salah user pembuat kunci:** Kunci harus dibuat oleh user \`user\` di client, bukan root.
+
+## Troubleshooting
+
+Jika login kunci masih meminta password:
+
+1. \`ssh -v -p 2024 file@linsrv2.utara.site\` dan baca tahap autentikasi.
+2. \`ls -ld /data/file /data/file/.ssh\` dan \`ls -l /data/file/.ssh/authorized_keys\`.
+3. Pastikan kepemilikan home dan \`.ssh\` adalah user \`file\`.
+4. \`journalctl -u ssh --no-pager | tail -20\` pada server.
+5. \`sshd -T | grep -Ei 'port|pubkeyauthentication|allowusers'\`.
+6. Jika \`AllowUsers\` aktif, pastikan \`file\` tercantum.
+
+## Latihan Praktik
+
+1. Buat user \`file\` dengan home \`/data/file/\` dan buktikan dengan \`getent passwd file\`.
+2. Buktikan user tidak dapat memakai sudo maupun menjadi root.
+3. Ganti port SSH ke 2024 dan buktikan port lama tidak lagi aktif.
+4. Siapkan login berbasis kunci dari user \`user\` di client dan buktikan tanpa password.
+5. Reboot server dan buktikan seluruh pengaturan tetap berlaku.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat membuat user dengan home direktori kustom
+- [ ] Saya dapat membuktikan user tidak memiliki hak sudo
+- [ ] Saya dapat mengganti port SSH tanpa terkunci
+- [ ] Saya dapat menyiapkan login berbasis kunci dari client
+- [ ] Saya dapat memverifikasi seluruh pembatasan hak
 `,"../content/linux/storage-partisi-mount-fstab.md":`---
 title: Manajemen Storage, Partisi, Mount, dan fstab
 month: 2027-01
@@ -5491,6 +6775,297 @@ Jika client tidak dapat terhubung atau tidak dapat mengakses jaringan internal:
 - [ ] Saya dapat mengonfigurasi server OpenVPN dengan push route
 - [ ] Saya dapat mengatur IP forwarding dan firewall untuk lalu lintas VPN
 - [ ] Saya dapat membuat profil client, menguji koneksi, dan memperbaiki kegagalannya
+`,"../content/linux/web-header-basic-auth-dan-file-server.md":`---
+title: Web Server Lanjutan: Header Kustom, Basic Authentication, dan File Server HTTPS
+month: 2027-02
+order: 6
+difficulty: Menengah
+duration: 60 menit
+prerequisites: Web Server dan Virtual Host, HTTPS dengan CA internal OpenSSL, dan BIND9 DNS Server
+summary: Menambahkan header HTTP kustom (X-Served-By) pada Apache dan Nginx, mengamankan direktori dengan basic authentication (htpasswd), membangun file server berbasis Nginx dengan autoindex, HTTPS, dan redirect HTTP ke HTTPS, serta mengatur timezone dan hostname server.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Mengatur timezone dan hostname server sesuai kebutuhan site.
+- Menambahkan header HTTP kustom pada Apache dan Nginx dengan nilai hostname server.
+- Membuat berkas kredensial dengan \`htpasswd\` dan mengaktifkan basic authentication.
+- Membangun file server Nginx dengan direktori yang dapat ditelusuri (\`autoindex\`).
+- Mengaktifkan HTTPS dengan sertifikat CA internal dan mengalihkan HTTP ke HTTPS.
+- Memverifikasi seluruh konfigurasi dari sisi client tanpa peringatan sertifikat.
+
+## Prasyarat
+
+- Materi Web Server dan Virtual Host (Apache dan Nginx).
+- Materi HTTPS dengan CA Internal OpenSSL.
+- Materi BIND9 DNS Server agar nama situs dapat diresolusi.
+
+## Penjelasan Konsep
+
+### Timezone dan hostname
+
+Soal lomba sering menempatkan site berbeda pada zona waktu berbeda. Zona waktu memengaruhi cap waktu log, jadwal cron, dan sertifikat.
+
+| Kebutuhan | Perintah |
+|---|---|
+| Melihat zona waktu | \`timedatectl\` |
+| Menetapkan zona waktu | \`timedatectl set-timezone Asia/Makassar\` |
+| Menetapkan hostname | \`hostnamectl set-hostname linsrv1\` |
+
+### Header HTTP kustom
+
+Header kustom membantu mengetahui server mana yang menjawab, terutama di belakang load balancer. Nilainya biasanya hostname server.
+
+| Server | Direktif | Modul atau catatan |
+|---|---|---|
+| Apache | \`Header set X-Served-By "nilai"\` | Modul \`headers\` harus aktif |
+| Nginx | \`add_header X-Served-By "nilai" always;\` | Berlaku di blok \`server\` atau \`location\` |
+
+### Basic authentication
+
+Basic authentication meminta username dan password sebelum konten ditampilkan. Kredensial disimpan sebagai hash pada berkas yang dibuat oleh \`htpasswd\`.
+
+> [!WARNING]
+> Basic authentication mengirim kredensial dengan pengkodean base64, bukan enkripsi. Selalu pasang bersama HTTPS agar kredensial tidak terbaca di jaringan.
+
+### Redirect HTTP ke HTTPS
+
+Agar seluruh akses terenkripsi, blok \`server\` pada port 80 hanya berisi pengalihan permanen (\`301\`) ke alamat HTTPS.
+
+## Contoh Praktis
+
+\`LINSRV1\` (Apache) dan \`LINSRV2\` (Nginx) melayani \`www.utara.site\` dengan HTTP saja. \`LINSRV2\` juga menyajikan \`file.utara.site\` sebagai file server dari \`/data/file/\` dengan HTTPS, redirect, dan basic authentication.
+
+\`\`\`topology
+title: Web Server dan File Server Utara Site
+subtitle: Apache, Nginx, header X-Served-By, dan file server HTTPS
+zone "Utara Site 192.168.10.0/24" 0,0 2,1
+node srv1 [linux] "LINSRV1 Â· Apache" ip: 192.168.10.11/24 @ 0,0
+node srv2 [linux] "LINSRV2 Â· Nginx" ip: 192.168.10.12/24 @ 2,0
+node clt [pc] "LINCLT" ip: DHCP @ 1,1
+link clt -- srv1 "HTTP www.utara.site"
+link clt -- srv2 "HTTP www Â· HTTPS file"
+note: Header X-Served-By berisi hostname server yang menjawab.
+\`\`\`
+
+| Elemen | Nilai |
+|---|---|
+| Situs web | \`www.utara.site\` (HTTP saja) |
+| Isi halaman | \`Hello World from utara site\` |
+| File server | \`file.utara.site\`, direktori \`/data/file/\` |
+| User basic auth | \`rahasia\` dengan password \`Skills39s\` |
+| Sertifikat | Dari CA internal \`Jabar 2024 CA\` |
+
+## Perintah dan Konfigurasi
+
+### 1. Timezone dan hostname
+
+\`\`\`bash
+timedatectl set-timezone Asia/Makassar
+hostnamectl set-hostname linsrv1
+timedatectl
+hostnamectl
+\`\`\`
+
+Gunakan \`Asia/Jakarta\` untuk site yang berada pada WIB.
+
+### 2. Apache pada \`LINSRV1\`
+
+\`\`\`bash
+apt install -y apache2 apache2-utils
+a2enmod headers
+mkdir -p /var/www/utara
+echo "Hello World from utara site" > /var/www/utara/index.html
+\`\`\`
+
+Buat \`/etc/apache2/sites-available/utara.conf\`:
+
+\`\`\`text
+<VirtualHost *:80>
+    ServerName www.utara.site
+    DocumentRoot /var/www/utara
+    Header set X-Served-By "linsrv1"
+</VirtualHost>
+\`\`\`
+
+Aktifkan:
+
+\`\`\`bash
+a2ensite utara.conf
+a2dissite 000-default.conf
+apachectl configtest
+systemctl reload apache2
+\`\`\`
+
+Nilai header dapat diisi otomatis dari hostname lewat variabel lingkungan: tulis \`Header set X-Served-By "%{HOSTNAME}e"\` setelah menambahkan \`PassEnv HOSTNAME\`.
+
+### 3. Nginx pada \`LINSRV2\` (situs HTTP)
+
+\`\`\`bash
+apt install -y nginx apache2-utils
+mkdir -p /var/www/utara
+echo "Hello World from utara site" > /var/www/utara/index.html
+\`\`\`
+
+Buat \`/etc/nginx/sites-available/utara\`:
+
+\`\`\`text
+server {
+    listen 80;
+    server_name www.utara.site;
+    root /var/www/utara;
+    index index.html;
+    add_header X-Served-By "linsrv2" always;
+}
+\`\`\`
+
+Variabel bawaan \`$hostname\` pada Nginx dapat dipakai langsung: \`add_header X-Served-By $hostname always;\`.
+
+\`\`\`bash
+ln -s /etc/nginx/sites-available/utara /etc/nginx/sites-enabled/utara
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+systemctl reload nginx
+\`\`\`
+
+### 4. Berkas kredensial dan direktori file server
+
+\`\`\`bash
+mkdir -p /data/file
+echo "isi contoh" > /data/file/contoh.txt
+htpasswd -cb /etc/nginx/.htpasswd rahasia 'Skills39s'
+chmod 640 /etc/nginx/.htpasswd
+chown root:www-data /etc/nginx/.htpasswd
+\`\`\`
+
+Opsi \`-c\` membuat berkas baru, jadi jangan dipakai lagi saat menambah user kedua.
+
+### 5. File server HTTPS dengan redirect
+
+Terbitkan sertifikat \`file.utara.site\` dari CA internal sesuai materi HTTPS, lalu salin ke \`/etc/nginx/ssl/\`. Buat \`/etc/nginx/sites-available/file\`:
+
+\`\`\`text
+server {
+    listen 80;
+    server_name file.utara.site;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name file.utara.site;
+
+    ssl_certificate     /etc/nginx/ssl/file.utara.site.crt;
+    ssl_certificate_key /etc/nginx/ssl/file.utara.site.key;
+
+    root /data/file;
+    autoindex on;
+
+    auth_basic "Area Terbatas";
+    auth_basic_user_file /etc/nginx/.htpasswd;
+}
+\`\`\`
+
+\`\`\`bash
+ln -s /etc/nginx/sites-available/file /etc/nginx/sites-enabled/file
+nginx -t
+systemctl reload nginx
+\`\`\`
+
+Sertifikat harus memuat rantai lengkap bila CA memiliki perantara. Pada CA root tunggal, sertifikat server saja sudah cukup.
+
+### 6. Client mempercayai CA
+
+Pada \`LINCLT\`:
+
+\`\`\`bash
+cp cacert.pem /usr/local/share/ca-certificates/jabar2024.crt
+update-ca-certificates
+\`\`\`
+
+Browser berbasis Firefox memakai penyimpanan sendiri, jadi impor CA lewat pengaturan sertifikat browser.
+
+### 7. Verifikasi
+
+\`\`\`bash
+curl -I http://www.utara.site
+curl -I http://file.utara.site
+curl -I https://file.utara.site
+curl -u rahasia:Skills39s https://file.utara.site/
+nginx -t
+apachectl configtest
+\`\`\`
+
+## Output yang Diharapkan
+
+\`\`\`text
+$ curl -I http://www.utara.site
+HTTP/1.1 200 OK
+Server: Apache/2.4.57 (Debian)
+X-Served-By: linsrv1
+\`\`\`
+
+\`\`\`text
+$ curl -I http://file.utara.site
+HTTP/1.1 301 Moved Permanently
+Location: https://file.utara.site/
+\`\`\`
+
+\`\`\`text
+$ curl -I https://file.utara.site
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Basic realm="Area Terbatas"
+\`\`\`
+
+\`\`\`text
+$ curl -u rahasia:Skills39s https://file.utara.site/
+<h1>Index of /</h1>
+<a href="contoh.txt">contoh.txt</a>
+\`\`\`
+
+Klien yang sudah mempercayai CA mengakses HTTPS tanpa peringatan sertifikat.
+
+## Kesalahan Umum
+
+- **Modul \`headers\` Apache belum aktif:** Direktif \`Header\` menyebabkan konfigurasi gagal dimuat.
+- **\`add_header\` tanpa \`always\`:** Header tidak muncul pada respons galat seperti 401 atau 404.
+- **Berkas \`.htpasswd\` tidak dapat dibaca proses web:** Semua login ditolak atau galat 500.
+- **Memakai \`-c\` pada \`htpasswd\` untuk user kedua:** Berkas lama tertimpa.
+- **Basic auth tanpa HTTPS:** Kredensial dapat disadap.
+- **Situs default tidak dinonaktifkan:** Nama yang tidak cocok jatuh ke situs default.
+- **Nama pada sertifikat tidak sama dengan nama yang diakses:** Browser menampilkan peringatan.
+- **CA tidak dipercaya oleh client:** Peringatan sertifikat muncul walau konfigurasi server benar.
+- **Izin direktori file server salah:** Respons \`403 Forbidden\`.
+- **Timezone tidak diatur sebelum membuat sertifikat atau cron:** Waktu tidak sesuai kebutuhan site.
+
+## Troubleshooting
+
+Jika situs atau file server tidak berfungsi:
+
+1. \`nginx -t\` atau \`apachectl configtest\` untuk memeriksa sintaks.
+2. \`ss -tlnp | grep -E ':(80|443)\\b'\` untuk memastikan port mendengarkan.
+3. \`tail -n 20 /var/log/nginx/error.log\` atau \`/var/log/apache2/error.log\`.
+4. \`namei -l /data/file/contoh.txt\` untuk memeriksa izin sepanjang jalur.
+5. \`curl -v https://file.utara.site\` untuk membaca rantai sertifikat.
+6. Pastikan DNS menyelesaikan nama dengan \`dig file.utara.site\`.
+
+## Latihan Praktik
+
+1. Atur timezone \`Asia/Makassar\` dan hostname pada server, lalu buktikan dengan \`timedatectl\` dan \`hostnamectl\`.
+2. Buat situs HTTP di Apache dan Nginx dengan header \`X-Served-By\` berisi hostname, lalu buktikan dengan \`curl -I\`.
+3. Buat file server \`/data/file/\` dengan \`autoindex\` dan basic authentication untuk user \`rahasia\`.
+4. Aktifkan HTTPS dengan sertifikat CA internal dan buktikan HTTP dialihkan ke HTTPS.
+5. Buktikan client mengakses file server tanpa peringatan sertifikat.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat mengatur timezone dan hostname
+- [ ] Saya dapat menambah header kustom pada Apache dan Nginx
+- [ ] Saya dapat membuat basic authentication dengan \`htpasswd\`
+- [ ] Saya dapat membuat file server Nginx dengan HTTPS dan redirect
+- [ ] Saya dapat membuktikan client tidak menampilkan peringatan sertifikat
 `,"../content/linux/web-server-virtual-host.md":`---
 title: Web Server Nginx dan Apache dengan Virtual Host
 month: 2027-02
@@ -6015,6 +7590,222 @@ Applied Group Policy Objects
 - [ ] Saya dapat membuat scope, option, dan reservation DHCP melalui GUI atau PowerShell
 - [ ] Saya memahami urutan penerapan GPO (LSDOU) dan perbedaan User vs Computer Configuration
 - [ ] Saya dapat memverifikasi GPO di client menggunakan \`gpupdate /force\` dan \`gpresult /r\`
+`,"../content/linux/windows-server-iis-basic-auth-dan-backup.md":`---
+title: Windows Server: IIS Multi-Situs, Basic Authentication, dan Windows Server Backup
+month: 2027-06
+order: 5
+difficulty: Menengah
+duration: 60 menit
+prerequisites: Pendahuluan Windows Server, AD DS dan DNS, serta IIS, SMB, dan CA
+summary: Menyajikan dua situs IIS berbasis host header (publik dan internal), mengaktifkan Basic Authentication untuk satu situs dengan user lokal, membuat reverse proxy target yang siap dipakai, serta menjadwalkan Windows Server Backup harian untuk folder situs, lengkap dengan DNS, firewall ping, dan verifikasi.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Membuat zona DNS Windows dengan record NS, A, dan forwarder ke DNS site lain.
+- Membuat dua situs IIS dengan host header dan direktori fisik berbeda.
+- Mengaktifkan Basic Authentication dan menonaktifkan Anonymous Authentication pada satu situs.
+- Menjadwalkan Windows Server Backup harian untuk satu folder.
+- Mengaktifkan balasan ping pada Windows Firewall dan memverifikasi seluruh layanan.
+
+## Prasyarat
+
+- Materi Windows Server AD DS dan DNS.
+- Materi Windows Server IIS, SMB, dan CA.
+- Akses \`Administrator\` pada Windows Server 2022.
+
+## Penjelasan Konsep
+
+**Host header** memungkinkan satu alamat IP dan port melayani banyak situs. IIS memilih situs berdasarkan nama pada header \`Host\`, sehingga nama tersebut harus diresolusi oleh DNS.
+
+| Autentikasi IIS | Keterangan |
+|---|---|
+| Anonymous | Siapa pun dapat membuka situs (bawaan) |
+| Basic | Meminta username dan password Windows, dikirim base64 |
+
+Basic Authentication hanya efektif bila Anonymous dinonaktifkan pada situs yang sama.
+
+> [!WARNING]
+> Basic Authentication tidak terenkripsi. Pada situs sungguhan pasangkan dengan HTTPS. Untuk latihan internal, HTTP masih dapat diterima bila soal menetapkannya.
+
+**Windows Server Backup** adalah fitur bawaan untuk mencadangkan folder atau volume. Fitur ini perlu dipasang terlebih dahulu dan job terjadwal dibuat lewat \`wbadmin\` atau PowerShell.
+
+## Contoh Praktis
+
+\`WINSRV\` (\`172.16.20.11/24\`) menjadi domain controller \`selatan.site\` sekaligus web server.
+
+\`\`\`topology
+title: IIS Multi-Situs dan Backup pada WINSRV
+subtitle: www.selatan.site publik, manager.selatan.site dengan Basic Authentication
+zone "Selatan Site 172.16.20.0/24" 0,0 2,1
+node win [winserver] "WINSRV" ip: 172.16.20.11/24 @ 1,0
+node fw [firewall] "FW-SELATAN" ip: 172.16.20.1/24 @ 0,1
+node clt [pc] "LINCLT" ip: Client @ 2,1
+link win -- fw "Gateway"
+link clt -. win "HTTP www Â· manager"
+note: Backup harian memakai folder C:\\backups sebagai tujuan.
+\`\`\`
+
+| Elemen | Nilai |
+|---|---|
+| Domain | \`selatan.site\` |
+| Situs publik | \`www.selatan.site\`, \`C:\\inetpub\\wwwroot\`, teks \`Hello World from selatan site\` |
+| Situs internal | \`manager.selatan.site\`, \`C:\\inetpub\\manager\`, teks \`Hello Managers !\` |
+| User autentikasi | \`manager\` dengan password \`Skills39s\` |
+| Backup | \`C:\\inetpub\\wwwroot\` setiap hari pukul 16.00 ke \`C:\\backups\` |
+
+## Perintah dan Konfigurasi
+
+Semua perintah dijalankan pada PowerShell sebagai Administrator.
+
+### 1. DNS: record dan forwarder
+
+\`\`\`text
+Add-DnsServerResourceRecordA -ZoneName selatan.site -Name ns -IPv4Address 172.16.20.11
+Add-DnsServerResourceRecordA -ZoneName selatan.site -Name www -IPv4Address 103.10.70.120
+Add-DnsServerResourceRecordA -ZoneName selatan.site -Name manager -IPv4Address 172.16.20.11
+Add-DnsServerForwarder -IPAddress 103.10.70.110
+Add-DnsServerPrimaryZone -NetworkId 172.16.20.0/24 -ReplicationScope Domain
+\`\`\`
+
+Zona \`selatan.site\` dibuat otomatis saat server dipromosikan menjadi domain controller. Record NS \`ns.selatan.site\` sudah tersedia dari proses tersebut.
+
+### 2. Pasang IIS dan buat situs
+
+\`\`\`text
+Install-WindowsFeature Web-Server, Web-Basic-Auth -IncludeManagementTools
+New-Item -ItemType Directory -Path C:\\inetpub\\manager -Force
+Set-Content C:\\inetpub\\wwwroot\\index.html 'Hello World from selatan site'
+Set-Content C:\\inetpub\\manager\\index.html 'Hello Managers !'
+
+Import-Module WebAdministration
+Remove-WebSite -Name 'Default Web Site'
+New-WebSite -Name 'www' -HostHeader 'www.selatan.site' -PhysicalPath 'C:\\inetpub\\wwwroot' -Port 80
+New-WebSite -Name 'manager' -HostHeader 'manager.selatan.site' -PhysicalPath 'C:\\inetpub\\manager' -Port 80
+\`\`\`
+
+### 3. User lokal dan Basic Authentication
+
+\`\`\`text
+New-LocalUser -Name manager -Password (ConvertTo-SecureString 'Skills39s' -AsPlainText -Force) -PasswordNeverExpires
+icacls C:\\inetpub\\manager /grant 'manager:(OI)(CI)RX'
+
+Set-WebConfigurationProperty -Filter /system.webServer/security/authentication/anonymousAuthentication -Name enabled -Value false -PSPath IIS:\\ -Location manager
+Set-WebConfigurationProperty -Filter /system.webServer/security/authentication/basicAuthentication -Name enabled -Value true -PSPath IIS:\\ -Location manager
+\`\`\`
+
+Pada domain controller, akun lokal tidak tersedia. Bila \`New-LocalUser\` ditolak, buat user domain dengan \`New-ADUser\` dan gunakan nama tersebut pada izin dan autentikasi.
+
+### 4. Windows Server Backup
+
+\`\`\`text
+Install-WindowsFeature Windows-Server-Backup
+New-Item -ItemType Directory -Path C:\\backups -Force
+
+$policy = New-WBPolicy
+$source = New-WBFileSpec -FileSpec 'C:\\inetpub\\wwwroot'
+Add-WBFileSpec -Policy $policy -FileSpec $source
+$target = New-WBBackupTarget -NetworkPath '\\\\localhost\\backups'
+Add-WBBackupTarget -Policy $policy -Target $target
+Set-WBSchedule -Policy $policy -Schedule ([datetime]'16:00')
+Set-WBPolicy -Policy $policy
+Get-WBPolicy
+\`\`\`
+
+Folder \`C:\\backups\` perlu dibagikan sebagai SMB agar dapat dipakai sebagai target jaringan:
+
+\`\`\`text
+New-SmbShare -Name backups -Path C:\\backups -FullAccess Administrators
+\`\`\`
+
+Backup pada volume yang sama dengan data tidak melindungi dari kerusakan disk. Untuk latihan, pakai disk atau lokasi terpisah bila tersedia.
+
+### 5. Firewall: aktifkan ping
+
+\`\`\`text
+Enable-NetFirewallRule -Name FPS-ICMP4-ERQ-In
+Get-NetFirewallRule -Name FPS-ICMP4-ERQ-In | Select-Object Name, Enabled
+\`\`\`
+
+### 6. Verifikasi
+
+Di server:
+
+\`\`\`text
+Get-Website
+Get-WBSchedule -Policy (Get-WBPolicy)
+Resolve-DnsName www.selatan.site
+Resolve-DnsName manager.selatan.site
+\`\`\`
+
+Dari client:
+
+\`\`\`bash
+curl -H 'Host: www.selatan.site' http://172.16.20.11
+curl -i -H 'Host: manager.selatan.site' http://172.16.20.11
+curl -u manager:Skills39s -H 'Host: manager.selatan.site' http://172.16.20.11
+ping -c 3 172.16.20.11
+\`\`\`
+
+## Output yang Diharapkan
+
+\`\`\`text
+$ curl -H 'Host: www.selatan.site' http://172.16.20.11
+Hello World from selatan site
+\`\`\`
+
+\`\`\`text
+$ curl -i -H 'Host: manager.selatan.site' http://172.16.20.11
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Basic realm="manager.selatan.site"
+\`\`\`
+
+\`\`\`text
+$ curl -u manager:Skills39s -H 'Host: manager.selatan.site' http://172.16.20.11
+Hello Managers !
+\`\`\`
+
+Jadwal backup menampilkan satu kali sehari pukul 16.00.
+
+## Kesalahan Umum
+
+- **Anonymous masih aktif:** Situs terbuka tanpa login walau Basic aktif.
+- **Fitur \`Web-Basic-Auth\` belum dipasang:** Pengaturan autentikasi Basic tidak tersedia.
+- **Situs \`Default Web Site\` masih ada pada port 80:** Bentrok dengan situs baru.
+- **Host header tidak cocok dengan DNS:** Situs yang tampil salah atau tidak ada.
+- **User tidak punya izin NTFS pada folder situs:** Respons \`401\` atau \`403\` walau password benar.
+- **Backup ditaruh pada folder tanpa berbagi SMB:** Target jaringan tidak dapat dipakai.
+- **Aturan firewall ICMP belum aktif:** Ping ke server gagal.
+- **Mengira Basic Authentication aman di HTTP:** Kredensial dapat disadap.
+
+## Troubleshooting
+
+Jika situs atau backup tidak berjalan:
+
+1. \`Get-Website\` untuk memastikan status \`Started\` dan binding benar.
+2. \`Get-WebBinding\` untuk membaca host header.
+3. Cek Event Viewer pada log \`Microsoft-Windows-Backup\` untuk kegagalan backup.
+4. \`icacls C:\\inetpub\\manager\` untuk memeriksa izin.
+5. \`Resolve-DnsName\` dari client memastikan DNS benar.
+6. \`Get-WBPolicy\` untuk memastikan jadwal terpasang.
+
+## Latihan Praktik
+
+1. Buat dua situs IIS dengan host header berbeda dan buktikan masing-masing menampilkan teks yang benar.
+2. Aktifkan Basic Authentication pada situs internal dan buktikan akses tanpa login ditolak.
+3. Jadwalkan backup folder situs pukul 16.00 dan buktikan dengan \`Get-WBPolicy\`.
+4. Aktifkan balasan ping dan buktikan dari client.
+5. Tambahkan forwarder DNS ke site lain dan buktikan domain tersebut dapat diresolusi.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat membuat situs IIS dengan host header
+- [ ] Saya dapat mengaktifkan Basic Authentication dan menonaktifkan Anonymous
+- [ ] Saya dapat menjadwalkan Windows Server Backup
+- [ ] Saya dapat mengaktifkan ping pada Windows Firewall
+- [ ] Saya dapat memverifikasi seluruh layanan dari client
 `,"../content/linux/windows-server-iis-smb-dan-ca.md":`---
 title: Windows Server: IIS Web Server, File Sharing (SMB), dan NTFS
 month: 2027-06
@@ -12187,7 +13978,7 @@ Selesaikan tugas berikut secara mandiri:
 - [ ] OU \`Staff\` dan minimal dua akun pengguna uji tersedia
 - [ ] \`PC-STAFF01\` berhasil melakukan resolusi DNS internal dan bergabung ke domain
 - [ ] Tabel perbandingan peran Windows Server vs Debian Linux telah dibuat
-`,"../content/labs/lab-14-windows-server-adds-dhcp-gpo.md":'---\ntitle: Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS & SMB)\ntrack: linux\nmonth: 2027-06\norder: 14\ndifficulty: Menengah\nduration: 120 menit\ntools: VMware/VirtualBox, ISO Windows Server 2019/2022, 1 Client Windows 10/11\nsummary: Soal praktik tingkat Provinsi untuk membangun lingkungan Client Server berbasis Windows Server secara menyeluruh dan teruji dari sisi client domain.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun Domain Controller Windows Server beserta layanan infrastruktur inti (DNS, DHCP, GPO, IIS, SMB) sesuai skenario lomba Provinsi.\n- Peserta mampu memverifikasi autentikasi domain, pembagian IP otomatis, kebijakan GPO, dan pembatasan hak akses dari sisi client.\n\n## Alat yang Dibutuhkan\n\n- 1 VM Windows Server (`WIN-DC01`).\n- 1 VM Client Windows 10/11 (`WIN-CLI01`) pada jaringan lokal terisolasi yang sama.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 14 — Windows Server Domain Environment (Provinsi)\nsubtitle: WIN-DC01 melayani AD DS, DNS, DHCP, GPO, IIS, dan SMB bagi client domain\nzone "Segmen Server" 0,1 0,1\nzone "Segmen Client" 2,1 2,1\nnode gw [router] "GW-LAN" ip: 10.10.10.1/24 @ 1,0\nnode dc [winserver] "WIN-DC01" ip: 10.10.10.10/24 @ 0,1\nnode cli [pc] "WIN-CLI01" ip: DHCP Pool @ 2,1\nlink gw -- dc "Gateway"\nlink gw -- cli "Gateway"\nlink dc -. cli "AD/DNS/DHCP/GPO/SMB"\nnote: Nonaktifkan DHCP bawaan hypervisor agar WIN-CLI01 memperoleh alamat IP dari WIN-DC01.\n```\n\n| Perangkat | Alamat IP | Peran |\n|---|---|---|\n| `GW-LAN` | `10.10.10.1/24` | Gateway jaringan lokal |\n| `WIN-DC01` | `10.10.10.10/24` | AD DS, DNS, DHCP, GPO, IIS, SMB |\n| `WIN-CLI01` | Otomatis (DHCP) | Client domain uji |\n\n## Soal Praktik\n\nSelesaikan seluruh kebutuhan berikut secara mandiri pada `WIN-DC01` dan verifikasi dari `WIN-CLI01`:\n\n- Tetapkan hostname `WIN-DC01`, IP statis, gateway, dan DNS lokal sesuai tabel lingkungan.\n- Bangun forest dan domain Active Directory baru bernama `provinsi.local` lengkap dengan zona DNS forward dan reverse lookup untuk subnet `10.10.10.0/24`.\n- Buat dua Organizational Unit (`Staff` dan `IT`), masing-masing memiliki satu grup keamanan (`GG-Staff` dan `GG-IT`) serta minimal dua akun pengguna aktif di tiap OU.\n- Konfigurasikan layanan DHCP terotorisasi untuk membagikan alamat IP pada rentang `10.10.10.100–10.10.10.150/24` beserta option gateway, DNS internal, dan nama domain.\n- Terapkan satu Group Policy Object pada OU `Staff` yang membatasi akses Control Panel bagi user di dalamnya, serta atur kebijakan password domain minimal 10 karakter.\n- Sediakan satu situs web internal di IIS yang dapat diakses melalui nama `intranet.provinsi.local`.\n- Buat satu folder berbagi SMB bernama `DokumenStaff` yang hanya mengizinkan baca/tulis bagi anggota `GG-Staff` dan menolak akses bagi user di luar grup tersebut.\n- Hubungkan `WIN-CLI01` ke jaringan, pastikan memperoleh IP dari DHCP `WIN-DC01`, lalu gabungkan ke dalam domain `provinsi.local`.\n\n## Hasil yang Diharapkan\n\n- `WIN-CLI01` mendapatkan IP, gateway, dan DNS otomatis dari `WIN-DC01`.\n- Resolusi DNS forward dan reverse untuk `WIN-DC01.provinsi.local` dan `intranet.provinsi.local` berhasil dari client.\n- Login akun anggota `GG-Staff` di `WIN-CLI01` berhasil, kebijakan pembatasan Control Panel aktif, situs `http://intranet.provinsi.local` terbuka, dan folder `\\\\WIN-DC01\\DokumenStaff` dapat dibaca/ditulis.\n- Login akun anggota `GG-IT` (di luar `GG-Staff`) tidak dapat membuka atau menulis pada folder `DokumenStaff`.\n\n## Kriteria Penilaian\n\n- [ ] Hostname, IP statis, AD DS, serta DNS forward/reverse `provinsi.local` aktif\n- [ ] Struktur OU (`Staff`, `IT`), grup keamanan, dan akun pengguna uji lengkap\n- [ ] DHCP Server terotorisasi dan berhasil memberikan lease ke `WIN-CLI01`\n- [ ] GPO pembatasan Control Panel aktif pada user di OU `Staff`\n- [ ] Situs IIS `intranet.provinsi.local` dapat diakses dari client melalui nama domain\n- [ ] Hak akses SMB + NTFS pada `DokumenStaff` sesuai aturan grup\n- [ ] `WIN-CLI01` berhasil bergabung ke domain dan terverifikasi dengan akun non-Administrator\n',"../content/labs/lab-15-otomasi-ansible-linux-dan-windows.md":'---\ntitle: Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)\ntrack: devops\nmonth: 2027-07\norder: 15\ndifficulty: Lanjutan\nduration: 150 menit\ntools: VM Bastion (Debian 12, Ansible, Python 3, Jinja2), LIN1 & LIN2 (Debian 12), WIN (Windows Server 2022)\nsummary: Proyek simulasi Modul B Infrastructure Programmable & Automation tingkat Provinsi untuk mengotomatiskan hostname, DNS, Web Server, impor user CSV, dan hardening layanan menggunakan Ansible secara idempoten.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun otomasi Infrastructure as Code (IaC) lintas sistem operasi (Debian Linux dan Windows Server) dari satu Control Node (`BASTION`).\n- Peserta mampu menerapkan variabel dinamis dari file inventory dan file CSV tanpa hardcode.\n- Peserta mampu menghasilkan playbook yang lulus uji **idempotensi** (`ok` atau `skipped` pada eksekusi kedua).\n\n## Alat yang Dibutuhkan\n\n- `BASTION` (`10.0.10.1/24`, Debian 12 GUI dengan Ansible, Python 3, Jinja2).\n- `LIN1` (`10.0.10.11/24`, Debian 12 CLI) dan `LIN2` (`10.0.10.12/24`, Debian 12 CLI).\n- `WIN` (`10.0.10.20/24`, Windows Server 2022 dengan WinRM aktif).\n- File bawaan di `/home/user/workfolder/`: `hosts` (tidak boleh diubah) dan `users.csv`.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 15 — Topologi Modul B Infrastructure Programmable & Automation\nsubtitle: Jaringan manajemen 10.0.10.0/24 dikelola sepenuhnya dari BASTION\nzone "Linux Group (SSH)" 0,1 1,1\nzone "Windows Group (WinRM)" 2,1 2,1\nnode bastion [linux] "BASTION" ip: 10.0.10.1/24 @ 1,0\nnode lin1 [linux] "LIN1" ip: 10.0.10.11/24 @ 0,1\nnode lin2 [linux] "LIN2" ip: 10.0.10.12/24 @ 1,1\nnode win [winserver] "WIN" ip: 10.0.10.20/24 @ 2,1\nlink bastion -. lin1 "SSH :22"\nlink bastion -. lin2 "SSH :22"\nlink bastion -. win "WinRM :5985"\nnote: File hosts asli tidak boleh diubah; variabel hostname, webport, dan webcolor dapat berubah saat penilaian.\n```\n\n| ID | IP | Sistem Operasi | Peran |\n|---|---|---|---|\n| `BASTION` | `10.0.10.1/24` | Debian 12 (GUI) | Control Node Ansible (Python 3, Jinja2) |\n| `LIN1` | `10.0.10.11/24` | Debian 12 (CLI) | Managed Node (Linux / DNS / Web) |\n| `LIN2` | `10.0.10.12/24` | Debian 12 (CLI) | Managed Node (Linux / Web) |\n| `WIN` | `10.0.10.20/24` | Windows Server 2022 | Managed Node (Windows / DNS / IIS) |\n\n## Soal Praktik\n\nSeluruh playbook harus dieksekusi dari direktori `/home/user/workfolder` menggunakan pola `ansible-playbook -i hosts <folder>/<nama-playbook>.yml`. File `/home/user/workfolder/hosts` **tidak boleh diubah**. Saat dijalankan untuk kedua kalinya, seluruh task wajib berstatus **`ok`** atau **`skipped`**.\n\n**Bagian 1 — Otomasi Host Linux (`/home/user/workfolder/linux/`):**\n\n- `1-hostname.yml`: Atur hostname setiap host Linux berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-dns-server.yml`: Pasang layanan DNS (BIND9) pada seluruh host di grup `dns`, buat zona `linux.com` dengan record `A` untuk `linux.com` ke `10.0.10.11`, serta pastikan setiap host pada grup `linux` memiliki record `A` untuk `<hostname>.linux.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `linux` menjadi `10.0.10.11` dan `10.0.10.20`.\n- `4-web-server.yml`: Pasang layanan web (Nginx) pada seluruh host di grup `web` yang melayani situs `<hostname>.linux.com` pada port sesuai variabel `webport`, dengan teks **`Hello from <hostname> !`** berwarna sesuai variabel `webcolor`.\n- `5-users.yml`: Impor seluruh akun pengguna dari `/home/user/workfolder/users.csv` ke semua host Linux, dan pastikan password akun **tidak berubah** apabila user dengan username dan UID yang sama sudah ada.\n\n**Bagian 2 — Otomasi Host Windows (`/home/user/workfolder/windows/`):**\n\n- `1-hostname.yml`: Atur hostname seluruh host Windows berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-sec-log.yml`: Hentikan dan nonaktifkan layanan Remote Desktop pada seluruh host Windows.\n- `3-dns-server.yml`: Pasang peran DNS Server pada `WIN`, buat primary zone `windows.com` dengan record `A` untuk `windows.com` (`10.0.10.20`), `www.windows.com` (`10.0.10.20`), dan `<hostname>.windows.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `windows` menjadi `10.0.10.20` dan `10.0.10.11`.\n- `4-web-server.yml`: Pasang fitur IIS Web Server pada grup `windows` dan sajikan situs HTTP khusus untuk `www.windows.com` yang menampilkan teks **`Hello from <hostname> !`**.\n\n## Hasil yang Diharapkan\n\n- Seluruh playbook Linux (`1`–`5`) dan Windows (`1`–`4`) berhasil dieksekusi dari `/home/user/workfolder` tanpa error.\n- Perubahan nilai variabel `hostname`, `webport`, atau `webcolor` di inventory langsung tercermin pada konfigurasi dan konten saat playbook dijalankan ulang.\n- Seluruh layanan DNS, Nginx, IIS, penonaktifan RDP, dan impor user CSV berfungsi sesuai spesifikasi.\n- Password akun lama yang username & UID-nya sama tidak berubah ketika `5-users.yml` dijalankan ulang.\n- Eksekusi kedua kali seluruh playbook hanya menampilkan status `ok` atau `skipped` (`changed=0`, `failed=0`).\n\n## Kriteria Penilaian\n\n- [ ] Struktur direktori `/home/user/workfolder/linux/` dan `/home/user/workfolder/windows/` sesuai spesifikasi dan file `hosts` asli tidak diubah\n- [ ] Hostname Linux dan Windows mengikuti variabel `hostname` dari inventory\n- [ ] DNS server Linux (`linux.com`) dan Windows (`windows.com`) memuat seluruh record `A` wajib secara dinamis\n- [ ] Konfigurasi DNS client pada grup `linux` dan `windows` sesuai urutan nameserver soal\n- [ ] Situs web Nginx pada grup `web` menggunakan port (`webport`), warna (`webcolor`), dan pesan yang tepat\n- [ ] Impor user dari `users.csv` berhasil tanpa menimpa password user lama dengan username & UID sama\n- [ ] Layanan Remote Desktop pada `WIN` dalam kondisi berhenti dan disabled\n- [ ] Situs IIS `www.windows.com` merespons HTTP dengan konten `Hello from <hostname> !`\n- [ ] Eksekusi kedua kali seluruh playbook menghasilkan status idempoten (`changed=0`, `failed=0`)\n',"../content/labs/lab-16-simulasi-modul-a-provinsi-2024.md":'---\ntitle: Lab 16: Simulasi Modul A Provinsi 2024 (Network Systems - Cisco Packet Tracer)\ntrack: network\nmonth: 2027-06\norder: 16\ndifficulty: Lanjutan\nduration: 180 menit\ntools: Cisco Packet Tracer, 4 Router (R1-R4), 1 Router ISP, 3 Switch (SW1-SW3), HQ-SRV, HQ-CLI, BR-CLI, Remote\nsummary: Simulasi soal Modul A LKS Provinsi 2024 yang mencakup konfigurasi dasar, Layer 2 (EtherChannel, VTPv2, VLAN, STP), Layer 3 (IPv4/IPv6, OSPF, HSRP), serta layanan DHCP, PAT, dan SSH.\n---\n\n## Tujuan Lab\n\n- Peserta mampu mengerjakan proyek jaringan lengkap pada Cisco Packet Tracer dari dokumen requirement tanpa panduan langkah.\n- Peserta mampu membuktikan seluruh persyaratan dengan perintah verifikasi dan uji failover.\n\n## Alat yang Dibutuhkan\n\n- Cisco Packet Tracer dengan perangkat: 4 router (`R1`-`R4`), 1 router `ISP`, 3 switch (`SW1`-`SW3`), `HQ-SRV`, `HQ-CLI`, `BR-CLI`, `Remote`.\n- Kabel serial dan Ethernet sesuai topologi.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Topologi Lab 16 (Modul A Provinsi 2024)\nsubtitle: HQ dengan R3 dan R2, cabang R1 dan R4, ISP di tengah\nzone "HQ" 3,0 5,2\nnode remote [laptop] "Remote" ip: 210.103.7.1/24 @ 0,0\nnode r4 [router] "R4" ip: lo0 4.4.4.4/32 @ 1,0\nnode br [laptop] "BR-CLI" ip: DHCP @ 0,2\nnode r1 [router] "R1" ip: 172.16.10.254/24 @ 1,2\nnode isp [router] "ISP" ip: lo0 8.8.8.8/32 @ 2,1\nnode r3 [router] "R3" ip: lo0 3.3.3.3/32 @ 3,0\nnode r2 [router] "R2" ip: lo0 2.2.2.2/32 @ 3,2\nnode sw1 [switch] "SW1" @ 4,0\nnode sw2 [switch] "SW2" @ 4,2\nnode sw3 [switch] "SW3" @ 5,1\nnode cli [pc] "HQ-CLI" ip: DHCP @ 6,0\nnode srv [server] "HQ-SRV" ip: 192.168.10.1/24 @ 6,2\nlink remote -- r4 "Gi0/1"\nlink br -- r1 "Gi0/1"\nlink r4 -- isp "Gi0/0 â†” Gi0/1"\nlink r1 -- isp "Gi0/0 â†” Gi0/0"\nlink isp -- r3 "Se0/0/0"\nlink isp -- r2 "Se0/0/1"\nlink r3 -- r2 "Se0/0/1 â†” Se0/0/0"\nlink r3 -- sw1 "Gi0/1 â†” Fa0/4"\nlink r2 -- sw2 "Gi0/1 â†” Fa0/4"\nlink sw1 == sw2 "Fa0/23-24"\nlink sw1 -- sw3 "Fa0/22"\nlink sw2 -- sw3 "Fa0/21"\nlink sw3 -- cli "Fa0/2"\nlink sw3 -- srv "Fa0/1"\n```\n\nTabel alamat:\n\n| Perangkat | Interface | Alamat |\n|---|---|---|\n| `HQ-SRV` | Fe0 | `192.168.10.1/24`, `2001:1010::1/64` |\n| `HQ-CLI`, `BR-CLI` | Ethernet0 | DHCP |\n| `SW1` | Vlan10 / Vlan20 | `192.168.10.10/24`, `2001:1010::10/64` / `192.168.20.10/24` |\n| `SW2` | Vlan10 / Vlan20 | `192.168.10.20/24`, `2001:1010::20/64` / `192.168.20.20/24` |\n| `SW3` | Vlan10 / Vlan20 | `192.168.10.30/24`, `2001:1010::30/64` / `192.168.20.30/24` |\n| `R3` | Gi0/1.10 / Gi0/1.20 | `192.168.10.253/24`, `2001:1010::253/64` / `192.168.20.253/24` |\n| `R3` | Se0/0/0, Se0/0/1, Lo0 | `210.103.5.1/30`, `210.103.6.2/30`, `3.3.3.3/32` |\n| `R2` | Gi0/1.10 / Gi0/1.20 | `192.168.10.252/24`, `2001:1010::252/64` / `192.168.20.252/24` |\n| `R2` | Se0/0/1, Se0/0/0, Lo0 | `210.103.5.5/30`, `210.103.6.1/30`, `2.2.2.2/32` |\n| `R1` | Gi0/0, Gi0/1, Lo0 | `210.103.5.13/30`, `172.16.10.254/24`, `1.1.1.1/32` |\n| `ISP` | Se0/0/0, Se0/0/1, Gi0/1, Gi0/2, Gi0/0, Lo0 | `210.103.5.2/30`, `210.103.5.6/30`, `210.103.5.10/30`, `210.103.5.254/25`, `210.103.5.14/30`, `8.8.8.8/32` |\n| `R4` | Gi0/0, Gi0/1, Lo0 | `210.103.5.9/30`, `210.103.7.254/24`, `4.4.4.4/32` |\n| `Remote` | Ethernet0 | `210.103.7.1/24` |\n\nKetentuan umum: gunakan pengaturan bawaan bila detail tidak diberikan, dan gunakan `Skills39` sebagai password bawaan.\n\n## Soal Praktik\n\nKerjakan seluruh konfigurasi secara mandiri. Peserta menentukan urutan pengerjaan.\n\n**Basic**\n\n- Atur hostname seluruh perangkat sesuai topologi dan domain name `lksn2022.id`.\n- Atur enable secret `Skills39` pada seluruh perangkat.\n- Buat user `admin` dengan password `Skills39` pada seluruh perangkat. Password hanya boleh tersimpan sebagai hash dan user memiliki hak akses maksimum.\n\n**Layer 2**\n\n- Bangun EtherChannel antara `SW1` dan `SW2` dengan grup `1` memakai LACP. `SW1` yang memulai negosiasi, `SW2` hanya mendengarkan.\n- Jadikan seluruh link antar switch, termasuk EtherChannel, sebagai trunk.\n- Sinkronkan VLAN dengan VTP versi 2, domain `wsc2022.id`, password `Skills39`, dengan `SW3` sebagai primary server.\n- Buat VLAN 10 (`HQ10`) dan VLAN 20 (`HQ20`) pada seluruh switch. `Fa0/1` `SW3` berada di VLAN 10 dan `Fa0/2` `SW3` di VLAN 20.\n- Atur STP: `SW1` root VLAN 10 dengan `SW2` sebagai cadangan, dan `SW2` root VLAN 20 dengan `SW1` sebagai cadangan.\n- Port `SW3` yang terhubung ke PC harus langsung forwarding dan ditutup bila menerima BPDU.\n\n**Layer 3**\n\n- Konfigurasikan alamat IPv4 dan IPv6 seluruh interface sesuai tabel.\n- Aktifkan OSPF dengan process ID `5`, dan atur interface menuju ISP sebagai pasif.\n- HSRP VLAN 10 pada `R3` dan `R2`: `R3` Active, `R2` mengambil alih bila `Gi0/1` `R3` gagal, grup `104`, VIP `192.168.10.254`, preempt aktif, dan `HQ-SRV` memakai VIP sebagai gateway.\n- HSRP VLAN 20 pada `R3` dan `R2`: `R3` Active, `R2` mengambil alih bila `Gi0/1` `R3` gagal, versi 2, grup `20`, VIP `192.168.20.254`, preempt aktif, dan `HQ-CLI` memakai VIP sebagai gateway.\n\n**Layanan**\n\n- DHCP server pada `R3` untuk VLAN 20 dengan alamat `192.168.20.1`-`.10` dikecualikan dan gateway `192.168.20.254`.\n- DHCP server pada `R1` dengan alamat `172.16.10.1`-`.10` dikecualikan dan gateway `172.16.10.254`.\n- Konfigurasikan PAT pada `R3`, `R2`, dan `R1` memakai ACL bernama `INTERNET-ACCESS`.\n- Aktifkan SSH versi 2 pada `ISP` dengan akun lokal, dan pengguna `admin` langsung berada di mode exec setelah autentikasi.\n- Simpan seluruh konfigurasi dan verifikasi hasilnya, termasuk uji failover.\n\n## Hasil yang Diharapkan\n\n- Seluruh perangkat memiliki hostname, domain, enable secret, dan user `admin` ter-hash sesuai soal.\n- Bundel LACP antar switch aktif dengan peran inisiator dan pendengar yang benar, dan seluruh link switch berstatus trunk.\n- Seluruh switch memiliki VLAN `HQ10` dan `HQ20` tanpa dibuat manual di semua switch, serta VTP berjalan versi 2.\n- `SW1` menjadi root VLAN 10 dan `SW2` root VLAN 20, dengan cadangan silang.\n- Port PC di `SW3` langsung forwarding dan menjadi `err-disabled` bila menerima BPDU.\n- Tetangga OSPF terbentuk dan seluruh loopback dapat dijangkau.\n- `R3` Active untuk kedua VLAN, dan `R2` menjadi Active saat `Gi0/1` `R3` dimatikan.\n- `HQ-CLI` dan `BR-CLI` memperoleh alamat otomatis, dan keduanya dapat mengakses `8.8.8.8` lewat PAT.\n- Login SSH ke `ISP` sebagai `admin` langsung berada di mode privileged EXEC.\n- Konfigurasi tetap ada setelah perangkat dimuat ulang.\n\n## Kriteria Penilaian\n\n- [ ] Hostname, domain, enable secret, dan user `admin` ter-hash pada seluruh perangkat\n- [ ] EtherChannel LACP dengan peran inisiator dan pendengar sesuai soal, serta trunk antar switch\n- [ ] VTPv2 dengan domain, password, dan primary server sesuai soal, serta nama VLAN benar\n- [ ] STP root dan cadangan silang untuk VLAN 10 dan VLAN 20\n- [ ] Port PC `SW3` dengan fast forwarding dan perlindungan BPDU\n- [ ] Alamat IPv4 dan IPv6 seluruh perangkat sesuai tabel\n- [ ] OSPF process ID `5` dengan interface pasif menuju ISP\n- [ ] HSRP VLAN 10 dan VLAN 20 sesuai versi, grup, VIP, preempt, dan failover\n- [ ] DHCP pada `R3` dan `R1` dengan pengecualian dan gateway yang benar\n- [ ] PAT `INTERNET-ACCESS` pada `R3`, `R2`, dan `R1` berfungsi\n- [ ] SSH versi 2 pada `ISP` dengan akun lokal yang langsung masuk mode exec\n- [ ] Konfigurasi tersimpan dan tetap aktif setelah reload\n'}),h=e=>e.replace(/^\uFEFF/,``).replace(/\r\n/g,`
+`,"../content/labs/lab-14-windows-server-adds-dhcp-gpo.md":'---\ntitle: Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS & SMB)\ntrack: linux\nmonth: 2027-06\norder: 14\ndifficulty: Menengah\nduration: 120 menit\ntools: VMware/VirtualBox, ISO Windows Server 2019/2022, 1 Client Windows 10/11\nsummary: Soal praktik tingkat Provinsi untuk membangun lingkungan Client Server berbasis Windows Server secara menyeluruh dan teruji dari sisi client domain.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun Domain Controller Windows Server beserta layanan infrastruktur inti (DNS, DHCP, GPO, IIS, SMB) sesuai skenario lomba Provinsi.\n- Peserta mampu memverifikasi autentikasi domain, pembagian IP otomatis, kebijakan GPO, dan pembatasan hak akses dari sisi client.\n\n## Alat yang Dibutuhkan\n\n- 1 VM Windows Server (`WIN-DC01`).\n- 1 VM Client Windows 10/11 (`WIN-CLI01`) pada jaringan lokal terisolasi yang sama.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 14 — Windows Server Domain Environment (Provinsi)\nsubtitle: WIN-DC01 melayani AD DS, DNS, DHCP, GPO, IIS, dan SMB bagi client domain\nzone "Segmen Server" 0,1 0,1\nzone "Segmen Client" 2,1 2,1\nnode gw [router] "GW-LAN" ip: 10.10.10.1/24 @ 1,0\nnode dc [winserver] "WIN-DC01" ip: 10.10.10.10/24 @ 0,1\nnode cli [pc] "WIN-CLI01" ip: DHCP Pool @ 2,1\nlink gw -- dc "Gateway"\nlink gw -- cli "Gateway"\nlink dc -. cli "AD/DNS/DHCP/GPO/SMB"\nnote: Nonaktifkan DHCP bawaan hypervisor agar WIN-CLI01 memperoleh alamat IP dari WIN-DC01.\n```\n\n| Perangkat | Alamat IP | Peran |\n|---|---|---|\n| `GW-LAN` | `10.10.10.1/24` | Gateway jaringan lokal |\n| `WIN-DC01` | `10.10.10.10/24` | AD DS, DNS, DHCP, GPO, IIS, SMB |\n| `WIN-CLI01` | Otomatis (DHCP) | Client domain uji |\n\n## Soal Praktik\n\nSelesaikan seluruh kebutuhan berikut secara mandiri pada `WIN-DC01` dan verifikasi dari `WIN-CLI01`:\n\n- Tetapkan hostname `WIN-DC01`, IP statis, gateway, dan DNS lokal sesuai tabel lingkungan.\n- Bangun forest dan domain Active Directory baru bernama `provinsi.local` lengkap dengan zona DNS forward dan reverse lookup untuk subnet `10.10.10.0/24`.\n- Buat dua Organizational Unit (`Staff` dan `IT`), masing-masing memiliki satu grup keamanan (`GG-Staff` dan `GG-IT`) serta minimal dua akun pengguna aktif di tiap OU.\n- Konfigurasikan layanan DHCP terotorisasi untuk membagikan alamat IP pada rentang `10.10.10.100–10.10.10.150/24` beserta option gateway, DNS internal, dan nama domain.\n- Terapkan satu Group Policy Object pada OU `Staff` yang membatasi akses Control Panel bagi user di dalamnya, serta atur kebijakan password domain minimal 10 karakter.\n- Sediakan satu situs web internal di IIS yang dapat diakses melalui nama `intranet.provinsi.local`.\n- Buat satu folder berbagi SMB bernama `DokumenStaff` yang hanya mengizinkan baca/tulis bagi anggota `GG-Staff` dan menolak akses bagi user di luar grup tersebut.\n- Hubungkan `WIN-CLI01` ke jaringan, pastikan memperoleh IP dari DHCP `WIN-DC01`, lalu gabungkan ke dalam domain `provinsi.local`.\n\n## Hasil yang Diharapkan\n\n- `WIN-CLI01` mendapatkan IP, gateway, dan DNS otomatis dari `WIN-DC01`.\n- Resolusi DNS forward dan reverse untuk `WIN-DC01.provinsi.local` dan `intranet.provinsi.local` berhasil dari client.\n- Login akun anggota `GG-Staff` di `WIN-CLI01` berhasil, kebijakan pembatasan Control Panel aktif, situs `http://intranet.provinsi.local` terbuka, dan folder `\\\\WIN-DC01\\DokumenStaff` dapat dibaca/ditulis.\n- Login akun anggota `GG-IT` (di luar `GG-Staff`) tidak dapat membuka atau menulis pada folder `DokumenStaff`.\n\n## Kriteria Penilaian\n\n- [ ] Hostname, IP statis, AD DS, serta DNS forward/reverse `provinsi.local` aktif\n- [ ] Struktur OU (`Staff`, `IT`), grup keamanan, dan akun pengguna uji lengkap\n- [ ] DHCP Server terotorisasi dan berhasil memberikan lease ke `WIN-CLI01`\n- [ ] GPO pembatasan Control Panel aktif pada user di OU `Staff`\n- [ ] Situs IIS `intranet.provinsi.local` dapat diakses dari client melalui nama domain\n- [ ] Hak akses SMB + NTFS pada `DokumenStaff` sesuai aturan grup\n- [ ] `WIN-CLI01` berhasil bergabung ke domain dan terverifikasi dengan akun non-Administrator\n',"../content/labs/lab-15-otomasi-ansible-linux-dan-windows.md":'---\ntitle: Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)\ntrack: devops\nmonth: 2027-07\norder: 15\ndifficulty: Lanjutan\nduration: 150 menit\ntools: VM Bastion (Debian 12, Ansible, Python 3, Jinja2), LIN1 & LIN2 (Debian 12), WIN (Windows Server 2022)\nsummary: Proyek simulasi Modul B Infrastructure Programmable & Automation tingkat Provinsi untuk mengotomatiskan hostname, DNS, Web Server, impor user CSV, dan hardening layanan menggunakan Ansible secara idempoten.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun otomasi Infrastructure as Code (IaC) lintas sistem operasi (Debian Linux dan Windows Server) dari satu Control Node (`BASTION`).\n- Peserta mampu menerapkan variabel dinamis dari file inventory dan file CSV tanpa hardcode.\n- Peserta mampu menghasilkan playbook yang lulus uji **idempotensi** (`ok` atau `skipped` pada eksekusi kedua).\n\n## Alat yang Dibutuhkan\n\n- `BASTION` (`10.0.10.1/24`, Debian 12 GUI dengan Ansible, Python 3, Jinja2).\n- `LIN1` (`10.0.10.11/24`, Debian 12 CLI) dan `LIN2` (`10.0.10.12/24`, Debian 12 CLI).\n- `WIN` (`10.0.10.20/24`, Windows Server 2022 dengan WinRM aktif).\n- File bawaan di `/home/user/workfolder/`: `hosts` (tidak boleh diubah) dan `users.csv`.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 15 — Topologi Modul B Infrastructure Programmable & Automation\nsubtitle: Jaringan manajemen 10.0.10.0/24 dikelola sepenuhnya dari BASTION\nzone "Linux Group (SSH)" 0,1 1,1\nzone "Windows Group (WinRM)" 2,1 2,1\nnode bastion [linux] "BASTION" ip: 10.0.10.1/24 @ 1,0\nnode lin1 [linux] "LIN1" ip: 10.0.10.11/24 @ 0,1\nnode lin2 [linux] "LIN2" ip: 10.0.10.12/24 @ 1,1\nnode win [winserver] "WIN" ip: 10.0.10.20/24 @ 2,1\nlink bastion -. lin1 "SSH :22"\nlink bastion -. lin2 "SSH :22"\nlink bastion -. win "WinRM :5985"\nnote: File hosts asli tidak boleh diubah; variabel hostname, webport, dan webcolor dapat berubah saat penilaian.\n```\n\n| ID | IP | Sistem Operasi | Peran |\n|---|---|---|---|\n| `BASTION` | `10.0.10.1/24` | Debian 12 (GUI) | Control Node Ansible (Python 3, Jinja2) |\n| `LIN1` | `10.0.10.11/24` | Debian 12 (CLI) | Managed Node (Linux / DNS / Web) |\n| `LIN2` | `10.0.10.12/24` | Debian 12 (CLI) | Managed Node (Linux / Web) |\n| `WIN` | `10.0.10.20/24` | Windows Server 2022 | Managed Node (Windows / DNS / IIS) |\n\n## Soal Praktik\n\nSeluruh playbook harus dieksekusi dari direktori `/home/user/workfolder` menggunakan pola `ansible-playbook -i hosts <folder>/<nama-playbook>.yml`. File `/home/user/workfolder/hosts` **tidak boleh diubah**. Saat dijalankan untuk kedua kalinya, seluruh task wajib berstatus **`ok`** atau **`skipped`**.\n\n**Bagian 1 — Otomasi Host Linux (`/home/user/workfolder/linux/`):**\n\n- `1-hostname.yml`: Atur hostname setiap host Linux berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-dns-server.yml`: Pasang layanan DNS (BIND9) pada seluruh host di grup `dns`, buat zona `linux.com` dengan record `A` untuk `linux.com` ke `10.0.10.11`, serta pastikan setiap host pada grup `linux` memiliki record `A` untuk `<hostname>.linux.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `linux` menjadi `10.0.10.11` dan `10.0.10.20`.\n- `4-web-server.yml`: Pasang layanan web (Nginx) pada seluruh host di grup `web` yang melayani situs `<hostname>.linux.com` pada port sesuai variabel `webport`, dengan teks **`Hello from <hostname> !`** berwarna sesuai variabel `webcolor`.\n- `5-users.yml`: Impor seluruh akun pengguna dari `/home/user/workfolder/users.csv` ke semua host Linux, dan pastikan password akun **tidak berubah** apabila user dengan username dan UID yang sama sudah ada.\n\n**Bagian 2 — Otomasi Host Windows (`/home/user/workfolder/windows/`):**\n\n- `1-hostname.yml`: Atur hostname seluruh host Windows berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-sec-log.yml`: Hentikan dan nonaktifkan layanan Remote Desktop pada seluruh host Windows.\n- `3-dns-server.yml`: Pasang peran DNS Server pada `WIN`, buat primary zone `windows.com` dengan record `A` untuk `windows.com` (`10.0.10.20`), `www.windows.com` (`10.0.10.20`), dan `<hostname>.windows.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `windows` menjadi `10.0.10.20` dan `10.0.10.11`.\n- `4-web-server.yml`: Pasang fitur IIS Web Server pada grup `windows` dan sajikan situs HTTP khusus untuk `www.windows.com` yang menampilkan teks **`Hello from <hostname> !`**.\n\n## Hasil yang Diharapkan\n\n- Seluruh playbook Linux (`1`–`5`) dan Windows (`1`–`4`) berhasil dieksekusi dari `/home/user/workfolder` tanpa error.\n- Perubahan nilai variabel `hostname`, `webport`, atau `webcolor` di inventory langsung tercermin pada konfigurasi dan konten saat playbook dijalankan ulang.\n- Seluruh layanan DNS, Nginx, IIS, penonaktifan RDP, dan impor user CSV berfungsi sesuai spesifikasi.\n- Password akun lama yang username & UID-nya sama tidak berubah ketika `5-users.yml` dijalankan ulang.\n- Eksekusi kedua kali seluruh playbook hanya menampilkan status `ok` atau `skipped` (`changed=0`, `failed=0`).\n\n## Kriteria Penilaian\n\n- [ ] Struktur direktori `/home/user/workfolder/linux/` dan `/home/user/workfolder/windows/` sesuai spesifikasi dan file `hosts` asli tidak diubah\n- [ ] Hostname Linux dan Windows mengikuti variabel `hostname` dari inventory\n- [ ] DNS server Linux (`linux.com`) dan Windows (`windows.com`) memuat seluruh record `A` wajib secara dinamis\n- [ ] Konfigurasi DNS client pada grup `linux` dan `windows` sesuai urutan nameserver soal\n- [ ] Situs web Nginx pada grup `web` menggunakan port (`webport`), warna (`webcolor`), dan pesan yang tepat\n- [ ] Impor user dari `users.csv` berhasil tanpa menimpa password user lama dengan username & UID sama\n- [ ] Layanan Remote Desktop pada `WIN` dalam kondisi berhenti dan disabled\n- [ ] Situs IIS `www.windows.com` merespons HTTP dengan konten `Hello from <hostname> !`\n- [ ] Eksekusi kedua kali seluruh playbook menghasilkan status idempoten (`changed=0`, `failed=0`)\n',"../content/labs/lab-16-simulasi-modul-a-provinsi-2024.md":'---\ntitle: Lab 16: Simulasi Modul A Provinsi 2024 (Network Systems - Cisco Packet Tracer)\ntrack: network\nmonth: 2027-06\norder: 16\ndifficulty: Lanjutan\nduration: 180 menit\ntools: Cisco Packet Tracer, 4 Router (R1-R4), 1 Router ISP, 3 Switch (SW1-SW3), HQ-SRV, HQ-CLI, BR-CLI, Remote\nsummary: Simulasi soal Modul A LKS Provinsi 2024 yang mencakup konfigurasi dasar, Layer 2 (EtherChannel, VTPv2, VLAN, STP), Layer 3 (IPv4/IPv6, OSPF, HSRP), serta layanan DHCP, PAT, dan SSH.\n---\n\n## Tujuan Lab\n\n- Peserta mampu mengerjakan proyek jaringan lengkap pada Cisco Packet Tracer dari dokumen requirement tanpa panduan langkah.\n- Peserta mampu membuktikan seluruh persyaratan dengan perintah verifikasi dan uji failover.\n\n## Alat yang Dibutuhkan\n\n- Cisco Packet Tracer dengan perangkat: 4 router (`R1`-`R4`), 1 router `ISP`, 3 switch (`SW1`-`SW3`), `HQ-SRV`, `HQ-CLI`, `BR-CLI`, `Remote`.\n- Kabel serial dan Ethernet sesuai topologi.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Topologi Lab 16 (Modul A Provinsi 2024)\nsubtitle: HQ dengan R3 dan R2, cabang R1 dan R4, ISP di tengah\nzone "HQ" 3,0 5,2\nnode remote [laptop] "Remote" ip: 210.103.7.1/24 @ 0,0\nnode r4 [router] "R4" ip: lo0 4.4.4.4/32 @ 1,0\nnode br [laptop] "BR-CLI" ip: DHCP @ 0,2\nnode r1 [router] "R1" ip: 172.16.10.254/24 @ 1,2\nnode isp [router] "ISP" ip: lo0 8.8.8.8/32 @ 2,1\nnode r3 [router] "R3" ip: lo0 3.3.3.3/32 @ 3,0\nnode r2 [router] "R2" ip: lo0 2.2.2.2/32 @ 3,2\nnode sw1 [switch] "SW1" @ 4,0\nnode sw2 [switch] "SW2" @ 4,2\nnode sw3 [switch] "SW3" @ 5,1\nnode cli [pc] "HQ-CLI" ip: DHCP @ 6,0\nnode srv [server] "HQ-SRV" ip: 192.168.10.1/24 @ 6,2\nlink remote -- r4 "Gi0/1"\nlink br -- r1 "Gi0/1"\nlink r4 -- isp "Gi0/0 â†” Gi0/1"\nlink r1 -- isp "Gi0/0 â†” Gi0/0"\nlink isp -- r3 "Se0/0/0"\nlink isp -- r2 "Se0/0/1"\nlink r3 -- r2 "Se0/0/1 â†” Se0/0/0"\nlink r3 -- sw1 "Gi0/1 â†” Fa0/4"\nlink r2 -- sw2 "Gi0/1 â†” Fa0/4"\nlink sw1 == sw2 "Fa0/23-24"\nlink sw1 -- sw3 "Fa0/22"\nlink sw2 -- sw3 "Fa0/21"\nlink sw3 -- cli "Fa0/2"\nlink sw3 -- srv "Fa0/1"\n```\n\nTabel alamat:\n\n| Perangkat | Interface | Alamat |\n|---|---|---|\n| `HQ-SRV` | Fe0 | `192.168.10.1/24`, `2001:1010::1/64` |\n| `HQ-CLI`, `BR-CLI` | Ethernet0 | DHCP |\n| `SW1` | Vlan10 / Vlan20 | `192.168.10.10/24`, `2001:1010::10/64` / `192.168.20.10/24` |\n| `SW2` | Vlan10 / Vlan20 | `192.168.10.20/24`, `2001:1010::20/64` / `192.168.20.20/24` |\n| `SW3` | Vlan10 / Vlan20 | `192.168.10.30/24`, `2001:1010::30/64` / `192.168.20.30/24` |\n| `R3` | Gi0/1.10 / Gi0/1.20 | `192.168.10.253/24`, `2001:1010::253/64` / `192.168.20.253/24` |\n| `R3` | Se0/0/0, Se0/0/1, Lo0 | `210.103.5.1/30`, `210.103.6.2/30`, `3.3.3.3/32` |\n| `R2` | Gi0/1.10 / Gi0/1.20 | `192.168.10.252/24`, `2001:1010::252/64` / `192.168.20.252/24` |\n| `R2` | Se0/0/1, Se0/0/0, Lo0 | `210.103.5.5/30`, `210.103.6.1/30`, `2.2.2.2/32` |\n| `R1` | Gi0/0, Gi0/1, Lo0 | `210.103.5.13/30`, `172.16.10.254/24`, `1.1.1.1/32` |\n| `ISP` | Se0/0/0, Se0/0/1, Gi0/1, Gi0/2, Gi0/0, Lo0 | `210.103.5.2/30`, `210.103.5.6/30`, `210.103.5.10/30`, `210.103.5.254/25`, `210.103.5.14/30`, `8.8.8.8/32` |\n| `R4` | Gi0/0, Gi0/1, Lo0 | `210.103.5.9/30`, `210.103.7.254/24`, `4.4.4.4/32` |\n| `Remote` | Ethernet0 | `210.103.7.1/24` |\n\nKetentuan umum: gunakan pengaturan bawaan bila detail tidak diberikan, dan gunakan `Skills39` sebagai password bawaan.\n\n## Soal Praktik\n\nKerjakan seluruh konfigurasi secara mandiri. Peserta menentukan urutan pengerjaan.\n\n**Basic**\n\n- Atur hostname seluruh perangkat sesuai topologi dan domain name `lksn2022.id`.\n- Atur enable secret `Skills39` pada seluruh perangkat.\n- Buat user `admin` dengan password `Skills39` pada seluruh perangkat. Password hanya boleh tersimpan sebagai hash dan user memiliki hak akses maksimum.\n\n**Layer 2**\n\n- Bangun EtherChannel antara `SW1` dan `SW2` dengan grup `1` memakai LACP. `SW1` yang memulai negosiasi, `SW2` hanya mendengarkan.\n- Jadikan seluruh link antar switch, termasuk EtherChannel, sebagai trunk.\n- Sinkronkan VLAN dengan VTP versi 2, domain `wsc2022.id`, password `Skills39`, dengan `SW3` sebagai primary server.\n- Buat VLAN 10 (`HQ10`) dan VLAN 20 (`HQ20`) pada seluruh switch. `Fa0/1` `SW3` berada di VLAN 10 dan `Fa0/2` `SW3` di VLAN 20.\n- Atur STP: `SW1` root VLAN 10 dengan `SW2` sebagai cadangan, dan `SW2` root VLAN 20 dengan `SW1` sebagai cadangan.\n- Port `SW3` yang terhubung ke PC harus langsung forwarding dan ditutup bila menerima BPDU.\n\n**Layer 3**\n\n- Konfigurasikan alamat IPv4 dan IPv6 seluruh interface sesuai tabel.\n- Aktifkan OSPF dengan process ID `5`, dan atur interface menuju ISP sebagai pasif.\n- HSRP VLAN 10 pada `R3` dan `R2`: `R3` Active, `R2` mengambil alih bila `Gi0/1` `R3` gagal, grup `104`, VIP `192.168.10.254`, preempt aktif, dan `HQ-SRV` memakai VIP sebagai gateway.\n- HSRP VLAN 20 pada `R3` dan `R2`: `R3` Active, `R2` mengambil alih bila `Gi0/1` `R3` gagal, versi 2, grup `20`, VIP `192.168.20.254`, preempt aktif, dan `HQ-CLI` memakai VIP sebagai gateway.\n\n**Layanan**\n\n- DHCP server pada `R3` untuk VLAN 20 dengan alamat `192.168.20.1`-`.10` dikecualikan dan gateway `192.168.20.254`.\n- DHCP server pada `R1` dengan alamat `172.16.10.1`-`.10` dikecualikan dan gateway `172.16.10.254`.\n- Konfigurasikan PAT pada `R3`, `R2`, dan `R1` memakai ACL bernama `INTERNET-ACCESS`.\n- Aktifkan SSH versi 2 pada `ISP` dengan akun lokal, dan pengguna `admin` langsung berada di mode exec setelah autentikasi.\n- Simpan seluruh konfigurasi dan verifikasi hasilnya, termasuk uji failover.\n\n## Hasil yang Diharapkan\n\n- Seluruh perangkat memiliki hostname, domain, enable secret, dan user `admin` ter-hash sesuai soal.\n- Bundel LACP antar switch aktif dengan peran inisiator dan pendengar yang benar, dan seluruh link switch berstatus trunk.\n- Seluruh switch memiliki VLAN `HQ10` dan `HQ20` tanpa dibuat manual di semua switch, serta VTP berjalan versi 2.\n- `SW1` menjadi root VLAN 10 dan `SW2` root VLAN 20, dengan cadangan silang.\n- Port PC di `SW3` langsung forwarding dan menjadi `err-disabled` bila menerima BPDU.\n- Tetangga OSPF terbentuk dan seluruh loopback dapat dijangkau.\n- `R3` Active untuk kedua VLAN, dan `R2` menjadi Active saat `Gi0/1` `R3` dimatikan.\n- `HQ-CLI` dan `BR-CLI` memperoleh alamat otomatis, dan keduanya dapat mengakses `8.8.8.8` lewat PAT.\n- Login SSH ke `ISP` sebagai `admin` langsung berada di mode privileged EXEC.\n- Konfigurasi tetap ada setelah perangkat dimuat ulang.\n\n## Kriteria Penilaian\n\n- [ ] Hostname, domain, enable secret, dan user `admin` ter-hash pada seluruh perangkat\n- [ ] EtherChannel LACP dengan peran inisiator dan pendengar sesuai soal, serta trunk antar switch\n- [ ] VTPv2 dengan domain, password, dan primary server sesuai soal, serta nama VLAN benar\n- [ ] STP root dan cadangan silang untuk VLAN 10 dan VLAN 20\n- [ ] Port PC `SW3` dengan fast forwarding dan perlindungan BPDU\n- [ ] Alamat IPv4 dan IPv6 seluruh perangkat sesuai tabel\n- [ ] OSPF process ID `5` dengan interface pasif menuju ISP\n- [ ] HSRP VLAN 10 dan VLAN 20 sesuai versi, grup, VIP, preempt, dan failover\n- [ ] DHCP pada `R3` dan `R1` dengan pengecualian dan gateway yang benar\n- [ ] PAT `INTERNET-ACCESS` pada `R3`, `R2`, dan `R1` berfungsi\n- [ ] SSH versi 2 pada `ISP` dengan akun lokal yang langsung masuk mode exec\n- [ ] Konfigurasi tersimpan dan tetap aktif setelah reload\n',"../content/labs/lab-17-simulasi-modul-c-provinsi-2024.md":'---\ntitle: Lab 17: Simulasi Modul C Provinsi 2024 (Client Server Environment)\ntrack: linux\nmonth: 2027-07\norder: 17\ndifficulty: Lanjutan\nduration: 240 menit\ntools: VMware Workstation / ESXi, 5 VM Debian 12 (LINCLT GUI, LINSRV1, LINSRV2, FW-UTARA, FW-SELATAN), 1 VM Windows Server 2022 (WINSRV)\nsummary: Simulasi soal Modul C LKS Provinsi 2024 yang mencakup dua site, yaitu Utara (DHCP, DNS master-slave, CA, web, mail, SSH, HAProxy, firewall) dan Selatan (Active Directory, DNS, IIS, Windows Backup, reverse proxy Nginx, firewall).\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun lingkungan client server hybrid Linux dan Windows Server dari dokumen requirement tanpa panduan langkah.\n- Peserta mampu menghubungkan dua site lewat firewall dan membuktikan layanan lintas site.\n- Peserta mampu memverifikasi seluruh layanan dari client tanpa peringatan sertifikat.\n\n## Alat yang Dibutuhkan\n\n- Hypervisor (VMware Workstation atau ESXi) dengan jaringan virtual terpisah untuk site Utara, site Selatan, dan jaringan penghubung.\n- VM Debian 12: `LINCLT` (GUI), `LINSRV1`, `LINSRV2`, `FW-UTARA`, `FW-SELATAN` (CLI).\n- VM Windows Server 2022 Desktop: `WINSRV`.\n- Kredensial awal Linux `root`/`user` dan Windows `Administrator`, password `P@ssw0rd`.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Topologi Lab 17 (Modul C Provinsi 2024)\nsubtitle: Site Utara dan Site Selatan dihubungkan lewat jaringan 103.10.70.0/23\nzone "Utara Site 192.168.10.0/24 Â· Asia/Makassar" 0,0 2,2\nzone "Selatan Site 172.16.20.0/24 Â· Asia/Jakarta" 4,0 5,2\nnode srv1 [linux] "LINSRV1" ip: 192.168.10.11/24 @ 0,0\nnode srv2 [linux] "LINSRV2" ip: 192.168.10.12/24 (DHCP static) @ 1,0\nnode clt [pc] "LINCLT" ip: DHCP @ 2,0\nnode fwu [firewall] "FW-UTARA" ip: 192.168.10.1/24 Â· 103.10.70.110/23 @ 1,2\nnode fws [firewall] "FW-SELATAN" ip: 172.16.20.1/24 Â· 103.10.70.120/23 @ 4,2\nnode win [winserver] "WINSRV" ip: 172.16.20.11/24 @ 5,1\nlink srv1 -- fwu "LAN Utara"\nlink srv2 -- fwu "LAN Utara"\nlink clt -- fwu "LAN Utara"\nlink fwu == fws "103.10.70.0/23"\nlink fws -- win "LAN Selatan"\nnote: Alamat dan zona waktu mengikuti tabel sistem pada dokumen soal.\n```\n\n| Perangkat | Alamat | Sistem operasi |\n|---|---|---|\n| `LINCLT` | DHCP | Debian 12 GUI |\n| `LINSRV1` | `192.168.10.11/24` | Debian 12 CLI |\n| `LINSRV2` | `192.168.10.12/24` (reservasi DHCP) | Debian 12 CLI |\n| `FW-UTARA` | `192.168.10.1/24`, `103.10.70.110/23` | Debian 12 CLI |\n| `FW-SELATAN` | `172.16.20.1/24`, `103.10.70.120/23` | Debian 12 CLI |\n| `WINSRV` | `172.16.20.11/24` | Windows Server 2022 |\n\nZona waktu: site `utara.site` memakai `Asia/Makassar`, site `selatan.site` memakai `Asia/Jakarta`.\n\n## Soal Praktik\n\nKerjakan seluruh konfigurasi secara mandiri. Peserta menentukan urutan dan pembagian waktu.\n\n**Bagian 1: Site Utara**\n\n- Atur zona waktu, hostname, dan alamat IP seluruh perangkat Linux sesuai tabel.\n- Layani DHCP pada `FW-UTARA` untuk jaringan `/24` dengan rentang `192.168.10.100` sampai `192.168.10.200`, DNS `192.168.10.11`, domain `utara.site`, dan gateway `192.168.10.1`. Pastikan `LINSRV2` selalu memperoleh `192.168.10.12`.\n- Jadikan `LINSRV1` DNS master untuk `utara.site` dengan record NS (`ns1`, `ns2`), A (`ns1`, `ns2`, `LINSRV1`, `LINSRV2`, `www` ke `103.10.70.110`, `file` ke `192.168.10.12`), dan MX (`mail.utara.site` prioritas 10). Teruskan query `selatan.site` ke `103.10.70.120`.\n- Jadikan `LINSRV2` DNS slave dari `LINSRV1` untuk `utara.site`.\n- Bangun root CA pada `LINSRV2` di direktori `/root/ca` dengan Country `ID`, Organization `LKS Jawa Barat`, dan Common Name `Jabar 2024 CA`. Terbitkan sertifikat untuk `mail.utara.site`, `www.utara.site`, `file.utara.site`, dan `www.selatan.site`.\n- Layani `www.utara.site` lewat HTTP pada `LINSRV1` (Apache) dan `LINSRV2` (Nginx) dengan teks `Hello World from utara site` dan header `X-Served-By` berisi hostname server.\n- Sajikan `file.utara.site` pada `LINSRV2` sebagai file server direktori `/data/file/` dengan HTTPS dari CA, pengalihan semua HTTP ke HTTPS, dan basic authentication user `rahasia` password `Skills39s`.\n- Bangun mail server pada `LINSRV1` untuk domain `utara.site` dengan SMTP dan IMAP ber-TLS negotiable memakai sertifikat CA, webmail Roundcube di `mail.utara.site` dengan HTTPS, akun `admin@utara.site` dan `user@utara.site` (password `Skills39s`), serta alias `contact@utara.site` menuju `admin@utara.site`. Buktikan dengan surat uji.\n- Siapkan user `file` pada `LINSRV2` dengan password `Skills39s`, home `/data/file/`, tanpa hak sudo atau akses root, dan atur port SSH menjadi `2024`. User `user` pada `LINCLT` harus dapat masuk sebagai `file` ke `linsrv2.utara.site` tanpa password memakai kunci.\n- Bangun load balancer HTTP/HTTPS untuk `www.utara.site` ke `LINSRV1` dan `LINSRV2` dengan algoritma round-robin dan sertifikat dari CA.\n- Pastikan firewall berjalan stateful, siapkan DNAT untuk DNS lewat IP eksternal, dan izinkan ping dari `utara.site` ke `103.10.70.120`.\n\n**Bagian 2: Site Selatan**\n\n- Atur zona waktu, hostname, dan alamat IP sesuai tabel, serta pastikan `WINSRV` dapat diping.\n- Jadikan `WINSRV` domain controller pertama (forest baru) untuk `selatan.site`.\n- Konfigurasikan DNS `selatan.site` dengan reverse zone `172.16.20.0/24`, record NS `ns.selatan.site`, A (`ns`, `www` ke `103.10.70.120`, `manager`), dan forwarder untuk `utara.site` ke `103.10.70.110`.\n- Pasang IIS dengan situs `www.selatan.site` (path `C:\\inetpub\\wwwroot`, teks `Hello World from selatan site`) dan situs internal `manager.selatan.site` (path `C:\\inetpub\\manager`, teks `Hello Managers !`) dengan basic authentication untuk user `manager` password `Skills39s`.\n- Buat folder `C:\\backups` dan pekerjaan backup harian pukul 16.00 untuk `C:\\inetpub\\wwwroot`.\n- Konfigurasikan reverse proxy HTTP/HTTPS untuk `www.selatan.site` menuju `WINSRV` dengan sertifikat dari CA.\n- Pastikan firewall berjalan stateful, siapkan DNAT untuk DNS lewat IP eksternal, dan izinkan ping dari `selatan.site` ke `103.10.70.110`.\n\n## Hasil yang Diharapkan\n\n- Seluruh perangkat memiliki zona waktu, hostname, dan alamat yang benar, dan `LINCLT` memperoleh alamat dari DHCP sesuai rentang.\n- `LINSRV2` selalu memperoleh `192.168.10.12`.\n- Semua record `utara.site` terjawab oleh `LINSRV1` maupun `LINSRV2`, dan perubahan zona pada master tersalin ke slave.\n- `www.selatan.site` dapat diresolusi dari site Utara dan `www.utara.site` dari site Selatan.\n- Kedua situs `www.utara.site` menampilkan teks yang benar dengan header `X-Served-By` berbeda pada tiap server.\n- `file.utara.site` mengalihkan HTTP ke HTTPS, meminta login, dan dapat dibuka dari `LINCLT` tanpa peringatan sertifikat.\n- Surat dari `user@utara.site` ke `admin@utara.site` dan ke alias `contact@utara.site` tiba di kotak masuk `admin`, dan webmail dapat dibuka dari `LINCLT` tanpa peringatan sertifikat.\n- Login SSH `LINCLT` ke `LINSRV2` pada port `2024` sebagai `file` berhasil tanpa password, sedangkan user `file` tidak dapat memakai sudo maupun menjadi root.\n- Akses berulang ke `www.utara.site` lewat load balancer bergantian antara kedua server.\n- Query DNS ke IP eksternal masing-masing firewall dijawab server DNS internal, dan ping antar site berhasil.\n- `selatan.site` berfungsi sebagai domain Active Directory, kedua situs IIS tampil benar, situs `manager` meminta login, dan jadwal backup harian pukul 16.00 terpasang.\n- `www.selatan.site` dapat diakses lewat HTTPS dari `LINCLT` tanpa peringatan sertifikat.\n- Seluruh layanan dan konfigurasi bertahan setelah reboot.\n\n## Kriteria Penilaian\n\n- [ ] Zona waktu, hostname, dan alamat seluruh perangkat sesuai tabel\n- [ ] DHCP dengan rentang, opsi, dan reservasi `LINSRV2` yang benar\n- [ ] DNS master-slave `utara.site` dengan seluruh record dan forwarder ke `selatan.site`\n- [ ] Root CA `Jabar 2024 CA` dengan atribut yang benar dan keempat sertifikat diterbitkan\n- [ ] Dua web server `www.utara.site` dengan teks dan header `X-Served-By` yang benar\n- [ ] File server HTTPS dengan pengalihan HTTP dan basic authentication\n- [ ] Mail server SMTP dan IMAP ber-TLS negotiable, Roundcube HTTPS, akun, dan alias berfungsi\n- [ ] User `file` tanpa sudo, port SSH `2024`, dan login berbasis kunci dari `LINCLT`\n- [ ] Load balancer HTTP/HTTPS round-robin tanpa peringatan sertifikat\n- [ ] Firewall stateful, DNAT DNS, dan aturan ping pada kedua site\n- [ ] Domain controller `selatan.site` dengan DNS, reverse zone, record, dan forwarder yang benar\n- [ ] IIS dua situs, basic authentication situs `manager`, dan backup harian pukul 16.00\n- [ ] Reverse proxy Nginx HTTP/HTTPS untuk `www.selatan.site` tanpa peringatan sertifikat\n- [ ] Seluruh layanan aktif setelah reboot\n'}),h=e=>e.replace(/^\uFEFF/,``).replace(/\r\n/g,`
 `),g=e=>h(e).replace(/<!--[\s\S]*?-->/g,``);function _(e){let t=h(e),n=t.match(/^---\n([\s\S]*?)\n---\n?/);if(!n)return{meta:{},body:t};let r={};for(let e of n[1].split(`
 `)){let t=e.indexOf(`:`);t>0&&(r[e.slice(0,t).trim()]=e.slice(t+1).trim())}return{meta:r,body:t.slice(n[0].length)}}var v=Object.entries(p).map(([e,t])=>{let[n,r]=e.split(`/`).slice(-2);return{module:n,slug:r.replace(/\.(md|txt)$/,``),..._(t)}}),y=[`linux`,`network`,`troubleshooting`,`devops`].map(e=>{let t=v.find(t=>t.module===e&&t.slug===`_modul`),n=(t?.body||``).split(`
 `).filter(e=>e.startsWith(`- `)).map(e=>e.slice(2).trim()),r=v.filter(t=>t.module===e&&!t.slug.startsWith(`_`)).map(t=>({module:e,slug:t.slug,title:t.meta.title||t.slug.replace(/-/g,` `),month:t.meta.month||``,order:Number(t.meta.order)||999,difficulty:t.meta.difficulty||`Pemula`,duration:t.meta.duration||`25 menit`,prerequisites:t.meta.prerequisites||``,summary:t.meta.summary||``,body:t.body})).sort((e,t)=>(e.month||`9999-99`).localeCompare(t.month||`9999-99`)||e.order-t.order||e.title.localeCompare(t.title));return{id:e,title:t?.meta.title||e,shortTitle:t?.meta.shortTitle||t?.meta.title||e,difficulty:t?.meta.difficulty||`Pemula → Menengah`,summary:t?.meta.summary||``,syllabus:n,lessons:r}}),b=Object.entries(m).map(([e,t])=>{let n=e.split(`/`).pop().replace(/\.(md|txt)$/,``),{meta:r,body:i}=_(t);return{slug:n,title:r.title||n.replace(/-/g,` `),track:r.track||`linux`,month:r.month||``,order:Number(r.order)||999,difficulty:r.difficulty||`Pemula`,duration:r.duration||`45 menit`,tools:r.tools||``,summary:r.summary||``,body:i}}).filter(e=>!e.slug.startsWith(`_`)).sort((e,t)=>(e.month||`9999-99`).localeCompare(t.month||`9999-99`)||e.order-t.order||e.title.localeCompare(t.title)),x=[`Januari`,`Februari`,`Maret`,`April`,`Mei`,`Juni`,`Juli`,`Agustus`,`September`,`Oktober`,`November`,`Desember`],S=e=>{if(!e)return`Tanpa jadwal`;let[t,n]=e.split(`-`);return x[Number(n)-1]?`${x[Number(n)-1]} ${t}`:`Tanpa jadwal`},C=g(Object.values(d)[0]||``).split(/^## /m).slice(1).map((e,t)=>{let[n,...r]=e.split(/^### /m),[i,a=``]=n.split(`

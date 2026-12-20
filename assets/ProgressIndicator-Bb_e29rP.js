@@ -1,178 +1,186 @@
-import{a as e,c as t,n,t as r}from"./index-BDkm6RAZ.js";var i={name:`arrow-right`,size:24,node:[[`path`,{d:`M5 12h14`,key:`1ays0h`}],[`path`,{d:`m12 5 7 7-7 7`,key:`xquz4c`}]]};i.node;var a=n(i),o={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};o.node;var s=n(o),c={name:`wrench`,size:24,node:[[`path`,{d:`M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z`,key:`1ngwbx`}]]};c.node;var l=n(c),u=t(e(),1),d=Object.assign({"../content/roadmap.md":`<!-- Format: "## YYYY-MM | Judul", lalu ### Tingkat, ### Level, ### Tujuan, bagian modul, ### Praktik, dan ### Output. -->
-
-## 2026-12 | Fondasi Client Server dan Jaringan
-### Tingkat
-Kabupaten
-### Level
-Pemula
-### Tujuan
-Membangun pemahaman dasar sistem operasi Debian Server, CLI Linux, pengalamatan IPv4/subnetting, serta akses jarak jauh melalui SSH.
-### Linux
-- Pengenalan Linux dan instalasi Debian Server di virtual machine
-- Perintah CLI dasar, navigasi filesystem, dan manajemen paket (APT)
-- Manajemen user, group, dan permission file
-- Konfigurasi IP statis, hostname, dan layanan SSH
-- Pendahuluan Windows Server (peran dasar AD DS, DNS, DHCP, dan perbandingan dengan Linux)
-### Network
-- Model OSI/TCP-IP dan media jaringan
-- Pengalamatan IPv4, subnetting, dan VLSM
-- Dasar Cisco IOS: mode CLI, hostname, banner, password, simpan konfigurasi
-- Konfigurasi IP pada interface router dan akses SSH
-### Praktik
-- Lab 01: Setup dasar Debian Server, IP statis, user non-root, dan SSH
-- Lab 02: Perhitungan subnetting /26 dan konfigurasi IP + SSH pada Cisco router
-### Output
-Router/switch dan Debian Server memiliki alamat IP yang sesuai rencana subnetting, dapat saling ping, dan dapat dikelola melalui SSH tanpa konsol fisik.
-
-## 2027-01 | Switching dan Administrasi Sistem
-### Tingkat
-Kabupaten
-### Level
-Pemula
-### Tujuan
-Menguasai segmentasi jaringan Layer 2 pada switch Cisco serta administrasi proses, penyimpanan, dan otomasi dasar pada server Debian.
-### Linux
-- Manajemen proses, unit systemd, dan pembacaan log dengan journalctl
-- Manajemen storage, partisi disk, mount, dan konfigurasi /etc/fstab
-- Pengenalan RAID dan LVM untuk fleksibilitas penyimpanan
-- Penjadwalan tugas dengan cron dan dasar Bash scripting
-### Network
-- VLAN, access port, dan trunking (802.1Q)
-- Inter-VLAN routing menggunakan router-on-a-stick dan SVI
-- Spanning Tree Protocol (STP/RSTP) dan EtherChannel (LACP/PAgP)
-- Keamanan port switch dengan port security
-### Praktik
-- Konfigurasi jaringan multi-VLAN dengan trunk antar switch dan routing antar VLAN
-- Penambahan disk baru di Debian, pembuatan partisi/LVM, mount otomatis di fstab, dan skrip backup sederhana
-### Output
-Jaringan multi-VLAN lulus uji konektivitas lintas segmen tanpa loop, dan server Linux mampu mengelola layanan serta storage secara mandiri.
-
-## 2027-02 | Routing dan Layanan Jaringan Inti
-### Tingkat
-Kabupaten
-### Level
-Menengah
-### Tujuan
-Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus membangun layanan infrastruktur inti (DNS, DHCP, Web, HTTPS) di Linux.
-### Linux
-- BIND9 DNS Server: konfigurasi forward zone dan reverse zone
-- ISC/Kea DHCP Server untuk distribusi IP otomatis
-- Web Server (Apache/Nginx) dengan multiple Virtual Host
-- Konfigurasi HTTPS menggunakan Certificate Authority (CA) internal dengan OpenSSL
-### Network
-- Static route dan default route antar jaringan
-- Dynamic routing OSPF single-area
-- DHCP server di router Cisco dan konfigurasi DHCP relay (ip helper-address)
-- Pengenalan pengalamatan IPv6 dan static routing IPv6
-### Praktik
-- Membangun topologi multi-router OSPF yang terhubung ke server Debian penyedia DNS, DHCP, dan Web HTTPS
-### Output
-Client di berbagai subnet memperoleh IP secara otomatis, mampu melakukan resolve nama domain (forward & reverse), dan mengakses situs HTTPS internal tanpa error sertifikat.
-
-## 2027-03 | Keamanan dan Layanan Lanjutan
-### Tingkat
-Kabupaten
-### Level
-Menengah
-### Tujuan
-Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi gateway, serta pengamanan dan layanan tambahan pada server Linux.
-### Linux
-- Firewall host dengan nftables: filtering dan port forwarding
-- SSH hardening, strategi backup, dan prosedur recovery
-- File sharing Samba dan VPN server dengan OpenVPN
-- Pengayaan sesuai kisi-kisi: Mail Server, LDAP, atau reverse proxy HAProxy
-### Network
-- Access Control List (ACL) standard dan extended
-- Konfigurasi NAT statis, dinamis, dan PAT (NAT Overload)
-- Redundansi default gateway dengan HSRP
-- Koneksi antar situs menggunakan VPN site-to-site (GRE/IPsec)
-### Praktik
-- Penerapan aturan ACL & NAT pada router tepi serta firewall nftables + SSH hardening pada server Debian
-### Output
-Seluruh aturan keamanan jaringan dan firewall server berjalan sesuai kebijakan akses, layanan remote aman, dan konfigurasi terdokumentasi.
-
-## 2027-04 | Integrasi Sistem dan Mock Competition
-### Tingkat
-Kabupaten
-### Level
-Lanjutan
-### Tujuan
-Melatih kemampuan merancang dan mengintegrasikan seluruh komponen Linux dan Network dari nol berdasarkan dokumen studi kasus lomba.
-### Linux
-- Integrasi menyeluruh layanan DNS, DHCP, Web HTTPS, firewall, dan file sharing
-- Otomasi konfigurasi berulang dengan Bash script (pengayaan: Ansible)
-- Latihan troubleshooting kerusakan server secara terstruktur dan berbatas waktu
-### Network
-- Membangun topologi lengkap dari dokumen requirement tanpa panduan langkah demi langkah
-- Integrasi VLAN, OSPF, ACL, NAT, dan redundansi gateway
-- Latihan troubleshooting konektivitas dan routing berbatas waktu
-### Praktik
-- Simulasi soal integrasi penuh (full-stack network + server) berdurasi 3–4 jam
-### Output
-Peserta mampu menyelesaikan proyek integrasi end-to-end sesuai requirement soal tanpa membuka tutorial eksternal.
-
-## 2027-05 | Persiapan Akhir dan Simulasi Lomba
-### Tingkat
-Kabupaten
-### Level
-Lanjutan
-### Tujuan
-Memantapkan kecepatan kerja, akurasi verifikasi, dan strategi pengerjaan soal menjelang pelaksanaan LKS tingkat Kabupaten.
-### Linux
-- Review cepat struktur direktori konfigurasi inti (/etc/network, bind, nginx/apache, nftables)
-- Simulasi akhir modul Client Server Environment
-- Evaluasi kesalahan umum dan checklist verifikasi cepat
-### Network
-- Review command verifikasi dan konfigurasi Cisco IOS penting
-- Simulasi akhir modul Network Systems - Cisco Packet Tracer
-- Remedial khusus pada topik yang masih lambat atau rawan keliru
-### Praktik
-- Tryout final berstandar waktu lomba + audit hasil konfigurasi menggunakan checklist penilaian
-### Output
-Target akhir tahap Kabupaten: peserta siap berjuang meraih juara LKS ITNSA tingkat Kabupaten. Hasil dan jadwal lomba mengikuti penyelenggara.
-
-## 2027-06 | Provinsi: Windows Server & Pengantar Modul Lanjutan
-### Tingkat
-Provinsi
-### Level
-Menengah
-### Tujuan
-Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Fokus pada pendalaman Windows Server di modul Client Server Environment serta pengantar dua modul tambahan: Network Troubleshooting - Packet Tracer dan Infrastructure Programmable & Automation.
-### Linux
-- Windows Server: Active Directory (AD DS), DNS terintegrasi, OU/User/Group, dan Domain Join
-- Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)
-- Windows Server: IIS Web Server, SMB Share, dan NTFS Permission
-### Troubleshooting
-- Dasar alur identifikasi masalah, pengumpulan gejala, dan pemeriksaan berlapis pada sistem serta jaringan.
-### DevOps
-- Dasar kolaborasi pengembangan-operasi, version control, otomasi, dan alur CI/CD.
-- Arsitektur Ansible (Bastion, managed nodes, SSH & WinRM), inventory dinamis, dan prinsip idempotensi
-- Otomasi Linux dengan Ansible: hostname, BIND9 DNS server (template Jinja2), DNS client, Nginx dinamis, dan impor user dari CSV
-### Praktik
-- Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS, dan SMB)
-- Mengelompokkan gejala pada satu skenario gangguan sederhana menggunakan pendekatan baca-saja.
-- Menggambar alur perubahan kode sampai proses build dan deployment.
-### Output
-Peserta mampu membangun Domain Controller Windows Server lengkap dan memahami dasar modul Network Troubleshooting - Packet Tracer serta Infrastructure Programmable & Automation.
-
-## 2027-07 | Provinsi: Mail Server & Integrasi Hybrid Client Server
-### Tingkat
-Provinsi
-### Level
-Lanjutan
-### Tujuan
-Menggabungkan layanan Windows Server dan Debian Linux secara menyeluruh termasuk Mail Server internal dan DNS Conditional Forwarder lintas sistem operasi.
-### Linux
-- Linux Mail Server dengan Postfix (SMTP), Dovecot (IMAP), dan DNS MX Record
-- Integrasi hybrid Windows Server & Debian Linux dengan DNS Conditional Forwarder dua arah
-### DevOps
-- Otomasi Windows Server 2022 melalui WinRM (hostname, penonaktifan RDP, DNS, IIS)
-- Verifikasi, debugging playbook (\`--syntax-check\`, \`--check --diff\`), dan uji idempotensi
-### Praktik
-- Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)
-- Menghubungkan zona \`provinsi.local\` (Windows DNS) dan \`app.local\` (BIND9) serta menguji layanan email, web, dan file share lintas OS.
-### Output
-Lingkungan hybrid Windows Server dan Debian Linux saling terhubung penuh melalui DNS Conditional Forwarder dan lulus uji akses layanan dari sisi client.
+import{a as e,c as t,n,t as r}from"./index-CnMUHj7v.js";var i={name:`arrow-right`,size:24,node:[[`path`,{d:`M5 12h14`,key:`1ays0h`}],[`path`,{d:`m12 5 7 7-7 7`,key:`xquz4c`}]]};i.node;var a=n(i),o={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};o.node;var s=n(o),c={name:`wrench`,size:24,node:[[`path`,{d:`M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z`,key:`1ngwbx`}]]};c.node;var l=n(c),u=t(e(),1),d=Object.assign({"../content/roadmap.md":`<!-- Format: "## YYYY-MM | Judul", lalu ### Tingkat, ### Level, ### Tujuan, bagian modul, ### Praktik, dan ### Output. -->\r
+\r
+## 2026-12 | Fondasi Client Server dan Jaringan\r
+### Tingkat\r
+Kabupaten\r
+### Level\r
+Pemula\r
+### Tujuan\r
+Membangun pemahaman dasar sistem operasi Debian Server, CLI Linux, pengalamatan IPv4/subnetting, serta akses jarak jauh melalui SSH.\r
+### Linux\r
+- Pengenalan Linux dan instalasi Debian Server di virtual machine\r
+- Perintah CLI dasar, navigasi filesystem, dan manajemen paket (APT)\r
+- Manajemen user, group, dan permission file\r
+- Konfigurasi IP statis, hostname, dan layanan SSH\r
+- Pendahuluan Windows Server (peran dasar AD DS, DNS, DHCP, dan perbandingan dengan Linux)\r
+### Network\r
+- Model OSI/TCP-IP dan media jaringan\r
+- Pengalamatan IPv4, subnetting, dan VLSM\r
+- Dasar Cisco IOS: mode CLI, hostname, banner, password, simpan konfigurasi\r
+- Konfigurasi IP pada interface router dan akses SSH\r
+- Konfigurasi dasar seluruh perangkat: hostname, domain name, enable secret, dan user admin ter-hash privilege 15\r
+### Praktik\r
+- Lab 01: Setup dasar Debian Server, IP statis, user non-root, dan SSH\r
+- Lab 02: Perhitungan subnetting /26 dan konfigurasi IP + SSH pada Cisco router\r
+### Output\r
+Router/switch dan Debian Server memiliki alamat IP yang sesuai rencana subnetting, dapat saling ping, dan dapat dikelola melalui SSH tanpa konsol fisik.\r
+\r
+## 2027-01 | Switching dan Administrasi Sistem\r
+### Tingkat\r
+Kabupaten\r
+### Level\r
+Pemula\r
+### Tujuan\r
+Menguasai segmentasi jaringan Layer 2 pada switch Cisco serta administrasi proses, penyimpanan, dan otomasi dasar pada server Debian.\r
+### Linux\r
+- Manajemen proses, unit systemd, dan pembacaan log dengan journalctl\r
+- Manajemen storage, partisi disk, mount, dan konfigurasi /etc/fstab\r
+- Pengenalan RAID dan LVM untuk fleksibilitas penyimpanan\r
+- Penjadwalan tugas dengan cron dan dasar Bash scripting\r
+### Network\r
+- VLAN, access port, dan trunking (802.1Q)\r
+- Inter-VLAN routing menggunakan router-on-a-stick dan SVI\r
+- Spanning Tree Protocol (STP/RSTP) dan EtherChannel (LACP/PAgP)\r
+- Keamanan port switch dengan port security\r
+- VTP versi 2 untuk sinkronisasi VLAN antar switch (domain, password, primary server)\r
+### Praktik\r
+- Konfigurasi jaringan multi-VLAN dengan trunk antar switch dan routing antar VLAN\r
+- Penambahan disk baru di Debian, pembuatan partisi/LVM, mount otomatis di fstab, dan skrip backup sederhana\r
+### Output\r
+Jaringan multi-VLAN lulus uji konektivitas lintas segmen tanpa loop, dan server Linux mampu mengelola layanan serta storage secara mandiri.\r
+\r
+## 2027-02 | Routing dan Layanan Jaringan Inti\r
+### Tingkat\r
+Kabupaten\r
+### Level\r
+Menengah\r
+### Tujuan\r
+Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus membangun layanan infrastruktur inti (DNS, DHCP, Web, HTTPS) di Linux.\r
+### Linux\r
+- BIND9 DNS Server: konfigurasi forward zone dan reverse zone\r
+- ISC/Kea DHCP Server untuk distribusi IP otomatis\r
+- Web Server (Apache/Nginx) dengan multiple Virtual Host\r
+- Konfigurasi HTTPS menggunakan Certificate Authority (CA) internal dengan OpenSSL\r
+### Network\r
+- Static route dan default route antar jaringan\r
+- Dynamic routing OSPF single-area\r
+- DHCP server di router Cisco dan konfigurasi DHCP relay (ip helper-address)\r
+- Pengenalan pengalamatan IPv6 dan static routing IPv6\r
+- Link WAN serial point-to-point (DCE/DTE, clock rate, HDLC/PPP) dan interface loopback\r
+### Praktik\r
+- Membangun topologi multi-router OSPF yang terhubung ke server Debian penyedia DNS, DHCP, dan Web HTTPS\r
+### Output\r
+Client di berbagai subnet memperoleh IP secara otomatis, mampu melakukan resolve nama domain (forward & reverse), dan mengakses situs HTTPS internal tanpa error sertifikat.\r
+\r
+## 2027-03 | Keamanan dan Layanan Lanjutan\r
+### Tingkat\r
+Kabupaten\r
+### Level\r
+Menengah\r
+### Tujuan\r
+Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi gateway, serta pengamanan dan layanan tambahan pada server Linux.\r
+### Linux\r
+- Firewall host dengan nftables: filtering dan port forwarding\r
+- SSH hardening, strategi backup, dan prosedur recovery\r
+- File sharing Samba dan VPN server dengan OpenVPN\r
+- Pengayaan sesuai kisi-kisi: Mail Server, LDAP, atau reverse proxy HAProxy\r
+### Network\r
+- Access Control List (ACL) standard dan extended\r
+- Konfigurasi NAT statis, dinamis, dan PAT (NAT Overload)\r
+- Redundansi default gateway dengan HSRP\r
+- Koneksi antar situs menggunakan VPN site-to-site (GRE/IPsec)\r
+- PAT dengan ACL bernama dan SSH versi 2 pada router ISP\r
+- HSRP versi 1 dan versi 2 dengan preempt dan interface tracking\r
+### Praktik\r
+- Penerapan aturan ACL & NAT pada router tepi serta firewall nftables + SSH hardening pada server Debian\r
+### Output\r
+Seluruh aturan keamanan jaringan dan firewall server berjalan sesuai kebijakan akses, layanan remote aman, dan konfigurasi terdokumentasi.\r
+\r
+## 2027-04 | Integrasi Sistem dan Mock Competition\r
+### Tingkat\r
+Kabupaten\r
+### Level\r
+Lanjutan\r
+### Tujuan\r
+Melatih kemampuan merancang dan mengintegrasikan seluruh komponen Linux dan Network dari nol berdasarkan dokumen studi kasus lomba.\r
+### Linux\r
+- Integrasi menyeluruh layanan DNS, DHCP, Web HTTPS, firewall, dan file sharing\r
+- Otomasi konfigurasi berulang dengan Bash script (pengayaan: Ansible)\r
+- Latihan troubleshooting kerusakan server secara terstruktur dan berbatas waktu\r
+### Network\r
+- Membangun topologi lengkap dari dokumen requirement tanpa panduan langkah demi langkah\r
+- Integrasi VLAN, OSPF, ACL, NAT, dan redundansi gateway\r
+- Latihan troubleshooting konektivitas dan routing berbatas waktu\r
+### Praktik\r
+- Simulasi soal integrasi penuh (full-stack network + server) berdurasi 3–4 jam\r
+### Output\r
+Peserta mampu menyelesaikan proyek integrasi end-to-end sesuai requirement soal tanpa membuka tutorial eksternal.\r
+\r
+## 2027-05 | Persiapan Akhir dan Simulasi Lomba\r
+### Tingkat\r
+Kabupaten\r
+### Level\r
+Lanjutan\r
+### Tujuan\r
+Memantapkan kecepatan kerja, akurasi verifikasi, dan strategi pengerjaan soal menjelang pelaksanaan LKS tingkat Kabupaten.\r
+### Linux\r
+- Review cepat struktur direktori konfigurasi inti (/etc/network, bind, nginx/apache, nftables)\r
+- Simulasi akhir modul Client Server Environment\r
+- Evaluasi kesalahan umum dan checklist verifikasi cepat\r
+### Network\r
+- Review command verifikasi dan konfigurasi Cisco IOS penting\r
+- Simulasi akhir modul Network Systems - Cisco Packet Tracer\r
+- Remedial khusus pada topik yang masih lambat atau rawan keliru\r
+### Praktik\r
+- Tryout final berstandar waktu lomba + audit hasil konfigurasi menggunakan checklist penilaian\r
+### Output\r
+Target akhir tahap Kabupaten: peserta siap berjuang meraih juara LKS ITNSA tingkat Kabupaten. Hasil dan jadwal lomba mengikuti penyelenggara.\r
+\r
+## 2027-06 | Provinsi: Windows Server & Pengantar Modul Lanjutan\r
+### Tingkat\r
+Provinsi\r
+### Level\r
+Menengah\r
+### Tujuan\r
+Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Fokus pada pendalaman Windows Server di modul Client Server Environment serta pengantar dua modul tambahan: Network Troubleshooting - Packet Tracer dan Infrastructure Programmable & Automation.\r
+### Linux\r
+- Windows Server: Active Directory (AD DS), DNS terintegrasi, OU/User/Group, dan Domain Join\r
+- Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)\r
+- Windows Server: IIS Web Server, SMB Share, dan NTFS Permission\r
+### Network\r
+- Studi kasus integrasi Modul A Provinsi 2024 (Cisco Packet Tracer): dasar perangkat, L2, L3, layanan, dan matriks verifikasi\r
+### Troubleshooting\r
+- Dasar alur identifikasi masalah, pengumpulan gejala, dan pemeriksaan berlapis pada sistem serta jaringan.\r
+### DevOps\r
+- Dasar kolaborasi pengembangan-operasi, version control, otomasi, dan alur CI/CD.\r
+- Arsitektur Ansible (Bastion, managed nodes, SSH & WinRM), inventory dinamis, dan prinsip idempotensi\r
+- Otomasi Linux dengan Ansible: hostname, BIND9 DNS server (template Jinja2), DNS client, Nginx dinamis, dan impor user dari CSV\r
+### Praktik\r
+- Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS, dan SMB)\r
+- Lab 16: Simulasi Modul A Provinsi 2024 (EtherChannel LACP, VTPv2, STP, OSPF process 5, HSRP v1/v2, DHCP, PAT, SSH v2)\r
+- Mengelompokkan gejala pada satu skenario gangguan sederhana menggunakan pendekatan baca-saja.\r
+- Menggambar alur perubahan kode sampai proses build dan deployment.\r
+### Output\r
+Peserta mampu membangun Domain Controller Windows Server lengkap dan memahami dasar modul Network Troubleshooting - Packet Tracer serta Infrastructure Programmable & Automation.\r
+\r
+## 2027-07 | Provinsi: Mail Server & Integrasi Hybrid Client Server\r
+### Tingkat\r
+Provinsi\r
+### Level\r
+Lanjutan\r
+### Tujuan\r
+Menggabungkan layanan Windows Server dan Debian Linux secara menyeluruh termasuk Mail Server internal dan DNS Conditional Forwarder lintas sistem operasi.\r
+### Linux\r
+- Linux Mail Server dengan Postfix (SMTP), Dovecot (IMAP), dan DNS MX Record\r
+- Integrasi hybrid Windows Server & Debian Linux dengan DNS Conditional Forwarder dua arah\r
+### DevOps\r
+- Otomasi Windows Server 2022 melalui WinRM (hostname, penonaktifan RDP, DNS, IIS)\r
+- Verifikasi, debugging playbook (\`--syntax-check\`, \`--check --diff\`), dan uji idempotensi\r
+### Praktik\r
+- Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)\r
+- Menghubungkan zona \`provinsi.local\` (Windows DNS) dan \`app.local\` (BIND9) serta menguji layanan email, web, dan file share lintas OS.\r
+### Output\r
+Lingkungan hybrid Windows Server dan Debian Linux saling terhubung penuh melalui DNS Conditional Forwarder dan lulus uji akses layanan dari sisi client.\r
 `}),f=Object.assign({"../content/kompetensi.md":`<!-- Format: "- id | Kompetensi yang harus dikuasai peserta" -->
 
 - debian | Instalasi dan konfigurasi dasar Debian Server
@@ -6130,25 +6138,31 @@ Get-ChildItem "\\\\WIN-DC01\\DokumenStaff"
 - [ ] Saya memahami perbedaan Share Permission dan NTFS Permission beserta aturan *most restrictive*
 - [ ] Saya dapat menggunakan \`New-SmbShare\` dan \`icacls\` untuk mengatur akses folder berbasis grup AD
 - [ ] Saya selalu menguji izin dengan akun biasa dan akun tanpa akses
-`,"../content/network/_modul.md":`---
-title: Network Systems - Cisco Packet Tracer
-shortTitle: Network Systems
-difficulty: Pemula → Menengah
-summary: Penguasaan konsep jaringan, pengalamatan IPv4/subnetting, switching (VLAN, STP, EtherChannel), routing (Static, OSPF), NAT, ACL, dan troubleshooting menggunakan Cisco Packet Tracer.
----
-
-- Konsep dasar jaringan, model OSI/TCP-IP, dan media transmisi
-- Pengalamatan IPv4, subnetting, dan VLSM
-- Dasar Cisco IOS dan akses jarak jauh dengan SSH
-- Switching dasar: VLAN, access port, dan trunking 802.1Q
-- Inter-VLAN routing (Router-on-a-Stick dan SVI)
-- Spanning Tree Protocol (STP/RSTP)
-- EtherChannel (LACP dan PAgP)
-- Static routing dan default routing
-- Dynamic routing OSPF single-area
-- NAT/PAT dan Access Control List (ACL)
-- Keamanan jaringan dan redundansi gateway (Port Security, HSRP, VPN)
-- Troubleshooting dan implementasi jaringan terintegrasi
+`,"../content/network/_modul.md":`---\r
+title: Network Systems - Cisco Packet Tracer\r
+shortTitle: Network Systems\r
+difficulty: Pemula → Menengah\r
+summary: Penguasaan konsep jaringan, pengalamatan IPv4/subnetting, switching (VLAN, STP, EtherChannel), routing (Static, OSPF), NAT, ACL, dan troubleshooting menggunakan Cisco Packet Tracer.\r
+---\r
+\r
+- Konsep dasar jaringan, model OSI/TCP-IP, dan media transmisi\r
+- Pengalamatan IPv4, subnetting, dan VLSM\r
+- Dasar Cisco IOS dan akses jarak jauh dengan SSH\r
+- Switching dasar: VLAN, access port, dan trunking 802.1Q\r
+- Inter-VLAN routing (Router-on-a-Stick dan SVI)\r
+- Spanning Tree Protocol (STP/RSTP)\r
+- EtherChannel (LACP dan PAgP)\r
+- Static routing dan default routing\r
+- Dynamic routing OSPF single-area\r
+- NAT/PAT dan Access Control List (ACL)\r
+- Keamanan jaringan dan redundansi gateway (Port Security, HSRP, VPN)\r
+- Troubleshooting dan implementasi jaringan terintegrasi\r
+- Konfigurasi dasar seluruh perangkat (hostname, domain name, enable secret, user ter-hash)\r
+- VTP versi 2 untuk sinkronisasi VLAN antar switch\r
+- Link WAN serial point-to-point (DCE/DTE, clock rate, HDLC/PPP) dan interface loopback\r
+- PAT dengan ACL bernama dan SSH versi 2 pada router ISP\r
+- HSRP versi 1 dan versi 2 dengan preempt dan interface tracking\r
+- Studi kasus integrasi Modul A Provinsi 2024 (Cisco Packet Tracer)\r
 `,"../content/network/acl-standard-dan-extended.md":`---
 title: Access Control List (ACL) Standard dan Extended
 month: 2027-03
@@ -7091,6 +7105,231 @@ Jika HSRP tidak berjalan sesuai rencana:
 - [ ] Saya dapat mengatur preempt dan interface tracking
 - [ ] Saya dapat membagi beban antar VLAN
 - [ ] Saya dapat memverifikasi failover dan memperbaiki kesalahan HSRP
+`,"../content/network/hsrp-v1-v2-dan-interface-tracking.md":`---
+title: HSRP Versi 1 dan Versi 2 dengan Preempt dan Interface Tracking
+month: 2027-03
+order: 6
+difficulty: Menengah
+duration: 50 menit
+prerequisites: Inter-VLAN routing, HSRP dasar, OSPF single-area, dan link WAN serial
+summary: Membedakan HSRP versi 1 dan versi 2 pada satu topologi (nomor grup, virtual MAC, multicast), mengatur virtual IP, priority, preempt, dan tracking interface agar router cadangan mengambil alih saat uplink gagal, serta memverifikasi failover.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Menjelaskan perbedaan HSRP versi 1 dan versi 2 serta konsekuensinya pada nomor grup dan kompatibilitas.
+- Mengonfigurasi HSRP versi 1 untuk satu VLAN dan versi 2 untuk VLAN lain pada router yang sama.
+- Mengatur priority, preempt, dan tracking sehingga router cadangan menjadi Active saat interface yang dipantau gagal.
+- Mengarahkan host agar memakai virtual IP sebagai default gateway.
+- Memverifikasi peran Active/Standby dan menguji failover.
+
+## Prasyarat
+
+- Materi Redundansi Default Gateway dengan HSRP.
+- Materi Inter-VLAN Routing (subinterface) dan OSPF Single-Area.
+- Materi PAT dengan ACL Bernama (agar jalur keluar tersedia saat failover).
+
+## Penjelasan Konsep
+
+HSRP dapat berjalan pada **versi 1** (bawaan) atau **versi 2**. Versi dipilih **per interface**, sehingga VLAN yang berbeda boleh memakai versi berbeda pada router yang sama. Dua router pada satu grup harus memakai versi yang sama.
+
+| Aspek | Versi 1 | Versi 2 |
+|---|---|---|
+| Nomor grup | 0-255 | 0-4095 |
+| Multicast | \`224.0.0.2\` | \`224.0.0.102\` |
+| Virtual MAC | \`0000.0C07.ACxx\` | \`0000.0C9F.Fxxx\` |
+| IPv6 | Tidak | Ya |
+| Perintah | bawaan | \`standby version 2\` pada interface |
+
+> [!WARNING]
+> Nomor grup di atas 255 hanya valid pada versi 2. Jika soal menetapkan grup \`104\` untuk VLAN 10 tanpa menyebut versi, grup itu valid pada versi 1 (batas 255). Grup besar seperti \`1040\` memaksa versi 2.
+
+Komponen yang selalu diminta soal failover:
+
+| Komponen | Fungsi |
+|---|---|
+| \`priority\` | Router bernilai tertinggi menjadi Active (bawaan 100) |
+| \`preempt\` | Router berprioritas lebih tinggi merebut kembali peran Active |
+| \`track\` | Menurunkan priority bila interface yang dipantau mati |
+
+Skenario soal: R3 harus Active, dan bila \`Gi0/1\` pada R3 gagal, R2 menjadi Active. Ada dua cara yang sah:
+
+1. **Tracking ke interface sendiri**: pantau interface uplink. Saat mati, priority R3 turun di bawah R2.
+2. **Priority statis**: R3 lebih tinggi daripada R2 sehingga jika subinterface R3 mati, hello berhenti dan R2 otomatis mengambil alih.
+
+Jika interface fisik \`Gi0/1\` mati, seluruh subinterface (\`Gi0/1.10\`, \`Gi0/1.20\`) ikut mati, sehingga router tidak lagi mengirim hello dan lawannya menjadi Active walau tanpa tracking. Tracking tetap dipakai bila yang gagal adalah **jalur lain** (misalnya serial ke ISP) namun interface LAN masih hidup.
+
+## Contoh Praktis
+
+\`R3\` dan \`R2\` menjadi gateway VLAN 10 (HSRP versi 1, grup 104) dan VLAN 20 (HSRP versi 2, grup 20). Keduanya terhubung ke switch distribusi lewat trunk \`Gi0/1\`.
+
+\`\`\`topology
+title: Topologi HSRP Versi 1 dan Versi 2
+subtitle: R3 Active untuk VLAN 10 dan 20, R2 Standby
+zone "VLAN 10 Â· HSRP v1 Â· Grup 104" 0,1 0,2
+zone "VLAN 20 Â· HSRP v2 Â· Grup 20" 2,1 2,2
+node r3 [router] "R3" ip: 192.168.10.253/24 @ 0,0
+node r2 [router] "R2" ip: 192.168.10.252/24 @ 2,0
+node sw [switch] "SW1" @ 1,1
+node srv [server] "HQ-SRV" ip: 192.168.10.1/24 @ 0,2
+node cli [pc] "HQ-CLI" ip: DHCP @ 2,2
+link r3 -- sw "Gi0/1 Â· Trunk"
+link r2 -- sw "Gi0/1 Â· Trunk"
+link sw -- srv "VLAN 10"
+link sw -- cli "VLAN 20"
+note: VIP VLAN 10 192.168.10.254, VIP VLAN 20 192.168.20.254.
+\`\`\`
+
+| VLAN | Versi | Grup | Virtual IP | \`R3\` | \`R2\` | Active |
+|---|---|---|---|---|---|---|
+| 10 | 1 | 104 | \`192.168.10.254\` | \`.253\` (priority 110) | \`.252\` (priority 100) | \`R3\` |
+| 20 | 2 | 20 | \`192.168.20.254\` | \`.253\` (priority 110) | \`.252\` (priority 100) | \`R3\` |
+
+## Perintah dan Konfigurasi
+
+### 1. Konfigurasi pada \`R3\`
+
+\`\`\`text
+configure terminal
+interface GigabitEthernet0/1.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.253 255.255.255.0
+ standby 104 ip 192.168.10.254
+ standby 104 priority 110
+ standby 104 preempt
+ exit
+interface GigabitEthernet0/1.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.253 255.255.255.0
+ standby version 2
+ standby 20 ip 192.168.20.254
+ standby 20 priority 110
+ standby 20 preempt
+ end
+\`\`\`
+
+Perhatikan: \`standby version 2\` hanya dipasang pada subinterface VLAN 20. Subinterface VLAN 10 tetap memakai versi 1.
+
+### 2. Konfigurasi pada \`R2\`
+
+\`\`\`text
+configure terminal
+interface GigabitEthernet0/1.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.252 255.255.255.0
+ standby 104 ip 192.168.10.254
+ standby 104 priority 100
+ standby 104 preempt
+ exit
+interface GigabitEthernet0/1.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.252 255.255.255.0
+ standby version 2
+ standby 20 ip 192.168.20.254
+ standby 20 priority 100
+ standby 20 preempt
+ end
+\`\`\`
+
+### 3. Tracking jalur lain (opsional)
+
+Jika uplink serial R3 ke ISP mati padahal LAN hidup, turunkan priority agar R2 mengambil alih:
+
+\`\`\`text
+configure terminal
+interface GigabitEthernet0/1.10
+ standby 104 track Serial0/0/0 20
+interface GigabitEthernet0/1.20
+ standby 20 track Serial0/0/0 20
+ end
+\`\`\`
+
+Saat \`Serial0/0/0\` mati, priority R3 turun 20 (110 menjadi 90) sehingga lebih rendah dari R2 (100) dan R2 menjadi Active. Tracking hanya efektif bila \`preempt\` aktif.
+
+### 4. Pengaturan host
+
+| Host | Gateway |
+|---|---|
+| \`HQ-SRV\` (\`192.168.10.1/24\`) | \`192.168.10.254\` |
+| \`HQ-CLI\` (DHCP) | \`192.168.20.254\` (dibagikan oleh DHCP pool VLAN 20) |
+
+Pada DHCP pool router, perintah \`default-router 192.168.20.254\` menetapkan VIP sebagai gateway client.
+
+### 5. Verifikasi dan uji failover
+
+\`\`\`text
+show standby brief
+show standby GigabitEthernet0/1.10
+show standby GigabitEthernet0/1.20
+show running-config | section standby
+\`\`\`
+
+Uji dari \`HQ-CLI\`:
+
+\`\`\`text
+ping -t 192.168.20.254
+\`\`\`
+
+Matikan \`Gi0/1\` pada \`R3\` (\`shutdown\`) dan amati ping beralih melalui \`R2\`. Aktifkan kembali dan amati \`R3\` merebut kembali peran Active karena \`preempt\`.
+
+## Output yang Diharapkan
+
+\`\`\`text
+R3#show standby brief
+                     P indicates configured to preempt.
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1.10    104  110 P Active  local           192.168.10.252  192.168.10.254
+Gi0/1.20    20   110 P Active  local           192.168.20.252  192.168.20.254
+\`\`\`
+
+\`\`\`text
+R2#show standby brief
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1.10    104  100 P Standby 192.168.10.253  local           192.168.10.254
+Gi0/1.20    20   100 P Standby 192.168.20.253  local           192.168.20.254
+\`\`\`
+
+Setelah \`Gi0/1\` pada \`R3\` dimatikan, \`R2\` menampilkan \`Active\` untuk kedua grup.
+
+## Kesalahan Umum
+
+- **\`standby version 2\` hanya di satu router:** Dua router pada grup yang sama sama-sama Active.
+- **Versi dipasang pada interface yang salah:** VLAN 10 ikut berubah ke versi 2 sehingga tidak cocok dengan router lawan.
+- **Grup di atas 255 pada versi 1:** Perintah ditolak.
+- **Lupa \`preempt\`:** R3 tidak merebut kembali peran Active setelah pulih.
+- **Selisih priority tracking terlalu kecil:** Priority turun tetapi tetap lebih tinggi dari lawan.
+- **Host memakai IP router asli sebagai gateway:** Failover tidak terasa oleh host.
+- **Virtual IP berbeda antar router:** Grup tidak terbentuk.
+- **Subinterface belum \`up\` atau VLAN tidak ada pada trunk:** Status HSRP tetap \`Init\`.
+
+## Troubleshooting
+
+Jika failover tidak berjalan sesuai soal:
+
+1. \`show standby brief\` pada kedua router. Dua Active berarti hello tidak saling sampai atau versi berbeda.
+2. \`show standby <interface>\` untuk membaca versi, grup, dan timer.
+3. \`show ip interface brief\` untuk memastikan subinterface \`up/up\`.
+4. \`show interfaces trunk\` pada switch untuk memastikan VLAN diteruskan.
+5. Periksa priority setelah interface yang dilacak mati dengan \`show standby\`.
+6. \`debug standby events\` sebentar, lalu \`undebug all\`.
+
+## Latihan Praktik
+
+1. Konfigurasikan HSRP versi 1 grup \`104\` untuk VLAN 10 dan versi 2 grup \`20\` untuk VLAN 20, dengan R3 Active.
+2. Matikan \`Gi0/1\` pada R3 dan buktikan R2 menjadi Active untuk kedua VLAN.
+3. Hidupkan kembali dan buktikan R3 kembali Active berkat \`preempt\`.
+4. Tambahkan tracking ke interface serial dan buktikan priority turun saat serial dimatikan.
+5. Arahkan \`HQ-SRV\` ke \`192.168.10.254\` dan \`HQ-CLI\` ke VIP VLAN 20 lewat DHCP, lalu buktikan ping.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat menjelaskan perbedaan HSRP versi 1 dan 2
+- [ ] Saya dapat memasang versi berbeda pada VLAN berbeda di router yang sama
+- [ ] Saya dapat mengatur priority, preempt, dan tracking
+- [ ] Saya dapat mengarahkan host ke virtual IP
+- [ ] Saya dapat menguji dan memverifikasi failover
 `,"../content/network/integrasi-topologi-dari-requirement.md":`---
 title: Membangun Topologi Terintegrasi dari Dokumen Requirement
 month: 2027-04
@@ -8009,6 +8248,409 @@ Jika ping IPv6 gagal:
 - [ ] Saya dapat membedakan global unicast, link-local, unique local, dan multicast
 - [ ] Saya dapat mengonfigurasi IPv6 pada router Cisco dan server Debian
 - [ ] Saya dapat membuat static route IPv6 dan memverifikasinya
+`,"../content/network/konfigurasi-dasar-seluruh-perangkat.md":`---
+title: Konfigurasi Dasar Seluruh Perangkat (Hostname, Domain Name, Enable Secret, dan User Terenkripsi)
+month: 2026-12
+order: 5
+difficulty: Pemula
+duration: 35 menit
+prerequisites: Dasar Cisco IOS CLI dan akses SSH
+summary: Menyeragamkan konfigurasi dasar pada semua router dan switch sesuai soal lomba: hostname, domain name, enable secret, user admin privilege 15 dengan password terenkripsi (hash), service password-encryption, serta verifikasi bahwa tidak ada password teks biasa di konfigurasi.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Mengatur hostname dan domain name pada seluruh perangkat jaringan sesuai topologi.
+- Membedakan \`enable password\`, \`enable secret\`, \`username ... password\`, dan \`username ... secret\`.
+- Membuat user \`admin\` dengan privilege maksimum dan password yang hanya tersimpan sebagai hash.
+- Memverifikasi tidak ada password teks biasa pada \`running-config\`.
+- Mengerjakan konfigurasi dasar pada banyak perangkat secara cepat dan konsisten.
+
+## Prasyarat
+
+- Materi Dasar Cisco IOS: Mode CLI, Hostname, Banner, Password.
+- Materi Dasar IP, Subnetting, dan SSH pada Cisco.
+
+## Penjelasan Konsep
+
+Pada soal lomba, konfigurasi dasar hampir selalu muncul sebagai bagian pertama dan berlaku untuk **semua** perangkat. Kehilangan poin di sini mudah terjadi karena satu perangkat terlewat.
+
+| Perintah | Hasil di running-config | Keamanan |
+|---|---|---|
+| \`enable password X\` | Teks biasa (kecuali ada \`service password-encryption\`) | Lemah (type 7 mudah dibalik) |
+| \`enable secret X\` | Hash (type 5 atau type 9) | Kuat, dipakai bila soal meminta hash |
+| \`username U password X\` | Teks biasa atau type 7 | Lemah |
+| \`username U secret X\` | Hash | Kuat |
+| \`service password-encryption\` | Mengaburkan password type 0 menjadi type 7 | Hanya penyamaran ringan |
+
+Bila \`enable password\` dan \`enable secret\` sama-sama ada, yang dipakai adalah \`enable secret\`.
+
+Privilege level \`15\` adalah hak maksimum. User dengan privilege 15 langsung masuk ke mode privileged EXEC setelah login.
+
+**Domain name** (\`ip domain-name\`) wajib ada sebelum kunci RSA untuk SSH dibuat, dan soal sering meminta nama domain yang sama di semua perangkat.
+
+> [!NOTE]
+> Pada Cisco ASA, perintah \`enable secret\` tidak ada. Gunakan \`enable password\`, yang pada ASA otomatis tersimpan terenkripsi.
+
+## Contoh Praktis
+
+Semua router dan switch pada topologi harus memiliki hostname sesuai gambar, domain name \`lksn2022.id\`, \`enable secret Skills39\`, dan user \`admin\` privilege 15 dengan password \`Skills39\` yang hanya tersimpan sebagai hash.
+
+\`\`\`topology
+title: Konfigurasi Dasar pada Seluruh Perangkat
+subtitle: Hostname, domain name, enable secret, dan user admin diseragamkan
+node isp [router] "ISP" ip: lksn2022.id @ 1,0
+node r1 [router] "R1" ip: lksn2022.id @ 0,1
+node r2 [router] "R2" ip: lksn2022.id @ 1,1
+node r3 [router] "R3" ip: lksn2022.id @ 2,1
+node sw1 [switch] "SW1" ip: lksn2022.id @ 1,2
+node sw2 [switch] "SW2" ip: lksn2022.id @ 2,2
+link isp -- r1 "WAN"
+link isp -- r2 "WAN"
+link isp -- r3 "WAN"
+link r2 -- sw1 "LAN"
+link r3 -- sw2 "LAN"
+note: Ulangi konfigurasi yang sama pada setiap perangkat dengan hostname masing-masing.
+\`\`\`
+
+| Elemen | Nilai |
+|---|---|
+| Domain name | \`lksn2022.id\` |
+| Enable secret | \`Skills39\` |
+| User | \`admin\` |
+| Password user | \`Skills39\` (hash) |
+| Privilege | 15 |
+
+## Perintah dan Konfigurasi
+
+### 1. Konfigurasi dasar (ulangi di setiap perangkat)
+
+\`\`\`text
+enable
+configure terminal
+hostname R1
+ip domain-name lksn2022.id
+enable secret Skills39
+username admin privilege 15 secret Skills39
+service password-encryption
+no ip domain-lookup
+end
+copy running-config startup-config
+\`\`\`
+
+Ganti \`R1\` dengan hostname yang tertera pada topologi untuk tiap perangkat.
+
+> [!TIP]
+> Siapkan satu blok teks dengan baris yang sama, ubah hanya baris \`hostname\`, lalu tempel ke setiap perangkat. Cara ini menghemat waktu dan mencegah satu perangkat terlewat.
+
+### 2. Opsi hash yang lebih kuat (opsional)
+
+\`\`\`text
+configure terminal
+username admin privilege 15 algorithm-type scrypt secret Skills39
+end
+\`\`\`
+
+Pada Packet Tracer, opsi \`algorithm-type\` mungkin tidak tersedia. Bila ditolak, \`secret\` biasa sudah menghasilkan hash type 5.
+
+### 3. Verifikasi
+
+\`\`\`text
+show running-config | include hostname|domain|enable|username
+show running-config | include password
+show version | include uptime
+\`\`\`
+
+Baris \`enable secret\` dan \`username admin\` harus menampilkan angka \`5\` (atau \`9\`) lalu string hash, bukan \`Skills39\`.
+
+### 4. Uji login
+
+\`\`\`text
+ssh -l admin 10.0.12.1
+\`\`\`
+
+Pengguna langsung berada pada prompt \`R1#\` karena privilege 15.
+
+## Output yang Diharapkan
+
+\`\`\`text
+R1#show running-config | include hostname|domain|enable|username
+hostname R1
+ip domain-name lksn2022.id
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+username admin privilege 15 secret 5 $1$HkWc$zGlNEcAcqZVhVNYdK0hOG.
+\`\`\`
+
+Tidak ada baris yang menampilkan password dalam bentuk teks biasa.
+
+## Kesalahan Umum
+
+- **Memakai \`password\` alih-alih \`secret\`:** Password tidak berupa hash sehingga melanggar syarat soal.
+- **Ada perangkat yang terlewat:** Switch sering terlupa karena tidak tampak sebagai router.
+- **Hostname tidak sama persis dengan topologi:** Huruf besar-kecil dan tanda hubung ikut dinilai.
+- **Domain name salah ketik:** Berpengaruh pada pembuatan kunci SSH dan penilaian.
+- **Lupa \`privilege 15\`:** User masuk pada mode user EXEC.
+- **Mengira \`service password-encryption\` setara hash:** Type 7 dapat dibalik dengan mudah.
+- **Lupa menyimpan konfigurasi:** Seluruh konfigurasi hilang saat \`reload\`.
+
+## Troubleshooting
+
+Jika login atau pengecekan tidak sesuai:
+
+1. \`show running-config | include username\` untuk memastikan tipe hash dan privilege.
+2. \`show running-config | include enable\` untuk memastikan memakai \`secret\`.
+3. \`show running-config | include domain\` untuk memastikan domain name sama di semua perangkat.
+4. Bandingkan hostname di setiap perangkat dengan gambar topologi.
+5. Bila login ditolak, masuk lewat konsol dan buat ulang user dengan \`username ... secret\`.
+
+## Latihan Praktik
+
+1. Konfigurasikan hostname, domain name, \`enable secret\`, dan user \`admin\` privilege 15 pada tiga router dan tiga switch.
+2. Buktikan melalui \`show running-config\` bahwa tidak ada password teks biasa.
+3. Login dengan SSH sebagai \`admin\` dan buktikan langsung masuk ke mode privileged EXEC.
+4. Ubah \`enable secret\` pada satu perangkat dan buktikan hash berubah.
+5. Ukur waktu yang dibutuhkan untuk menyeragamkan enam perangkat dan cari cara mempercepatnya.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat membedakan \`password\` dan \`secret\` serta hasilnya di running-config
+- [ ] Saya dapat membuat user privilege 15 dengan password ter-hash
+- [ ] Saya dapat menyeragamkan hostname dan domain name di banyak perangkat
+- [ ] Saya dapat memverifikasi tidak ada password teks biasa
+`,"../content/network/link-wan-serial-dan-loopback.md":`---
+title: Link WAN Serial Point-to-Point dan Interface Loopback
+month: 2027-02
+order: 5
+difficulty: Menengah
+duration: 45 menit
+prerequisites: Pengalamatan IPv4 dan subnetting /30, dasar Cisco IOS, static route, dan OSPF single-area
+summary: Mengonfigurasi link serial antar router (DCE/DTE, clock rate, enkapsulasi HDLC dan PPP, alamat /30), membuat interface loopback sebagai alamat uji dan router ID, serta memverifikasi dan memperbaiki masalah link serial.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Menjelaskan perbedaan sisi DCE dan DTE pada link serial dan fungsi \`clock rate\`.
+- Mengonfigurasi alamat IP \`/30\` pada interface serial dan memilih enkapsulasi HDLC atau PPP.
+- Membuat interface loopback untuk alamat uji, router ID, dan simulasi jaringan.
+- Memverifikasi status link serial dan memperbaiki penyebab \`down\` atau \`up/down\`.
+
+## Prasyarat
+
+- Materi IPv4, Subnetting, dan VLSM (subnet \`/30\` untuk link antar router).
+- Materi Static dan Default Route serta OSPF Single-Area.
+
+## Penjelasan Konsep
+
+Link **serial** menghubungkan dua router pada koneksi WAN point-to-point. Pada simulator, kabel serial memiliki dua ujung dengan peran berbeda:
+
+| Sisi | Peran | Kewajiban konfigurasi |
+|---|---|---|
+| DCE | Penyedia sinyal clock | Wajib \`clock rate\` |
+| DTE | Mengikuti clock dari DCE | Tidak perlu \`clock rate\` |
+
+Sisi DCE dapat dikenali dengan \`show controllers serial 0/0/0\`, yang menampilkan \`DCE cable\` atau \`DTE cable\`. Pada simulator, ikon jam kecil pada kabel menandai ujung DCE.
+
+Enkapsulasi serial:
+
+| Enkapsulasi | Keterangan |
+|---|---|
+| HDLC | Bawaan Cisco, hanya antar perangkat Cisco |
+| PPP | Standar terbuka, mendukung autentikasi PAP dan CHAP |
+
+Kedua ujung link harus memakai enkapsulasi yang sama. Jika berbeda, interface berstatus \`up/down\`.
+
+Link antar router hanya membutuhkan dua alamat host, sehingga memakai subnet \`/30\` (mask \`255.255.255.252\`).
+
+**Interface loopback** adalah interface virtual yang selalu \`up/up\` selama router hidup. Kegunaannya:
+
+- Alamat uji yang tidak ikut mati bila satu link fisik putus.
+- Sumber router ID OSPF (loopback tertinggi dipilih jika \`router-id\` tidak diatur).
+- Mensimulasikan jaringan lain, misalnya alamat internet \`8.8.8.8/32\` pada router ISP.
+
+> [!NOTE]
+> Loopback memakai mask \`/32\` agar hanya mewakili satu alamat host.
+
+## Contoh Praktis
+
+Tiga router terhubung dengan dua link serial. Setiap router memiliki satu loopback.
+
+\`\`\`topology
+title: Topologi Link Serial dan Loopback
+subtitle: R1 sisi DCE ke R2, R2 sisi DCE ke R3
+node r1 [router] "R1" ip: Lo0 1.1.1.1/32 @ 0,0
+node r2 [router] "R2" ip: Lo0 2.2.2.2/32 @ 1,0
+node r3 [router] "R3" ip: Lo0 3.3.3.3/32 @ 2,0
+link r1 -- r2 "Se0/0/0 â†” Se0/0/1 Â· 10.0.12.0/30"
+link r2 -- r3 "Se0/0/0 â†” Se0/0/1 Â· 10.0.23.0/30"
+note: Sisi DCE pada setiap link wajib diberi clock rate.
+\`\`\`
+
+| Link | Router | Interface | Alamat | Peran |
+|---|---|---|---|---|
+| R1-R2 | \`R1\` | \`Se0/0/0\` | \`10.0.12.1/30\` | DCE |
+| R1-R2 | \`R2\` | \`Se0/0/1\` | \`10.0.12.2/30\` | DTE |
+| R2-R3 | \`R2\` | \`Se0/0/0\` | \`10.0.23.1/30\` | DCE |
+| R2-R3 | \`R3\` | \`Se0/0/1\` | \`10.0.23.2/30\` | DTE |
+
+## Perintah dan Konfigurasi
+
+### 1. Memeriksa sisi DCE
+
+\`\`\`text
+show controllers serial 0/0/0
+\`\`\`
+
+### 2. Konfigurasi serial pada \`R1\` (DCE)
+
+\`\`\`text
+configure terminal
+interface Serial0/0/0
+ description Link ke R2
+ ip address 10.0.12.1 255.255.255.252
+ clock rate 128000
+ no shutdown
+ end
+\`\`\`
+
+### 3. Konfigurasi serial pada \`R2\`
+
+Sisi DTE ke \`R1\`:
+
+\`\`\`text
+configure terminal
+interface Serial0/0/1
+ description Link ke R1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+ exit
+interface Serial0/0/0
+ description Link ke R3
+ ip address 10.0.23.1 255.255.255.252
+ clock rate 128000
+ no shutdown
+ end
+\`\`\`
+
+### 4. Konfigurasi serial pada \`R3\` (DTE)
+
+\`\`\`text
+configure terminal
+interface Serial0/0/1
+ description Link ke R2
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+ end
+\`\`\`
+
+### 5. Mengubah enkapsulasi menjadi PPP (opsional)
+
+Lakukan di **kedua** ujung link:
+
+\`\`\`text
+configure terminal
+interface Serial0/0/0
+ encapsulation ppp
+ end
+\`\`\`
+
+### 6. Membuat interface loopback
+
+\`\`\`text
+configure terminal
+interface Loopback0
+ description Alamat uji dan router ID
+ ip address 1.1.1.1 255.255.255.255
+ end
+\`\`\`
+
+Ulangi pada \`R2\` (\`2.2.2.2\`) dan \`R3\` (\`3.3.3.3\`). Bila memakai OSPF, umumkan loopback agar dapat diping dari router lain:
+
+\`\`\`text
+configure terminal
+router ospf 5
+ network 1.1.1.1 0.0.0.0 area 0
+ end
+\`\`\`
+
+### 7. Verifikasi
+
+\`\`\`text
+show ip interface brief
+show interfaces Serial0/0/0
+show controllers serial 0/0/0
+show running-config interface Serial0/0/0
+ping 10.0.12.2
+ping 3.3.3.3 source 1.1.1.1
+\`\`\`
+
+> [!TIP]
+> \`ping <tujuan> source <loopback>\` menguji bahwa rute balik ke loopback sudah ada, bukan hanya rute menuju tujuan.
+
+## Output yang Diharapkan
+
+\`\`\`text
+R1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+Serial0/0/0            10.0.12.1       YES manual up                    up
+Loopback0              1.1.1.1         YES manual up                    up
+\`\`\`
+
+\`\`\`text
+R1#show interfaces Serial0/0/0
+Serial0/0/0 is up, line protocol is up
+  Hardware is HD64570
+  Internet address is 10.0.12.1/30
+  Encapsulation HDLC, loopback not set
+\`\`\`
+
+\`\`\`text
+R1#show controllers serial 0/0/0
+Interface Serial0/0/0
+Hardware is PowerQUICC MPC860
+DCE V.35, clock rate 128000
+\`\`\`
+
+## Kesalahan Umum
+
+- **Lupa \`clock rate\` di sisi DCE:** Interface \`up/down\` atau \`down/down\`.
+- **\`clock rate\` dipasang di sisi DTE:** Perintah ditolak atau tidak berpengaruh.
+- **Enkapsulasi berbeda di kedua ujung:** Status \`up/down\`.
+- **Lupa \`no shutdown\`:** Interface tetap \`administratively down\`.
+- **Alamat kedua ujung tidak satu subnet \`/30\`:** Ping antar ujung link gagal.
+- **Loopback memakai mask bukan \`/32\`:** Router mengumumkan jaringan yang lebih besar dari yang dimaksud.
+- **Loopback tidak diumumkan di routing:** Router lain tidak dapat menjangkau alamat tersebut.
+- **Salah menukar nomor interface serial pada dua ujung:** Konfigurasi terpasang pada interface yang tidak terhubung.
+
+## Troubleshooting
+
+Jika link serial tidak naik:
+
+1. \`show ip interface brief\`: periksa apakah status \`administratively down\`, \`down/down\`, atau \`up/down\`.
+2. \`down/down\`: periksa kabel dan nomor interface pada topologi.
+3. \`up/down\`: bandingkan enkapsulasi dengan \`show interfaces\` di kedua router, lalu periksa \`clock rate\` di sisi DCE.
+4. \`show controllers serial\` untuk memastikan sisi DCE benar-benar memiliki \`clock rate\`.
+5. \`ping\` alamat ujung seberang untuk memastikan satu subnet \`/30\`.
+6. Jika link naik tetapi rute tidak ada, periksa \`show ip route\` dan pernyataan \`network\` pada routing.
+
+## Latihan Praktik
+
+1. Hubungkan tiga router dengan dua link serial \`/30\`, atur \`clock rate\` di sisi DCE, dan buktikan status \`up/up\`.
+2. Ubah enkapsulasi satu ujung menjadi PPP, amati status \`up/down\`, lalu samakan kedua ujung.
+3. Buat loopback pada setiap router, umumkan lewat OSPF process ID \`5\`, dan buktikan ping antar loopback.
+4. Hapus \`clock rate\` di sisi DCE, amati perubahan status, lalu pulihkan.
+5. Gunakan \`ping ... source Loopback0\` untuk membuktikan rute balik ke loopback.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat menjelaskan perbedaan sisi DCE dan DTE
+- [ ] Saya dapat mengonfigurasi serial dengan \`clock rate\` dan alamat \`/30\`
+- [ ] Saya dapat mengubah dan menyamakan enkapsulasi HDLC atau PPP
+- [ ] Saya dapat membuat loopback dan mengumumkannya di routing
+- [ ] Saya dapat memperbaiki link serial yang \`down\` atau \`up/down\`
 `,"../content/network/model-osi-tcpip-dan-media.md":`---
 title: Model OSI, TCP/IP, dan Media Jaringan
 month: 2026-12
@@ -8649,6 +9291,248 @@ Jika neighbor \`FULL\` tetapi rute tidak muncul, periksa perintah \`network\` pa
 - [ ] Saya dapat menulis perintah network dengan wildcard mask yang benar
 - [ ] Saya dapat mengatur router-id, passive-interface, dan cost
 - [ ] Saya dapat memecahkan masalah neighbor yang tidak mencapai state FULL
+`,"../content/network/pat-acl-bernama-dan-ssh-v2-isp.md":`---
+title: PAT dengan ACL Bernama dan SSH Versi 2 pada Router ISP
+month: 2027-03
+order: 5
+difficulty: Menengah
+duration: 50 menit
+prerequisites: NAT statis/dinamis/PAT, ACL standard dan extended, link WAN serial, dan dasar Cisco IOS
+summary: Mengonfigurasi PAT overload pada beberapa router tepi dengan ACL bernama (INTERNET-ACCESS) pada interface serial maupun Ethernet, serta mengaktifkan SSH versi 2 dengan akun lokal privilege 15 yang langsung masuk ke mode privileged EXEC.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Membuat ACL standard bernama untuk memilih jaringan yang akan di-PAT.
+- Mengonfigurasi PAT overload pada interface outside bertipe serial atau Ethernet.
+- Menerapkan PAT yang konsisten pada beberapa router tepi (R1, R2, R3).
+- Mengaktifkan SSH versi 2 dengan akun lokal yang langsung masuk ke mode privileged EXEC.
+- Memverifikasi translasi NAT dan sesi SSH.
+
+## Prasyarat
+
+- Materi NAT Statis, Dinamis, dan PAT serta ACL Standard dan Extended.
+- Materi Link WAN Serial Point-to-Point dan Loopback.
+- Materi Dasar Cisco IOS dan SSH.
+
+## Penjelasan Konsep
+
+Pada materi NAT sebelumnya, ACL yang memilih jaringan memakai nomor (\`access-list 1\`). ACL **bernama** lebih mudah dibaca dan dapat diedit per baris, sehingga soal sering menetapkan nama tertentu, misalnya \`INTERNET-ACCESS\`. Perintah PAT merujuk ACL itu dengan kata kunci \`list\`:
+
+\`\`\`text
+ip nat inside source list INTERNET-ACCESS interface <outside> overload
+\`\`\`
+
+Interface outside boleh bertipe apa pun, termasuk \`Serial0/0/0\`. Aturan perannya sama: interface yang menghadap jaringan internal diberi \`ip nat inside\`, dan yang menghadap ISP diberi \`ip nat outside\`. Pada router dengan dua link ke ISP (misalnya R3 dan R2), **kedua** interface outside diberi \`ip nat outside\`.
+
+> [!WARNING]
+> Satu perintah \`ip nat inside source list ... interface ... overload\` hanya terikat pada satu interface outside. Jika router memiliki dua jalur keluar, buat satu perintah PAT per interface outside. Penambahan \`route-map\` diperlukan bila ingin pemilihan jalur otomatis, tetapi itu di luar cakupan materi ini.
+
+**SSH versi 2** membutuhkan: hostname selain \`Router\`, \`ip domain-name\`, kunci RSA minimal 768 bit (disarankan 2048), akun lokal, dan konfigurasi \`line vty\`. Agar pengguna \`admin\` langsung masuk ke mode privileged EXEC (prompt \`#\`) setelah login, akun diberi \`privilege 15\`.
+
+| Kebutuhan soal | Konfigurasi |
+|---|---|
+| Memakai akun lokal | \`login local\` pada \`line vty\` |
+| Hanya SSH | \`transport input ssh\` |
+| Langsung mode exec berhak penuh | \`username admin privilege 15 secret ...\` |
+| Versi 2 saja | \`ip ssh version 2\` |
+
+## Contoh Praktis
+
+Tiga router tepi terhubung ke \`ISP\`. R3 dan R2 masing-masing punya dua link serial ke \`ISP\` dan satu sama lain. R1 terhubung ke \`ISP\` lewat Ethernet. Seluruh LAN internal harus keluar internet memakai PAT.
+
+\`\`\`topology
+title: Topologi PAT Multi-Router dan SSH pada ISP
+subtitle: R1, R2, dan R3 menerjemahkan alamat privat sebelum keluar ke ISP
+zone "Jaringan Internal" 0,0 2,0
+node br [pc] "BR-CLI" ip: DHCP @ 0,0
+node hq [pc] "HQ-CLI" ip: DHCP @ 2,0
+node r1 [router] "R1" ip: 172.16.10.254/24 @ 0,1
+node r3 [router] "R3" ip: 192.168.20.253/24 @ 2,1
+node r2 [router] "R2" ip: 192.168.20.252/24 @ 3,1
+node isp [router] "ISP" ip: lo0 8.8.8.8/32 @ 1,2
+link br -- r1 "Gi0/1"
+link hq -- r3 "Gi0/1"
+link r1 -- isp "Gi0/0 â†” Gi0/0 Â· 210.103.5.12/30"
+link r3 -- isp "Se0/0/0 â†” Se0/0/0 Â· 210.103.5.0/30"
+link r2 -- isp "Se0/0/1 â†” Se0/0/1 Â· 210.103.5.4/30"
+link r3 -. r2 "Se0/0/1 â†” Se0/0/0 Â· 210.103.6.0/30"
+note: Interface yang menghadap ISP diberi ip nat outside; interface LAN diberi ip nat inside.
+\`\`\`
+
+| Router | Interface inside | Interface outside | Jaringan yang di-PAT |
+|---|---|---|---|
+| \`R1\` | \`Gi0/1\` | \`Gi0/0\` | \`172.16.10.0/24\` |
+| \`R3\` | \`Gi0/1.10\`, \`Gi0/1.20\` | \`Se0/0/0\` | \`192.168.10.0/24\`, \`192.168.20.0/24\` |
+| \`R2\` | \`Gi0/1.10\`, \`Gi0/1.20\` | \`Se0/0/1\` | \`192.168.10.0/24\`, \`192.168.20.0/24\` |
+
+## Perintah dan Konfigurasi
+
+### 1. ACL bernama dan PAT pada \`R1\`
+
+\`\`\`text
+configure terminal
+ip access-list standard INTERNET-ACCESS
+ permit 172.16.10.0 0.0.0.255
+ exit
+interface GigabitEthernet0/1
+ ip nat inside
+ exit
+interface GigabitEthernet0/0
+ ip nat outside
+ exit
+ip nat inside source list INTERNET-ACCESS interface GigabitEthernet0/0 overload
+end
+\`\`\`
+
+### 2. ACL bernama dan PAT pada \`R3\`
+
+\`\`\`text
+configure terminal
+ip access-list standard INTERNET-ACCESS
+ permit 192.168.10.0 0.0.0.255
+ permit 192.168.20.0 0.0.0.255
+ exit
+interface range GigabitEthernet0/1.10, GigabitEthernet0/1.20
+ ip nat inside
+ exit
+interface Serial0/0/0
+ ip nat outside
+ exit
+ip nat inside source list INTERNET-ACCESS interface Serial0/0/0 overload
+end
+\`\`\`
+
+### 3. ACL bernama dan PAT pada \`R2\`
+
+\`\`\`text
+configure terminal
+ip access-list standard INTERNET-ACCESS
+ permit 192.168.10.0 0.0.0.255
+ permit 192.168.20.0 0.0.0.255
+ exit
+interface range GigabitEthernet0/1.10, GigabitEthernet0/1.20
+ ip nat inside
+ exit
+interface Serial0/0/1
+ ip nat outside
+ exit
+ip nat inside source list INTERNET-ACCESS interface Serial0/0/1 overload
+end
+\`\`\`
+
+### 4. Default route menuju ISP
+
+Tanpa default route, paket tidak pernah sampai ke proses NAT:
+
+\`\`\`text
+configure terminal
+ip route 0.0.0.0 0.0.0.0 210.103.5.2
+end
+\`\`\`
+
+Sesuaikan *next-hop* dengan alamat ISP pada masing-masing link, atau sebarkan default route lewat OSPF seperti pada materi OSPF.
+
+### 5. SSH versi 2 pada \`ISP\`
+
+\`\`\`text
+configure terminal
+hostname ISP
+ip domain-name lksn2022.id
+crypto key generate rsa modulus 2048
+ip ssh version 2
+username admin privilege 15 secret Skills39
+line vty 0 4
+ login local
+ transport input ssh
+ end
+copy running-config startup-config
+\`\`\`
+
+Perintah \`crypto key generate rsa\` meminta jumlah bit bila \`modulus\` tidak ditulis. Atribut \`privilege 15\` membuat pengguna \`admin\` langsung berada pada mode privileged EXEC tanpa mengetik \`enable\`.
+
+### 6. Verifikasi NAT dan SSH
+
+\`\`\`text
+show ip nat translations
+show ip nat statistics
+show access-lists INTERNET-ACCESS
+show ip ssh
+show ssh
+show running-config | section line vty
+\`\`\`
+
+Uji SSH dari klien:
+
+\`\`\`text
+ssh -l admin 210.103.5.254
+\`\`\`
+
+## Output yang Diharapkan
+
+\`\`\`text
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 210.103.5.1:1        192.168.20.10:1       8.8.8.8:1             8.8.8.8:1
+\`\`\`
+
+\`\`\`text
+R3#show access-lists INTERNET-ACCESS
+Standard IP access list INTERNET-ACCESS
+    10 permit 192.168.10.0 0.0.0.255 (4 matches)
+    20 permit 192.168.20.0 0.0.0.255 (8 matches)
+\`\`\`
+
+\`\`\`text
+ISP#show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 120 secs; Authentication retries: 3
+\`\`\`
+
+Setelah login SSH sebagai \`admin\`, prompt langsung berakhiran \`#\` (privileged EXEC), bukan \`>\`.
+
+## Kesalahan Umum
+
+- **Nama ACL berbeda antara definisi dan perintah PAT:** Tabel translasi kosong. Nama ACL peka huruf besar-kecil.
+- **ACL tidak mencakup seluruh subnet inside:** Sebagian host tidak dapat keluar. Periksa counter \`matches\`.
+- **Lupa \`ip nat outside\` pada salah satu link ke ISP:** Translasi gagal pada jalur tersebut.
+- **Peran inside dan outside tertukar:** Paket dilewatkan tanpa diterjemahkan.
+- **Tidak ada default route:** Paket dibuang sebelum diterjemahkan.
+- **Tidak ada \`ip domain-name\` saat membuat kunci RSA:** Perintah ditolak.
+- **Hostname masih \`Router\`:** Pembuatan kunci RSA gagal atau menghasilkan nama kunci yang salah.
+- **Lupa \`login local\`:** Login SSH meminta password VTY yang tidak ada.
+- **Akun tanpa \`privilege 15\`:** Pengguna masuk pada mode user EXEC (\`>\`), bukan privileged EXEC.
+- **Memakai \`transport input all\`:** Telnet ikut terbuka padahal soal meminta SSH.
+
+## Troubleshooting
+
+Jika host internal tidak dapat keluar atau SSH gagal:
+
+1. \`show ip interface brief\` untuk memastikan interface inside dan outside \`up/up\`.
+2. \`show running-config | include ip nat\` untuk memastikan peran inside dan outside serta perintah PAT.
+3. \`show ip route\` untuk memastikan default route atau rute menuju internet ada.
+4. \`show access-lists INTERNET-ACCESS\` dan perhatikan counter setelah ping.
+5. \`show ip nat translations\` setelah mengirim ping, dan \`debug ip nat\` sebentar bila perlu.
+6. Untuk SSH, \`show ip ssh\` memastikan versi 2 aktif, dan \`show running-config | section line vty\` memastikan \`login local\` serta \`transport input ssh\`.
+7. Pastikan klien dapat melakukan ping ke alamat ISP sebelum menguji SSH.
+
+## Latihan Praktik
+
+1. Buat ACL bernama \`INTERNET-ACCESS\` pada R1, R2, dan R3, lalu konfigurasikan PAT overload pada interface outside masing-masing.
+2. Buktikan klien dapat melakukan ping ke \`8.8.8.8\` dan lihat tabel translasi pada router yang dilewati.
+3. Tambahkan satu baris ke ACL tanpa menghapusnya, lalu buktikan lewat \`show access-lists\`.
+4. Aktifkan SSH versi 2 pada \`ISP\` dengan akun lokal \`admin\` dan buktikan prompt setelah login berakhiran \`#\`.
+5. Hapus \`ip nat outside\` pada satu link, amati dampaknya, lalu pulihkan.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat membuat ACL standard bernama untuk PAT
+- [ ] Saya dapat mengonfigurasi PAT overload pada interface serial dan Ethernet
+- [ ] Saya dapat menerapkan PAT pada beberapa router tepi
+- [ ] Saya dapat mengaktifkan SSH versi 2 dengan akun lokal privilege 15
+- [ ] Saya dapat memverifikasi translasi NAT dan sesi SSH
 `,"../content/network/port-security-switch.md":`---
 title: Keamanan Port Switch dengan Port Security
 month: 2027-01
@@ -9312,6 +10196,254 @@ Jika EtherChannel tidak naik:
 - [ ] Saya dapat mengatur root primary dan secondary dengan Rapid PVST+
 - [ ] Saya dapat mengaktifkan PortFast dan BPDU Guard dengan aman
 - [ ] Saya dapat membentuk EtherChannel LACP dan memverifikasinya
+`,"../content/network/studi-kasus-modul-a-provinsi-2024.md":`---
+title: Studi Kasus Integrasi Modul A Provinsi 2024 (Cisco Packet Tracer)
+month: 2027-06
+order: 1
+difficulty: Lanjutan
+duration: 120 menit
+prerequisites: Seluruh materi Network, termasuk VTPv2, link serial dan loopback, HSRP v1/v2, PAT ACL bernama, dan konfigurasi dasar seluruh perangkat
+summary: Membedah soal Modul A LKS Provinsi 2024 (Network Systems - Cisco Packet Tracer) menjadi rencana kerja berurutan: dasar perangkat, L2 (EtherChannel LACP, trunk, VTPv2, STP per VLAN, PortFast/BPDU Guard), L3 (IPv4/IPv6, OSPF process 5, HSRP), layanan (DHCP, PAT, SSH), dan matriks verifikasi.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Mengubah dokumen soal Modul A menjadi tabel pengalamatan, rencana urutan kerja, dan matriks uji.
+- Menerapkan seluruh fitur soal secara berurutan dari dasar perangkat sampai layanan.
+- Mengenali persyaratan yang sering terlewat pada soal sejenis.
+- Memverifikasi setiap lapisan sebelum berpindah ke lapisan berikutnya.
+
+## Prasyarat
+
+- Materi: Konfigurasi Dasar Seluruh Perangkat, VTP Versi 2, STP/RSTP dan EtherChannel, Link WAN Serial dan Loopback, OSPF, HSRP v1/v2, DHCP Router, PAT dengan ACL Bernama, dan SSH.
+
+## Penjelasan Konsep
+
+Soal Modul A 2024 memuat lima kelompok pekerjaan. Setiap kelompok dipetakan ke materi yang sudah tersedia di modul ini.
+
+| Kelompok soal | Isi yang diminta | Materi rujukan |
+|---|---|---|
+| Basic | Hostname, domain \`lksn2022.id\`, enable secret, user \`admin\` ter-hash privilege 15 | Konfigurasi Dasar Seluruh Perangkat |
+| L2 | EtherChannel LACP SW1-SW2 (SW1 inisiator, SW2 pasif), trunk, VTPv2, VLAN 10 dan 20, STP root per VLAN, BPDU Guard dan PortFast di SW3 | STP/RSTP dan EtherChannel, VTP Versi 2 |
+| L3 | IPv4 dan IPv6, OSPF process 5, passive interface, HSRP VLAN 10 (v1, grup 104) dan VLAN 20 (v2, grup 20) | Link WAN Serial dan Loopback, OSPF, HSRP v1/v2 |
+| Service | DHCP di R3 (VLAN 20) dan R1, PAT ACL \`INTERNET-ACCESS\` di R3, R2, R1, SSH v2 di ISP | DHCP Router, PAT ACL Bernama dan SSH v2 |
+| Tabel alamat | Alamat setiap interface dan loopback | IPv4/IPv6 serta Link Serial |
+
+### Peta persyaratan yang mudah terlewat
+
+| Persyaratan soal | Detail yang dinilai |
+|---|---|
+| User \`admin\` hanya hash | Gunakan \`secret\`, bukan \`password\` |
+| LACP: SW1 inisiator | SW1 \`mode active\`, SW2 \`mode passive\` |
+| VTP primary di SW3 | Domain \`wsc2022.id\`, password \`Skills39\`, versi 2 |
+| Nama VLAN | VLAN 10 \`HQ10\`, VLAN 20 \`HQ20\` pada semua switch |
+| STP root silang | SW1 root VLAN 10 dan cadangan VLAN 20; SW2 sebaliknya |
+| Port PC di SW3 | PortFast aktif dan BPDU Guard aktif |
+| OSPF process ID | Harus \`5\`, bukan \`1\` |
+| Passive interface | Pada interface yang menghadap ISP |
+| HSRP VLAN 10 | Versi 1, grup \`104\`, VIP \`192.168.10.254\`, preempt |
+| HSRP VLAN 20 | Versi 2, grup \`20\`, VIP \`192.168.20.254\`, preempt |
+| DHCP excluded | \`192.168.20.1-10\` di R3 dan \`172.16.10.1-10\` di R1 |
+| Nama ACL PAT | Persis \`INTERNET-ACCESS\` |
+| SSH ISP | Versi 2, akun lokal, langsung masuk mode exec |
+
+> [!WARNING]
+> Pada soal terdapat aturan bahwa HSRP VLAN 10 dikonfigurasi di R3 dan R2 dengan R3 Active. Bila \`Gi0/1\` R3 gagal, R2 harus Active. Pastikan hal ini dibuktikan dengan menonaktifkan interface, bukan hanya dibaca dari konfigurasi.
+
+## Contoh Praktis
+
+Topologi soal terdiri atas empat router tepi, satu router ISP, tiga switch, dan beberapa host.
+
+\`\`\`topology
+title: Topologi Modul A Provinsi 2024
+subtitle: R3 dan R2 sebagai gateway HQ, R1 dan R4 sebagai cabang, ISP di tengah
+zone "HQ" 3,0 5,2
+node remote [laptop] "Remote" ip: 210.103.7.1/24 @ 0,0
+node r4 [router] "R4" ip: lo0 4.4.4.4/32 @ 1,0
+node br [laptop] "BR-CLI" ip: DHCP @ 0,2
+node r1 [router] "R1" ip: 172.16.10.254/24 @ 1,2
+node isp [router] "ISP" ip: lo0 8.8.8.8/32 @ 2,1
+node r3 [router] "R3" ip: lo0 3.3.3.3/32 @ 3,0
+node r2 [router] "R2" ip: lo0 2.2.2.2/32 @ 3,2
+node sw1 [switch] "SW1" @ 4,0
+node sw2 [switch] "SW2" @ 4,2
+node sw3 [switch] "SW3" @ 5,1
+node cli [pc] "HQ-CLI" ip: DHCP @ 6,0
+node srv [server] "HQ-SRV" ip: 192.168.10.1/24 @ 6,2
+link remote -- r4 "Gi0/1"
+link br -- r1 "Gi0/1"
+link r4 -- isp "Gi0/0 â†” Gi0/1"
+link r1 -- isp "Gi0/0 â†” Gi0/0"
+link isp -- r3 "Se0/0/0 â†” Se0/0/0"
+link isp -- r2 "Se0/0/1 â†” Se0/0/1"
+link r3 -- r2 "Se0/0/1 â†” Se0/0/0"
+link r3 -- sw1 "Gi0/1 â†” Fa0/4"
+link r2 -- sw2 "Gi0/1 â†” Fa0/4"
+link sw1 == sw2 "Po1 Â· LACP Â· Fa0/23-24"
+link sw1 -- sw3 "Fa0/22 Â· Trunk"
+link sw2 -- sw3 "Fa0/21 Â· Trunk"
+link sw3 -- cli "Fa0/2 Â· VLAN 20"
+link sw3 -- srv "Fa0/1 Â· VLAN 10"
+note: Alamat lengkap setiap interface mengikuti tabel pada dokumen soal.
+\`\`\`
+
+### Urutan pengerjaan yang disarankan
+
+| Tahap | Pekerjaan | Verifikasi |
+|---|---|---|
+| 1 | Hostname, domain, enable secret, user \`admin\` di semua perangkat | \`show running-config \\| include hostname\\|domain\\|enable\\|username\` |
+| 2 | Alamat IPv4/IPv6, serial \`clock rate\`, dan loopback | \`show ip interface brief\` |
+| 3 | EtherChannel LACP SW1-SW2, trunk antar switch | \`show etherchannel summary\`, \`show interfaces trunk\` |
+| 4 | VTPv2 dan VLAN (nama) dari SW3, penempatan port | \`show vtp status\`, \`show vlan brief\` |
+| 5 | STP root per VLAN, PortFast dan BPDU Guard di SW3 | \`show spanning-tree vlan 10\`, \`vlan 20\` |
+| 6 | Subinterface router HQ, lalu HSRP v1 dan v2 | \`show standby brief\` |
+| 7 | OSPF process 5 dan passive interface | \`show ip ospf neighbor\`, \`show ip route\` |
+| 8 | DHCP R3 dan R1 | Klien memperoleh alamat dan gateway VIP |
+| 9 | PAT \`INTERNET-ACCESS\` di R3, R2, R1 | \`show ip nat translations\` |
+| 10 | SSH v2 di ISP dan uji login | \`show ip ssh\`, login \`admin\` |
+| 11 | Simpan konfigurasi, uji failover, dan uji akhir | Matriks uji di bawah |
+
+## Perintah dan Konfigurasi
+
+### 1. Fragmen L2 yang paling sering salah
+
+\`SW1\` (inisiator LACP):
+
+\`\`\`text
+configure terminal
+interface range FastEthernet0/23 - 24
+ switchport mode trunk
+ channel-group 1 mode active
+ exit
+interface Port-channel1
+ switchport mode trunk
+ end
+\`\`\`
+
+\`SW2\` (pendengar):
+
+\`\`\`text
+configure terminal
+interface range FastEthernet0/23 - 24
+ switchport mode trunk
+ channel-group 1 mode passive
+ exit
+interface Port-channel1
+ switchport mode trunk
+ end
+\`\`\`
+
+STP root silang pada \`SW1\` dan \`SW2\`:
+
+\`\`\`text
+! SW1
+spanning-tree vlan 10 root primary
+spanning-tree vlan 20 root secondary
+
+! SW2
+spanning-tree vlan 20 root primary
+spanning-tree vlan 10 root secondary
+\`\`\`
+
+Perlindungan port PC pada \`SW3\`:
+
+\`\`\`text
+interface range FastEthernet0/1 - 2
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+\`\`\`
+
+### 2. Fragmen L3 dan layanan
+
+OSPF memakai process ID \`5\`, loopback diumumkan, dan interface menuju ISP dibuat pasif:
+
+\`\`\`text
+router ospf 5
+ network 3.3.3.3 0.0.0.0 area 0
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ passive-interface Serial0/0/0
+\`\`\`
+
+DHCP pada \`R3\` untuk VLAN 20:
+
+\`\`\`text
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+ip dhcp pool VLAN20
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.254
+\`\`\`
+
+Sesuaikan seluruh fragmen dengan tabel alamat pada dokumen soal. Detail HSRP, PAT, VTP, SSH, dan link serial mengikuti materi masing-masing.
+
+### 3. Matriks uji akhir
+
+| Dari | Ke | Hasil yang benar |
+|---|---|---|
+| HQ-SRV | VIP \`192.168.10.254\` | Berhasil |
+| HQ-CLI | Alamat DHCP dan VIP \`192.168.20.254\` | Berhasil |
+| HQ-SRV dan HQ-CLI | \`8.8.8.8\` | Berhasil lewat PAT |
+| BR-CLI | \`8.8.8.8\` | Berhasil lewat PAT di R1 |
+| Remote | ISP | Berhasil |
+| Klien | ISP lewat SSH sebagai \`admin\` | Prompt \`#\` |
+| R3 \`Gi0/1\` dimatikan | HQ-CLI ke \`8.8.8.8\` | Tetap berhasil lewat R2 |
+| Salah satu kabel EtherChannel dicabut | Antar VLAN | Tetap berjalan |
+
+## Output yang Diharapkan
+
+\`\`\`text
+SW1#show etherchannel summary
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------
+1      Po1(SU)         LACP      Fa0/23(P)   Fa0/24(P)
+\`\`\`
+
+\`\`\`text
+R3#show standby brief
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1.10    104  110 P Active  local           192.168.10.252  192.168.10.254
+Gi0/1.20    20   110 P Active  local           192.168.20.252  192.168.20.254
+\`\`\`
+
+Seluruh baris pada matriks uji sesuai hasil yang benar.
+
+## Kesalahan Umum
+
+- **Memakai OSPF process ID bawaan:** Soal meminta \`5\` secara eksplisit.
+- **Kedua sisi LACP memakai \`active\`:** Peran inisiator dan pendengar tidak sesuai soal.
+- **Nama VLAN tidak sesuai:** \`HQ10\` dan \`HQ20\` ikut dinilai.
+- **VLAN dibuat di switch client VTP:** Perintah ditolak. Buat VLAN dari server.
+- **Versi HSRP tertukar antar VLAN:** Grup tidak terbentuk dengan lawannya.
+- **Passive interface terlewat:** OSPF mengirim hello ke arah ISP.
+- **ACL PAT salah nama:** \`INTERNET-ACCESS\` peka huruf besar-kecil.
+- **Hanya satu router yang di-PAT:** Jalur lain tidak bisa keluar saat failover.
+- **Lupa menyimpan konfigurasi:** Seluruh pekerjaan hilang saat perangkat dimuat ulang.
+
+## Troubleshooting
+
+Jika hasil tidak sesuai soal:
+
+1. Telusuri berurutan: interface, trunk, VLAN, HSRP, routing, layanan.
+2. Bandingkan setiap nilai dengan dokumen soal, terutama nama, nomor grup, dan process ID.
+3. Pada kegagalan failover, periksa \`show standby\` serta status interface yang dipantau.
+4. Pada PAT, periksa peran inside dan outside serta counter ACL.
+5. Ubah satu hal pada satu waktu dan uji ulang.
+
+## Latihan Praktik
+
+1. Susun tabel pengalamatan dari dokumen soal dan tandai setiap persyaratan dengan kata *harus* atau *hanya*.
+2. Bangun topologi tanpa melihat materi dan catat waktu setiap tahap.
+3. Lengkapi matriks uji, termasuk uji failover dan pencabutan satu kabel EtherChannel.
+4. Ulangi dengan batas waktu 2 jam sampai seluruh matriks lulus dua kali berturut-turut.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat memetakan setiap butir soal ke materi yang relevan
+- [ ] Saya dapat mengerjakan seluruh topologi sesuai urutan yang disarankan
+- [ ] Saya hafal persyaratan yang sering terlewat
+- [ ] Saya dapat membuktikan failover HSRP dan EtherChannel
 `,"../content/network/troubleshooting-konektivitas-dan-routing.md":`---
 title: Troubleshooting Konektivitas dan Routing Cisco Secara Terstruktur
 month: 2027-04
@@ -10056,6 +11188,217 @@ Jika PC cabang tidak dapat mengakses server pusat:
 - [ ] Saya dapat mengamankan tunnel dengan ISAKMP, transform set, dan IPsec profile
 - [ ] Saya dapat merutekan LAN kedua situs melalui tunnel
 - [ ] Saya dapat membaca status SA dan memperbaiki kegagalan tunnel
+`,"../content/network/vtp-v2-sinkronisasi-vlan.md":`---
+title: VTP Versi 2 untuk Sinkronisasi VLAN Antar Switch
+month: 2027-01
+order: 5
+difficulty: Menengah
+duration: 45 menit
+prerequisites: VLAN, access port, trunking 802.1Q, dan EtherChannel
+summary: Menyinkronkan database VLAN antar switch Cisco dengan VTPv2 (domain, password, mode server/client/transparent, primary server), membuat VLAN bernama dari satu switch, serta memverifikasi dan memperbaiki masalah revision number.
+---
+
+## Tujuan Belajar
+
+Setelah mempelajari sub bab ini, peserta diharapkan mampu:
+
+- Menjelaskan fungsi VTP dan perbedaan mode server, client, dan transparent.
+- Mengonfigurasi VTP versi 2 dengan domain dan password.
+- Menetapkan satu switch sebagai VTP primary server dan membuat VLAN dari switch tersebut.
+- Memverifikasi sinkronisasi dan memahami risiko configuration revision number.
+
+## Prasyarat
+
+- Materi VLAN, Access Port, dan Trunking 802.1Q.
+- Materi STP/RSTP dan EtherChannel (link antar switch sudah berupa trunk).
+
+## Penjelasan Konsep
+
+**VTP (VLAN Trunking Protocol)** adalah protokol milik Cisco yang menyebarkan database VLAN lewat link trunk, sehingga VLAN cukup dibuat di satu switch lalu disalin otomatis ke switch lain dalam domain yang sama.
+
+| Mode | Boleh membuat/ubah VLAN | Menyimpan database | Meneruskan advertisement |
+|---|---|---|---|
+| Server (bawaan) | Ya | Ya | Ya |
+| Client | Tidak | Tidak (ikut server) | Ya |
+| Transparent | Ya (lokal saja) | Ya (lokal) | Ya (hanya meneruskan) |
+| Off | Ya (lokal saja) | Ya | Tidak |
+
+Syarat dua switch bertukar informasi VTP:
+
+1. Link di antaranya berupa **trunk**.
+2. **Nama domain** sama (peka huruf besar-kecil).
+3. **Password** sama (bila dipakai).
+4. Versi VTP kompatibel.
+
+Setiap perubahan VLAN menaikkan **configuration revision number**. Switch dengan revision lebih tinggi menimpa database switch lain dalam domain yang sama.
+
+> [!WARNING]
+> Menyambungkan switch lama dengan revision number tinggi dan domain yang sama dapat menghapus seluruh VLAN di jaringan. Sebelum menyambungkan switch bekas, ubah modenya ke \`transparent\` atau ganti nama domain agar revision kembali 0.
+
+**VTP primary server** adalah switch yang diizinkan mengirim advertisement yang diterima semua perangkat. Pada VTPv2 statusnya ditetapkan lewat perintah privileged EXEC \`vtp primary\`.
+
+VTP versi 2 menambah dukungan Token Ring, konsistensi pemeriksaan, dan meneruskan advertisement meski versi/domain tidak dikenali pada mode transparent. VTP hanya menyebarkan VLAN **normal-range** (1-1005).
+
+## Contoh Praktis
+
+Tiga switch terhubung segitiga. \`SW3\` menjadi VTP primary server dan switch lain menjadi client. Port \`Fa0/1\` dan \`Fa0/2\` pada \`SW3\` diakses oleh server dan client.
+
+\`\`\`topology
+title: Topologi VTP Versi 2
+subtitle: SW3 sebagai primary server, SW1 dan SW2 sebagai client
+zone "VTP Domain wsc2022.id" 0,0 2,1
+node sw1 [switch] "SW1" ip: VTP Client @ 0,0
+node sw2 [switch] "SW2" ip: VTP Client @ 2,0
+node sw3 [switch] "SW3" ip: VTP Primary Server @ 1,1
+node srv [server] "HQ-SRV" ip: VLAN 10 @ 0,2
+node cli [pc] "HQ-CLI" ip: VLAN 20 @ 2,2
+link sw1 == sw2 "EtherChannel Po1 (Trunk)"
+link sw1 -- sw3 "Fa0/22 (Trunk)"
+link sw2 -- sw3 "Fa0/21 (Trunk)"
+link sw3 -- srv "Fa0/1 Â· VLAN 10"
+link sw3 -- cli "Fa0/2 Â· VLAN 20"
+note: Seluruh link antar switch harus trunk agar advertisement VTP dapat lewat.
+\`\`\`
+
+| Parameter | Nilai |
+|---|---|
+| Versi | 2 |
+| Nama domain | \`wsc2022.id\` |
+| Password | \`Skills39\` |
+| Primary server | \`SW3\` |
+| VLAN 10 | \`HQ10\` |
+| VLAN 20 | \`HQ20\` |
+
+## Perintah dan Konfigurasi
+
+### 1. Memastikan semua link antar switch berupa trunk
+
+\`\`\`text
+show interfaces trunk
+\`\`\`
+
+### 2. Konfigurasi pada \`SW3\` (server)
+
+\`\`\`text
+configure terminal
+vtp domain wsc2022.id
+vtp password Skills39
+vtp version 2
+vtp mode server
+end
+\`\`\`
+
+### 3. Konfigurasi pada \`SW1\` dan \`SW2\` (client)
+
+\`\`\`text
+configure terminal
+vtp domain wsc2022.id
+vtp password Skills39
+vtp version 2
+vtp mode client
+end
+\`\`\`
+
+### 4. Menetapkan primary server
+
+Pada \`SW3\` dari mode privileged EXEC (bukan mode konfigurasi):
+
+\`\`\`text
+vtp primary vlan force
+\`\`\`
+
+Konfirmasi bila diminta. Perintah \`vtp primary\` tanpa kata kunci \`vlan\` memakai konteks yang sama; pada Packet Tracer perintah ini mungkin tidak tersedia, dan switch dengan mode \`server\` tetap berfungsi sebagai sumber advertisement.
+
+### 5. Membuat VLAN dari server
+
+Pada \`SW3\` saja:
+
+\`\`\`text
+configure terminal
+vlan 10
+ name HQ10
+vlan 20
+ name HQ20
+ exit
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 20
+ end
+copy running-config startup-config
+\`\`\`
+
+Switch client menerima VLAN beserta namanya, tetapi **penempatan port access tetap dikonfigurasi manual** di masing-masing switch.
+
+### 6. Verifikasi
+
+\`\`\`text
+show vtp status
+show vtp password
+show vlan brief
+show interfaces trunk
+\`\`\`
+
+## Output yang Diharapkan
+
+\`\`\`text
+SW1#show vtp status
+VTP Version capable             : 1 to 3
+VTP version running             : 2
+VTP Domain Name                 : wsc2022.id
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Configuration Revision          : 4
+Number of existing VLANs        : 7
+VTP Operating Mode              : Client
+\`\`\`
+
+\`\`\`text
+SW1#show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+10   HQ10                             active
+20   HQ20                             active
+\`\`\`
+
+VLAN \`HQ10\` dan \`HQ20\` muncul di \`SW1\` dan \`SW2\` tanpa dibuat secara manual, dan nilai *Configuration Revision* sama di semua switch.
+
+## Kesalahan Umum
+
+- **Domain atau password berbeda satu huruf:** VLAN tidak tersinkron tanpa pesan galat.
+- **Link antar switch bukan trunk:** Advertisement VTP tidak lewat.
+- **Mencoba membuat VLAN di switch client:** Perintah ditolak.
+- **Menyambungkan switch bekas dengan revision tinggi:** Database VLAN seluruh jaringan tertimpa.
+- **Versi VTP berbeda:** Switch versi 1 dan versi 2 tidak bertukar dengan benar.
+- **Mengira port access ikut tersinkron:** VTP hanya menyalin VLAN, bukan penempatan port.
+- **Lupa mengatur domain sebelum mode client:** Switch client tidak menerima apa pun karena domain masih kosong.
+
+## Troubleshooting
+
+Jika VLAN tidak muncul di switch client:
+
+1. \`show interfaces trunk\` untuk memastikan link berupa trunk dan VLAN diizinkan.
+2. \`show vtp status\` pada server dan client, lalu bandingkan domain, versi, dan revision.
+3. Samakan password dengan \`vtp password\`, lalu periksa \`show vtp password\`.
+4. Pastikan switch client tidak berada pada mode \`transparent\` atau \`off\`.
+5. Buat atau ubah satu VLAN di server agar revision naik, lalu periksa ulang client.
+
+## Latihan Praktik
+
+1. Konfigurasikan VTPv2 dengan domain \`wsc2022.id\` dan password \`Skills39\`, \`SW3\` sebagai server dan lainnya client.
+2. Buat VLAN 10 (\`HQ10\`) dan VLAN 20 (\`HQ20\`) hanya di \`SW3\`, lalu buktikan muncul di switch lain.
+3. Tempatkan \`Fa0/1\` dan \`Fa0/2\` pada VLAN yang benar dan buktikan lewat \`show vlan brief\`.
+4. Ubah password salah satu client, amati VLAN baru tidak lagi tersinkron, lalu pulihkan.
+5. Ubah mode salah satu switch menjadi transparent dan amati perilaku \`show vtp status\`.
+
+## Checklist Pengetahuan
+
+- [ ] Saya dapat menjelaskan perbedaan mode server, client, dan transparent
+- [ ] Saya dapat mengonfigurasi domain, password, dan versi VTP
+- [ ] Saya dapat membuat VLAN dari server dan melihatnya di client
+- [ ] Saya memahami risiko configuration revision number
 `,"../content/troubleshooting/_modul.md":`---\r
 title: Network Troubleshooting - Packet Tracer\r
 shortTitle: Troubleshooting\r
@@ -10844,7 +12187,7 @@ Selesaikan tugas berikut secara mandiri:
 - [ ] OU \`Staff\` dan minimal dua akun pengguna uji tersedia
 - [ ] \`PC-STAFF01\` berhasil melakukan resolusi DNS internal dan bergabung ke domain
 - [ ] Tabel perbandingan peran Windows Server vs Debian Linux telah dibuat
-`,"../content/labs/lab-14-windows-server-adds-dhcp-gpo.md":'---\ntitle: Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS & SMB)\ntrack: linux\nmonth: 2027-06\norder: 14\ndifficulty: Menengah\nduration: 120 menit\ntools: VMware/VirtualBox, ISO Windows Server 2019/2022, 1 Client Windows 10/11\nsummary: Soal praktik tingkat Provinsi untuk membangun lingkungan Client Server berbasis Windows Server secara menyeluruh dan teruji dari sisi client domain.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun Domain Controller Windows Server beserta layanan infrastruktur inti (DNS, DHCP, GPO, IIS, SMB) sesuai skenario lomba Provinsi.\n- Peserta mampu memverifikasi autentikasi domain, pembagian IP otomatis, kebijakan GPO, dan pembatasan hak akses dari sisi client.\n\n## Alat yang Dibutuhkan\n\n- 1 VM Windows Server (`WIN-DC01`).\n- 1 VM Client Windows 10/11 (`WIN-CLI01`) pada jaringan lokal terisolasi yang sama.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 14 — Windows Server Domain Environment (Provinsi)\nsubtitle: WIN-DC01 melayani AD DS, DNS, DHCP, GPO, IIS, dan SMB bagi client domain\nzone "Segmen Server" 0,1 0,1\nzone "Segmen Client" 2,1 2,1\nnode gw [router] "GW-LAN" ip: 10.10.10.1/24 @ 1,0\nnode dc [winserver] "WIN-DC01" ip: 10.10.10.10/24 @ 0,1\nnode cli [pc] "WIN-CLI01" ip: DHCP Pool @ 2,1\nlink gw -- dc "Gateway"\nlink gw -- cli "Gateway"\nlink dc -. cli "AD/DNS/DHCP/GPO/SMB"\nnote: Nonaktifkan DHCP bawaan hypervisor agar WIN-CLI01 memperoleh alamat IP dari WIN-DC01.\n```\n\n| Perangkat | Alamat IP | Peran |\n|---|---|---|\n| `GW-LAN` | `10.10.10.1/24` | Gateway jaringan lokal |\n| `WIN-DC01` | `10.10.10.10/24` | AD DS, DNS, DHCP, GPO, IIS, SMB |\n| `WIN-CLI01` | Otomatis (DHCP) | Client domain uji |\n\n## Soal Praktik\n\nSelesaikan seluruh kebutuhan berikut secara mandiri pada `WIN-DC01` dan verifikasi dari `WIN-CLI01`:\n\n- Tetapkan hostname `WIN-DC01`, IP statis, gateway, dan DNS lokal sesuai tabel lingkungan.\n- Bangun forest dan domain Active Directory baru bernama `provinsi.local` lengkap dengan zona DNS forward dan reverse lookup untuk subnet `10.10.10.0/24`.\n- Buat dua Organizational Unit (`Staff` dan `IT`), masing-masing memiliki satu grup keamanan (`GG-Staff` dan `GG-IT`) serta minimal dua akun pengguna aktif di tiap OU.\n- Konfigurasikan layanan DHCP terotorisasi untuk membagikan alamat IP pada rentang `10.10.10.100–10.10.10.150/24` beserta option gateway, DNS internal, dan nama domain.\n- Terapkan satu Group Policy Object pada OU `Staff` yang membatasi akses Control Panel bagi user di dalamnya, serta atur kebijakan password domain minimal 10 karakter.\n- Sediakan satu situs web internal di IIS yang dapat diakses melalui nama `intranet.provinsi.local`.\n- Buat satu folder berbagi SMB bernama `DokumenStaff` yang hanya mengizinkan baca/tulis bagi anggota `GG-Staff` dan menolak akses bagi user di luar grup tersebut.\n- Hubungkan `WIN-CLI01` ke jaringan, pastikan memperoleh IP dari DHCP `WIN-DC01`, lalu gabungkan ke dalam domain `provinsi.local`.\n\n## Hasil yang Diharapkan\n\n- `WIN-CLI01` mendapatkan IP, gateway, dan DNS otomatis dari `WIN-DC01`.\n- Resolusi DNS forward dan reverse untuk `WIN-DC01.provinsi.local` dan `intranet.provinsi.local` berhasil dari client.\n- Login akun anggota `GG-Staff` di `WIN-CLI01` berhasil, kebijakan pembatasan Control Panel aktif, situs `http://intranet.provinsi.local` terbuka, dan folder `\\\\WIN-DC01\\DokumenStaff` dapat dibaca/ditulis.\n- Login akun anggota `GG-IT` (di luar `GG-Staff`) tidak dapat membuka atau menulis pada folder `DokumenStaff`.\n\n## Kriteria Penilaian\n\n- [ ] Hostname, IP statis, AD DS, serta DNS forward/reverse `provinsi.local` aktif\n- [ ] Struktur OU (`Staff`, `IT`), grup keamanan, dan akun pengguna uji lengkap\n- [ ] DHCP Server terotorisasi dan berhasil memberikan lease ke `WIN-CLI01`\n- [ ] GPO pembatasan Control Panel aktif pada user di OU `Staff`\n- [ ] Situs IIS `intranet.provinsi.local` dapat diakses dari client melalui nama domain\n- [ ] Hak akses SMB + NTFS pada `DokumenStaff` sesuai aturan grup\n- [ ] `WIN-CLI01` berhasil bergabung ke domain dan terverifikasi dengan akun non-Administrator\n',"../content/labs/lab-15-otomasi-ansible-linux-dan-windows.md":'---\ntitle: Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)\ntrack: devops\nmonth: 2027-07\norder: 15\ndifficulty: Lanjutan\nduration: 150 menit\ntools: VM Bastion (Debian 12, Ansible, Python 3, Jinja2), LIN1 & LIN2 (Debian 12), WIN (Windows Server 2022)\nsummary: Proyek simulasi Modul B Infrastructure Programmable & Automation tingkat Provinsi untuk mengotomatiskan hostname, DNS, Web Server, impor user CSV, dan hardening layanan menggunakan Ansible secara idempoten.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun otomasi Infrastructure as Code (IaC) lintas sistem operasi (Debian Linux dan Windows Server) dari satu Control Node (`BASTION`).\n- Peserta mampu menerapkan variabel dinamis dari file inventory dan file CSV tanpa hardcode.\n- Peserta mampu menghasilkan playbook yang lulus uji **idempotensi** (`ok` atau `skipped` pada eksekusi kedua).\n\n## Alat yang Dibutuhkan\n\n- `BASTION` (`10.0.10.1/24`, Debian 12 GUI dengan Ansible, Python 3, Jinja2).\n- `LIN1` (`10.0.10.11/24`, Debian 12 CLI) dan `LIN2` (`10.0.10.12/24`, Debian 12 CLI).\n- `WIN` (`10.0.10.20/24`, Windows Server 2022 dengan WinRM aktif).\n- File bawaan di `/home/user/workfolder/`: `hosts` (tidak boleh diubah) dan `users.csv`.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 15 — Topologi Modul B Infrastructure Programmable & Automation\nsubtitle: Jaringan manajemen 10.0.10.0/24 dikelola sepenuhnya dari BASTION\nzone "Linux Group (SSH)" 0,1 1,1\nzone "Windows Group (WinRM)" 2,1 2,1\nnode bastion [linux] "BASTION" ip: 10.0.10.1/24 @ 1,0\nnode lin1 [linux] "LIN1" ip: 10.0.10.11/24 @ 0,1\nnode lin2 [linux] "LIN2" ip: 10.0.10.12/24 @ 1,1\nnode win [winserver] "WIN" ip: 10.0.10.20/24 @ 2,1\nlink bastion -. lin1 "SSH :22"\nlink bastion -. lin2 "SSH :22"\nlink bastion -. win "WinRM :5985"\nnote: File hosts asli tidak boleh diubah; variabel hostname, webport, dan webcolor dapat berubah saat penilaian.\n```\n\n| ID | IP | Sistem Operasi | Peran |\n|---|---|---|---|\n| `BASTION` | `10.0.10.1/24` | Debian 12 (GUI) | Control Node Ansible (Python 3, Jinja2) |\n| `LIN1` | `10.0.10.11/24` | Debian 12 (CLI) | Managed Node (Linux / DNS / Web) |\n| `LIN2` | `10.0.10.12/24` | Debian 12 (CLI) | Managed Node (Linux / Web) |\n| `WIN` | `10.0.10.20/24` | Windows Server 2022 | Managed Node (Windows / DNS / IIS) |\n\n## Soal Praktik\n\nSeluruh playbook harus dieksekusi dari direktori `/home/user/workfolder` menggunakan pola `ansible-playbook -i hosts <folder>/<nama-playbook>.yml`. File `/home/user/workfolder/hosts` **tidak boleh diubah**. Saat dijalankan untuk kedua kalinya, seluruh task wajib berstatus **`ok`** atau **`skipped`**.\n\n**Bagian 1 — Otomasi Host Linux (`/home/user/workfolder/linux/`):**\n\n- `1-hostname.yml`: Atur hostname setiap host Linux berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-dns-server.yml`: Pasang layanan DNS (BIND9) pada seluruh host di grup `dns`, buat zona `linux.com` dengan record `A` untuk `linux.com` ke `10.0.10.11`, serta pastikan setiap host pada grup `linux` memiliki record `A` untuk `<hostname>.linux.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `linux` menjadi `10.0.10.11` dan `10.0.10.20`.\n- `4-web-server.yml`: Pasang layanan web (Nginx) pada seluruh host di grup `web` yang melayani situs `<hostname>.linux.com` pada port sesuai variabel `webport`, dengan teks **`Hello from <hostname> !`** berwarna sesuai variabel `webcolor`.\n- `5-users.yml`: Impor seluruh akun pengguna dari `/home/user/workfolder/users.csv` ke semua host Linux, dan pastikan password akun **tidak berubah** apabila user dengan username dan UID yang sama sudah ada.\n\n**Bagian 2 — Otomasi Host Windows (`/home/user/workfolder/windows/`):**\n\n- `1-hostname.yml`: Atur hostname seluruh host Windows berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-sec-log.yml`: Hentikan dan nonaktifkan layanan Remote Desktop pada seluruh host Windows.\n- `3-dns-server.yml`: Pasang peran DNS Server pada `WIN`, buat primary zone `windows.com` dengan record `A` untuk `windows.com` (`10.0.10.20`), `www.windows.com` (`10.0.10.20`), dan `<hostname>.windows.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `windows` menjadi `10.0.10.20` dan `10.0.10.11`.\n- `4-web-server.yml`: Pasang fitur IIS Web Server pada grup `windows` dan sajikan situs HTTP khusus untuk `www.windows.com` yang menampilkan teks **`Hello from <hostname> !`**.\n\n## Hasil yang Diharapkan\n\n- Seluruh playbook Linux (`1`–`5`) dan Windows (`1`–`4`) berhasil dieksekusi dari `/home/user/workfolder` tanpa error.\n- Perubahan nilai variabel `hostname`, `webport`, atau `webcolor` di inventory langsung tercermin pada konfigurasi dan konten saat playbook dijalankan ulang.\n- Seluruh layanan DNS, Nginx, IIS, penonaktifan RDP, dan impor user CSV berfungsi sesuai spesifikasi.\n- Password akun lama yang username & UID-nya sama tidak berubah ketika `5-users.yml` dijalankan ulang.\n- Eksekusi kedua kali seluruh playbook hanya menampilkan status `ok` atau `skipped` (`changed=0`, `failed=0`).\n\n## Kriteria Penilaian\n\n- [ ] Struktur direktori `/home/user/workfolder/linux/` dan `/home/user/workfolder/windows/` sesuai spesifikasi dan file `hosts` asli tidak diubah\n- [ ] Hostname Linux dan Windows mengikuti variabel `hostname` dari inventory\n- [ ] DNS server Linux (`linux.com`) dan Windows (`windows.com`) memuat seluruh record `A` wajib secara dinamis\n- [ ] Konfigurasi DNS client pada grup `linux` dan `windows` sesuai urutan nameserver soal\n- [ ] Situs web Nginx pada grup `web` menggunakan port (`webport`), warna (`webcolor`), dan pesan yang tepat\n- [ ] Impor user dari `users.csv` berhasil tanpa menimpa password user lama dengan username & UID sama\n- [ ] Layanan Remote Desktop pada `WIN` dalam kondisi berhenti dan disabled\n- [ ] Situs IIS `www.windows.com` merespons HTTP dengan konten `Hello from <hostname> !`\n- [ ] Eksekusi kedua kali seluruh playbook menghasilkan status idempoten (`changed=0`, `failed=0`)\n'}),h=e=>e.replace(/^\uFEFF/,``).replace(/\r\n/g,`
+`,"../content/labs/lab-14-windows-server-adds-dhcp-gpo.md":'---\ntitle: Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS & SMB)\ntrack: linux\nmonth: 2027-06\norder: 14\ndifficulty: Menengah\nduration: 120 menit\ntools: VMware/VirtualBox, ISO Windows Server 2019/2022, 1 Client Windows 10/11\nsummary: Soal praktik tingkat Provinsi untuk membangun lingkungan Client Server berbasis Windows Server secara menyeluruh dan teruji dari sisi client domain.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun Domain Controller Windows Server beserta layanan infrastruktur inti (DNS, DHCP, GPO, IIS, SMB) sesuai skenario lomba Provinsi.\n- Peserta mampu memverifikasi autentikasi domain, pembagian IP otomatis, kebijakan GPO, dan pembatasan hak akses dari sisi client.\n\n## Alat yang Dibutuhkan\n\n- 1 VM Windows Server (`WIN-DC01`).\n- 1 VM Client Windows 10/11 (`WIN-CLI01`) pada jaringan lokal terisolasi yang sama.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 14 — Windows Server Domain Environment (Provinsi)\nsubtitle: WIN-DC01 melayani AD DS, DNS, DHCP, GPO, IIS, dan SMB bagi client domain\nzone "Segmen Server" 0,1 0,1\nzone "Segmen Client" 2,1 2,1\nnode gw [router] "GW-LAN" ip: 10.10.10.1/24 @ 1,0\nnode dc [winserver] "WIN-DC01" ip: 10.10.10.10/24 @ 0,1\nnode cli [pc] "WIN-CLI01" ip: DHCP Pool @ 2,1\nlink gw -- dc "Gateway"\nlink gw -- cli "Gateway"\nlink dc -. cli "AD/DNS/DHCP/GPO/SMB"\nnote: Nonaktifkan DHCP bawaan hypervisor agar WIN-CLI01 memperoleh alamat IP dari WIN-DC01.\n```\n\n| Perangkat | Alamat IP | Peran |\n|---|---|---|\n| `GW-LAN` | `10.10.10.1/24` | Gateway jaringan lokal |\n| `WIN-DC01` | `10.10.10.10/24` | AD DS, DNS, DHCP, GPO, IIS, SMB |\n| `WIN-CLI01` | Otomatis (DHCP) | Client domain uji |\n\n## Soal Praktik\n\nSelesaikan seluruh kebutuhan berikut secara mandiri pada `WIN-DC01` dan verifikasi dari `WIN-CLI01`:\n\n- Tetapkan hostname `WIN-DC01`, IP statis, gateway, dan DNS lokal sesuai tabel lingkungan.\n- Bangun forest dan domain Active Directory baru bernama `provinsi.local` lengkap dengan zona DNS forward dan reverse lookup untuk subnet `10.10.10.0/24`.\n- Buat dua Organizational Unit (`Staff` dan `IT`), masing-masing memiliki satu grup keamanan (`GG-Staff` dan `GG-IT`) serta minimal dua akun pengguna aktif di tiap OU.\n- Konfigurasikan layanan DHCP terotorisasi untuk membagikan alamat IP pada rentang `10.10.10.100–10.10.10.150/24` beserta option gateway, DNS internal, dan nama domain.\n- Terapkan satu Group Policy Object pada OU `Staff` yang membatasi akses Control Panel bagi user di dalamnya, serta atur kebijakan password domain minimal 10 karakter.\n- Sediakan satu situs web internal di IIS yang dapat diakses melalui nama `intranet.provinsi.local`.\n- Buat satu folder berbagi SMB bernama `DokumenStaff` yang hanya mengizinkan baca/tulis bagi anggota `GG-Staff` dan menolak akses bagi user di luar grup tersebut.\n- Hubungkan `WIN-CLI01` ke jaringan, pastikan memperoleh IP dari DHCP `WIN-DC01`, lalu gabungkan ke dalam domain `provinsi.local`.\n\n## Hasil yang Diharapkan\n\n- `WIN-CLI01` mendapatkan IP, gateway, dan DNS otomatis dari `WIN-DC01`.\n- Resolusi DNS forward dan reverse untuk `WIN-DC01.provinsi.local` dan `intranet.provinsi.local` berhasil dari client.\n- Login akun anggota `GG-Staff` di `WIN-CLI01` berhasil, kebijakan pembatasan Control Panel aktif, situs `http://intranet.provinsi.local` terbuka, dan folder `\\\\WIN-DC01\\DokumenStaff` dapat dibaca/ditulis.\n- Login akun anggota `GG-IT` (di luar `GG-Staff`) tidak dapat membuka atau menulis pada folder `DokumenStaff`.\n\n## Kriteria Penilaian\n\n- [ ] Hostname, IP statis, AD DS, serta DNS forward/reverse `provinsi.local` aktif\n- [ ] Struktur OU (`Staff`, `IT`), grup keamanan, dan akun pengguna uji lengkap\n- [ ] DHCP Server terotorisasi dan berhasil memberikan lease ke `WIN-CLI01`\n- [ ] GPO pembatasan Control Panel aktif pada user di OU `Staff`\n- [ ] Situs IIS `intranet.provinsi.local` dapat diakses dari client melalui nama domain\n- [ ] Hak akses SMB + NTFS pada `DokumenStaff` sesuai aturan grup\n- [ ] `WIN-CLI01` berhasil bergabung ke domain dan terverifikasi dengan akun non-Administrator\n',"../content/labs/lab-15-otomasi-ansible-linux-dan-windows.md":'---\ntitle: Lab 15: Otomasi Infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B Provinsi)\ntrack: devops\nmonth: 2027-07\norder: 15\ndifficulty: Lanjutan\nduration: 150 menit\ntools: VM Bastion (Debian 12, Ansible, Python 3, Jinja2), LIN1 & LIN2 (Debian 12), WIN (Windows Server 2022)\nsummary: Proyek simulasi Modul B Infrastructure Programmable & Automation tingkat Provinsi untuk mengotomatiskan hostname, DNS, Web Server, impor user CSV, dan hardening layanan menggunakan Ansible secara idempoten.\n---\n\n## Tujuan Lab\n\n- Peserta mampu membangun otomasi Infrastructure as Code (IaC) lintas sistem operasi (Debian Linux dan Windows Server) dari satu Control Node (`BASTION`).\n- Peserta mampu menerapkan variabel dinamis dari file inventory dan file CSV tanpa hardcode.\n- Peserta mampu menghasilkan playbook yang lulus uji **idempotensi** (`ok` atau `skipped` pada eksekusi kedua).\n\n## Alat yang Dibutuhkan\n\n- `BASTION` (`10.0.10.1/24`, Debian 12 GUI dengan Ansible, Python 3, Jinja2).\n- `LIN1` (`10.0.10.11/24`, Debian 12 CLI) dan `LIN2` (`10.0.10.12/24`, Debian 12 CLI).\n- `WIN` (`10.0.10.20/24`, Windows Server 2022 dengan WinRM aktif).\n- File bawaan di `/home/user/workfolder/`: `hosts` (tidak boleh diubah) dan `users.csv`.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Lab 15 — Topologi Modul B Infrastructure Programmable & Automation\nsubtitle: Jaringan manajemen 10.0.10.0/24 dikelola sepenuhnya dari BASTION\nzone "Linux Group (SSH)" 0,1 1,1\nzone "Windows Group (WinRM)" 2,1 2,1\nnode bastion [linux] "BASTION" ip: 10.0.10.1/24 @ 1,0\nnode lin1 [linux] "LIN1" ip: 10.0.10.11/24 @ 0,1\nnode lin2 [linux] "LIN2" ip: 10.0.10.12/24 @ 1,1\nnode win [winserver] "WIN" ip: 10.0.10.20/24 @ 2,1\nlink bastion -. lin1 "SSH :22"\nlink bastion -. lin2 "SSH :22"\nlink bastion -. win "WinRM :5985"\nnote: File hosts asli tidak boleh diubah; variabel hostname, webport, dan webcolor dapat berubah saat penilaian.\n```\n\n| ID | IP | Sistem Operasi | Peran |\n|---|---|---|---|\n| `BASTION` | `10.0.10.1/24` | Debian 12 (GUI) | Control Node Ansible (Python 3, Jinja2) |\n| `LIN1` | `10.0.10.11/24` | Debian 12 (CLI) | Managed Node (Linux / DNS / Web) |\n| `LIN2` | `10.0.10.12/24` | Debian 12 (CLI) | Managed Node (Linux / Web) |\n| `WIN` | `10.0.10.20/24` | Windows Server 2022 | Managed Node (Windows / DNS / IIS) |\n\n## Soal Praktik\n\nSeluruh playbook harus dieksekusi dari direktori `/home/user/workfolder` menggunakan pola `ansible-playbook -i hosts <folder>/<nama-playbook>.yml`. File `/home/user/workfolder/hosts` **tidak boleh diubah**. Saat dijalankan untuk kedua kalinya, seluruh task wajib berstatus **`ok`** atau **`skipped`**.\n\n**Bagian 1 — Otomasi Host Linux (`/home/user/workfolder/linux/`):**\n\n- `1-hostname.yml`: Atur hostname setiap host Linux berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-dns-server.yml`: Pasang layanan DNS (BIND9) pada seluruh host di grup `dns`, buat zona `linux.com` dengan record `A` untuk `linux.com` ke `10.0.10.11`, serta pastikan setiap host pada grup `linux` memiliki record `A` untuk `<hostname>.linux.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `linux` menjadi `10.0.10.11` dan `10.0.10.20`.\n- `4-web-server.yml`: Pasang layanan web (Nginx) pada seluruh host di grup `web` yang melayani situs `<hostname>.linux.com` pada port sesuai variabel `webport`, dengan teks **`Hello from <hostname> !`** berwarna sesuai variabel `webcolor`.\n- `5-users.yml`: Impor seluruh akun pengguna dari `/home/user/workfolder/users.csv` ke semua host Linux, dan pastikan password akun **tidak berubah** apabila user dengan username dan UID yang sama sudah ada.\n\n**Bagian 2 — Otomasi Host Windows (`/home/user/workfolder/windows/`):**\n\n- `1-hostname.yml`: Atur hostname seluruh host Windows berdasarkan variabel `hostname` pada file inventory `hosts`.\n- `2-sec-log.yml`: Hentikan dan nonaktifkan layanan Remote Desktop pada seluruh host Windows.\n- `3-dns-server.yml`: Pasang peran DNS Server pada `WIN`, buat primary zone `windows.com` dengan record `A` untuk `windows.com` (`10.0.10.20`), `www.windows.com` (`10.0.10.20`), dan `<hostname>.windows.com`.\n- `3-dns-client.yml`: Atur DNS nameserver seluruh host pada grup `windows` menjadi `10.0.10.20` dan `10.0.10.11`.\n- `4-web-server.yml`: Pasang fitur IIS Web Server pada grup `windows` dan sajikan situs HTTP khusus untuk `www.windows.com` yang menampilkan teks **`Hello from <hostname> !`**.\n\n## Hasil yang Diharapkan\n\n- Seluruh playbook Linux (`1`–`5`) dan Windows (`1`–`4`) berhasil dieksekusi dari `/home/user/workfolder` tanpa error.\n- Perubahan nilai variabel `hostname`, `webport`, atau `webcolor` di inventory langsung tercermin pada konfigurasi dan konten saat playbook dijalankan ulang.\n- Seluruh layanan DNS, Nginx, IIS, penonaktifan RDP, dan impor user CSV berfungsi sesuai spesifikasi.\n- Password akun lama yang username & UID-nya sama tidak berubah ketika `5-users.yml` dijalankan ulang.\n- Eksekusi kedua kali seluruh playbook hanya menampilkan status `ok` atau `skipped` (`changed=0`, `failed=0`).\n\n## Kriteria Penilaian\n\n- [ ] Struktur direktori `/home/user/workfolder/linux/` dan `/home/user/workfolder/windows/` sesuai spesifikasi dan file `hosts` asli tidak diubah\n- [ ] Hostname Linux dan Windows mengikuti variabel `hostname` dari inventory\n- [ ] DNS server Linux (`linux.com`) dan Windows (`windows.com`) memuat seluruh record `A` wajib secara dinamis\n- [ ] Konfigurasi DNS client pada grup `linux` dan `windows` sesuai urutan nameserver soal\n- [ ] Situs web Nginx pada grup `web` menggunakan port (`webport`), warna (`webcolor`), dan pesan yang tepat\n- [ ] Impor user dari `users.csv` berhasil tanpa menimpa password user lama dengan username & UID sama\n- [ ] Layanan Remote Desktop pada `WIN` dalam kondisi berhenti dan disabled\n- [ ] Situs IIS `www.windows.com` merespons HTTP dengan konten `Hello from <hostname> !`\n- [ ] Eksekusi kedua kali seluruh playbook menghasilkan status idempoten (`changed=0`, `failed=0`)\n',"../content/labs/lab-16-simulasi-modul-a-provinsi-2024.md":'---\ntitle: Lab 16: Simulasi Modul A Provinsi 2024 (Network Systems - Cisco Packet Tracer)\ntrack: network\nmonth: 2027-06\norder: 16\ndifficulty: Lanjutan\nduration: 180 menit\ntools: Cisco Packet Tracer, 4 Router (R1-R4), 1 Router ISP, 3 Switch (SW1-SW3), HQ-SRV, HQ-CLI, BR-CLI, Remote\nsummary: Simulasi soal Modul A LKS Provinsi 2024 yang mencakup konfigurasi dasar, Layer 2 (EtherChannel, VTPv2, VLAN, STP), Layer 3 (IPv4/IPv6, OSPF, HSRP), serta layanan DHCP, PAT, dan SSH.\n---\n\n## Tujuan Lab\n\n- Peserta mampu mengerjakan proyek jaringan lengkap pada Cisco Packet Tracer dari dokumen requirement tanpa panduan langkah.\n- Peserta mampu membuktikan seluruh persyaratan dengan perintah verifikasi dan uji failover.\n\n## Alat yang Dibutuhkan\n\n- Cisco Packet Tracer dengan perangkat: 4 router (`R1`-`R4`), 1 router `ISP`, 3 switch (`SW1`-`SW3`), `HQ-SRV`, `HQ-CLI`, `BR-CLI`, `Remote`.\n- Kabel serial dan Ethernet sesuai topologi.\n\n## Topologi dan Lingkungan\n\n```topology\ntitle: Topologi Lab 16 (Modul A Provinsi 2024)\nsubtitle: HQ dengan R3 dan R2, cabang R1 dan R4, ISP di tengah\nzone "HQ" 3,0 5,2\nnode remote [laptop] "Remote" ip: 210.103.7.1/24 @ 0,0\nnode r4 [router] "R4" ip: lo0 4.4.4.4/32 @ 1,0\nnode br [laptop] "BR-CLI" ip: DHCP @ 0,2\nnode r1 [router] "R1" ip: 172.16.10.254/24 @ 1,2\nnode isp [router] "ISP" ip: lo0 8.8.8.8/32 @ 2,1\nnode r3 [router] "R3" ip: lo0 3.3.3.3/32 @ 3,0\nnode r2 [router] "R2" ip: lo0 2.2.2.2/32 @ 3,2\nnode sw1 [switch] "SW1" @ 4,0\nnode sw2 [switch] "SW2" @ 4,2\nnode sw3 [switch] "SW3" @ 5,1\nnode cli [pc] "HQ-CLI" ip: DHCP @ 6,0\nnode srv [server] "HQ-SRV" ip: 192.168.10.1/24 @ 6,2\nlink remote -- r4 "Gi0/1"\nlink br -- r1 "Gi0/1"\nlink r4 -- isp "Gi0/0 â†” Gi0/1"\nlink r1 -- isp "Gi0/0 â†” Gi0/0"\nlink isp -- r3 "Se0/0/0"\nlink isp -- r2 "Se0/0/1"\nlink r3 -- r2 "Se0/0/1 â†” Se0/0/0"\nlink r3 -- sw1 "Gi0/1 â†” Fa0/4"\nlink r2 -- sw2 "Gi0/1 â†” Fa0/4"\nlink sw1 == sw2 "Fa0/23-24"\nlink sw1 -- sw3 "Fa0/22"\nlink sw2 -- sw3 "Fa0/21"\nlink sw3 -- cli "Fa0/2"\nlink sw3 -- srv "Fa0/1"\n```\n\nTabel alamat:\n\n| Perangkat | Interface | Alamat |\n|---|---|---|\n| `HQ-SRV` | Fe0 | `192.168.10.1/24`, `2001:1010::1/64` |\n| `HQ-CLI`, `BR-CLI` | Ethernet0 | DHCP |\n| `SW1` | Vlan10 / Vlan20 | `192.168.10.10/24`, `2001:1010::10/64` / `192.168.20.10/24` |\n| `SW2` | Vlan10 / Vlan20 | `192.168.10.20/24`, `2001:1010::20/64` / `192.168.20.20/24` |\n| `SW3` | Vlan10 / Vlan20 | `192.168.10.30/24`, `2001:1010::30/64` / `192.168.20.30/24` |\n| `R3` | Gi0/1.10 / Gi0/1.20 | `192.168.10.253/24`, `2001:1010::253/64` / `192.168.20.253/24` |\n| `R3` | Se0/0/0, Se0/0/1, Lo0 | `210.103.5.1/30`, `210.103.6.2/30`, `3.3.3.3/32` |\n| `R2` | Gi0/1.10 / Gi0/1.20 | `192.168.10.252/24`, `2001:1010::252/64` / `192.168.20.252/24` |\n| `R2` | Se0/0/1, Se0/0/0, Lo0 | `210.103.5.5/30`, `210.103.6.1/30`, `2.2.2.2/32` |\n| `R1` | Gi0/0, Gi0/1, Lo0 | `210.103.5.13/30`, `172.16.10.254/24`, `1.1.1.1/32` |\n| `ISP` | Se0/0/0, Se0/0/1, Gi0/1, Gi0/2, Gi0/0, Lo0 | `210.103.5.2/30`, `210.103.5.6/30`, `210.103.5.10/30`, `210.103.5.254/25`, `210.103.5.14/30`, `8.8.8.8/32` |\n| `R4` | Gi0/0, Gi0/1, Lo0 | `210.103.5.9/30`, `210.103.7.254/24`, `4.4.4.4/32` |\n| `Remote` | Ethernet0 | `210.103.7.1/24` |\n\nKetentuan umum: gunakan pengaturan bawaan bila detail tidak diberikan, dan gunakan `Skills39` sebagai password bawaan.\n\n## Soal Praktik\n\nKerjakan seluruh konfigurasi secara mandiri. Peserta menentukan urutan pengerjaan.\n\n**Basic**\n\n- Atur hostname seluruh perangkat sesuai topologi dan domain name `lksn2022.id`.\n- Atur enable secret `Skills39` pada seluruh perangkat.\n- Buat user `admin` dengan password `Skills39` pada seluruh perangkat. Password hanya boleh tersimpan sebagai hash dan user memiliki hak akses maksimum.\n\n**Layer 2**\n\n- Bangun EtherChannel antara `SW1` dan `SW2` dengan grup `1` memakai LACP. `SW1` yang memulai negosiasi, `SW2` hanya mendengarkan.\n- Jadikan seluruh link antar switch, termasuk EtherChannel, sebagai trunk.\n- Sinkronkan VLAN dengan VTP versi 2, domain `wsc2022.id`, password `Skills39`, dengan `SW3` sebagai primary server.\n- Buat VLAN 10 (`HQ10`) dan VLAN 20 (`HQ20`) pada seluruh switch. `Fa0/1` `SW3` berada di VLAN 10 dan `Fa0/2` `SW3` di VLAN 20.\n- Atur STP: `SW1` root VLAN 10 dengan `SW2` sebagai cadangan, dan `SW2` root VLAN 20 dengan `SW1` sebagai cadangan.\n- Port `SW3` yang terhubung ke PC harus langsung forwarding dan ditutup bila menerima BPDU.\n\n**Layer 3**\n\n- Konfigurasikan alamat IPv4 dan IPv6 seluruh interface sesuai tabel.\n- Aktifkan OSPF dengan process ID `5`, dan atur interface menuju ISP sebagai pasif.\n- HSRP VLAN 10 pada `R3` dan `R2`: `R3` Active, `R2` mengambil alih bila `Gi0/1` `R3` gagal, grup `104`, VIP `192.168.10.254`, preempt aktif, dan `HQ-SRV` memakai VIP sebagai gateway.\n- HSRP VLAN 20 pada `R3` dan `R2`: `R3` Active, `R2` mengambil alih bila `Gi0/1` `R3` gagal, versi 2, grup `20`, VIP `192.168.20.254`, preempt aktif, dan `HQ-CLI` memakai VIP sebagai gateway.\n\n**Layanan**\n\n- DHCP server pada `R3` untuk VLAN 20 dengan alamat `192.168.20.1`-`.10` dikecualikan dan gateway `192.168.20.254`.\n- DHCP server pada `R1` dengan alamat `172.16.10.1`-`.10` dikecualikan dan gateway `172.16.10.254`.\n- Konfigurasikan PAT pada `R3`, `R2`, dan `R1` memakai ACL bernama `INTERNET-ACCESS`.\n- Aktifkan SSH versi 2 pada `ISP` dengan akun lokal, dan pengguna `admin` langsung berada di mode exec setelah autentikasi.\n- Simpan seluruh konfigurasi dan verifikasi hasilnya, termasuk uji failover.\n\n## Hasil yang Diharapkan\n\n- Seluruh perangkat memiliki hostname, domain, enable secret, dan user `admin` ter-hash sesuai soal.\n- Bundel LACP antar switch aktif dengan peran inisiator dan pendengar yang benar, dan seluruh link switch berstatus trunk.\n- Seluruh switch memiliki VLAN `HQ10` dan `HQ20` tanpa dibuat manual di semua switch, serta VTP berjalan versi 2.\n- `SW1` menjadi root VLAN 10 dan `SW2` root VLAN 20, dengan cadangan silang.\n- Port PC di `SW3` langsung forwarding dan menjadi `err-disabled` bila menerima BPDU.\n- Tetangga OSPF terbentuk dan seluruh loopback dapat dijangkau.\n- `R3` Active untuk kedua VLAN, dan `R2` menjadi Active saat `Gi0/1` `R3` dimatikan.\n- `HQ-CLI` dan `BR-CLI` memperoleh alamat otomatis, dan keduanya dapat mengakses `8.8.8.8` lewat PAT.\n- Login SSH ke `ISP` sebagai `admin` langsung berada di mode privileged EXEC.\n- Konfigurasi tetap ada setelah perangkat dimuat ulang.\n\n## Kriteria Penilaian\n\n- [ ] Hostname, domain, enable secret, dan user `admin` ter-hash pada seluruh perangkat\n- [ ] EtherChannel LACP dengan peran inisiator dan pendengar sesuai soal, serta trunk antar switch\n- [ ] VTPv2 dengan domain, password, dan primary server sesuai soal, serta nama VLAN benar\n- [ ] STP root dan cadangan silang untuk VLAN 10 dan VLAN 20\n- [ ] Port PC `SW3` dengan fast forwarding dan perlindungan BPDU\n- [ ] Alamat IPv4 dan IPv6 seluruh perangkat sesuai tabel\n- [ ] OSPF process ID `5` dengan interface pasif menuju ISP\n- [ ] HSRP VLAN 10 dan VLAN 20 sesuai versi, grup, VIP, preempt, dan failover\n- [ ] DHCP pada `R3` dan `R1` dengan pengecualian dan gateway yang benar\n- [ ] PAT `INTERNET-ACCESS` pada `R3`, `R2`, dan `R1` berfungsi\n- [ ] SSH versi 2 pada `ISP` dengan akun lokal yang langsung masuk mode exec\n- [ ] Konfigurasi tersimpan dan tetap aktif setelah reload\n'}),h=e=>e.replace(/^\uFEFF/,``).replace(/\r\n/g,`
 `),g=e=>h(e).replace(/<!--[\s\S]*?-->/g,``);function _(e){let t=h(e),n=t.match(/^---\n([\s\S]*?)\n---\n?/);if(!n)return{meta:{},body:t};let r={};for(let e of n[1].split(`
 `)){let t=e.indexOf(`:`);t>0&&(r[e.slice(0,t).trim()]=e.slice(t+1).trim())}return{meta:r,body:t.slice(n[0].length)}}var v=Object.entries(p).map(([e,t])=>{let[n,r]=e.split(`/`).slice(-2);return{module:n,slug:r.replace(/\.(md|txt)$/,``),..._(t)}}),y=[`linux`,`network`,`troubleshooting`,`devops`].map(e=>{let t=v.find(t=>t.module===e&&t.slug===`_modul`),n=(t?.body||``).split(`
 `).filter(e=>e.startsWith(`- `)).map(e=>e.slice(2).trim()),r=v.filter(t=>t.module===e&&!t.slug.startsWith(`_`)).map(t=>({module:e,slug:t.slug,title:t.meta.title||t.slug.replace(/-/g,` `),month:t.meta.month||``,order:Number(t.meta.order)||999,difficulty:t.meta.difficulty||`Pemula`,duration:t.meta.duration||`25 menit`,prerequisites:t.meta.prerequisites||``,summary:t.meta.summary||``,body:t.body})).sort((e,t)=>(e.month||`9999-99`).localeCompare(t.month||`9999-99`)||e.order-t.order||e.title.localeCompare(t.title));return{id:e,title:t?.meta.title||e,shortTitle:t?.meta.shortTitle||t?.meta.title||e,difficulty:t?.meta.difficulty||`Pemula → Menengah`,summary:t?.meta.summary||``,syllabus:n,lessons:r}}),b=Object.entries(m).map(([e,t])=>{let n=e.split(`/`).pop().replace(/\.(md|txt)$/,``),{meta:r,body:i}=_(t);return{slug:n,title:r.title||n.replace(/-/g,` `),track:r.track||`linux`,month:r.month||``,order:Number(r.order)||999,difficulty:r.difficulty||`Pemula`,duration:r.duration||`45 menit`,tools:r.tools||``,summary:r.summary||``,body:i}}).filter(e=>!e.slug.startsWith(`_`)).sort((e,t)=>(e.month||`9999-99`).localeCompare(t.month||`9999-99`)||e.order-t.order||e.title.localeCompare(t.title)),x=[`Januari`,`Februari`,`Maret`,`April`,`Mei`,`Juni`,`Juli`,`Agustus`,`September`,`Oktober`,`November`,`Desember`],S=e=>{if(!e)return`Tanpa jadwal`;let[t,n]=e.split(`-`);return x[Number(n)-1]?`${x[Number(n)-1]} ${t}`:`Tanpa jadwal`},C=g(Object.values(d)[0]||``).split(/^## /m).slice(1).map((e,t)=>{let[n,...r]=e.split(/^### /m),[i,a=``]=n.split(`

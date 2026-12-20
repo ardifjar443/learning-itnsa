@@ -17,3 +17,9 @@ summary: Penguasaan konsep jaringan, pengalamatan IPv4/subnetting, switching (VL
 - NAT/PAT dan Access Control List (ACL)
 - Keamanan jaringan dan redundansi gateway (Port Security, HSRP, VPN)
 - Troubleshooting dan implementasi jaringan terintegrasi
+- Konfigurasi dasar seluruh perangkat (hostname, domain name, enable secret, user ter-hash)
+- VTP versi 2 untuk sinkronisasi VLAN antar switch
+- Link WAN serial point-to-point (DCE/DTE, clock rate, HDLC/PPP) dan interface loopback
+- PAT dengan ACL bernama dan SSH versi 2 pada router ISP
+- HSRP versi 1 dan versi 2 dengan preempt dan interface tracking
+- Studi kasus integrasi Modul A Provinsi 2024 (Cisco Packet Tracer)

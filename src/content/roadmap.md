@@ -18,6 +18,7 @@ Membangun pemahaman dasar sistem operasi Debian Server, CLI Linux, pengalamatan 
 - Pengalamatan IPv4, subnetting, dan VLSM
 - Dasar Cisco IOS: mode CLI, hostname, banner, password, simpan konfigurasi
 - Konfigurasi IP pada interface router dan akses SSH
+- Konfigurasi dasar seluruh perangkat: hostname, domain name, enable secret, dan user admin ter-hash privilege 15
 ### Praktik
 - Lab 01: Setup dasar Debian Server, IP statis, user non-root, dan SSH
 - Lab 02: Perhitungan subnetting /26 dan konfigurasi IP + SSH pada Cisco router
@@ -41,6 +42,7 @@ Menguasai segmentasi jaringan Layer 2 pada switch Cisco serta administrasi prose
 - Inter-VLAN routing menggunakan router-on-a-stick dan SVI
 - Spanning Tree Protocol (STP/RSTP) dan EtherChannel (LACP/PAgP)
 - Keamanan port switch dengan port security
+- VTP versi 2 untuk sinkronisasi VLAN antar switch (domain, password, primary server)
 ### Praktik
 - Konfigurasi jaringan multi-VLAN dengan trunk antar switch dan routing antar VLAN
 - Penambahan disk baru di Debian, pembuatan partisi/LVM, mount otomatis di fstab, dan skrip backup sederhana
@@ -64,6 +66,7 @@ Mengimplementasikan routing dinamis dan statis di sisi jaringan sekaligus memban
 - Dynamic routing OSPF single-area
 - DHCP server di router Cisco dan konfigurasi DHCP relay (ip helper-address)
 - Pengenalan pengalamatan IPv6 dan static routing IPv6
+- Link WAN serial point-to-point (DCE/DTE, clock rate, HDLC/PPP) dan interface loopback
 ### Praktik
 - Membangun topologi multi-router OSPF yang terhubung ke server Debian penyedia DNS, DHCP, dan Web HTTPS
 ### Output
@@ -86,6 +89,8 @@ Menerapkan kontrol akses lalu lintas jaringan, penerjemahan alamat, redundansi g
 - Konfigurasi NAT statis, dinamis, dan PAT (NAT Overload)
 - Redundansi default gateway dengan HSRP
 - Koneksi antar situs menggunakan VPN site-to-site (GRE/IPsec)
+- PAT dengan ACL bernama dan SSH versi 2 pada router ISP
+- HSRP versi 1 dan versi 2 dengan preempt dan interface tracking
 ### Praktik
 - Penerapan aturan ACL & NAT pada router tepi serta firewall nftables + SSH hardening pada server Debian
 ### Output
@@ -142,6 +147,8 @@ Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Foku
 - Windows Server: Active Directory (AD DS), DNS terintegrasi, OU/User/Group, dan Domain Join
 - Windows Server: DHCP Server terotorisasi dan Group Policy Object (GPO)
 - Windows Server: IIS Web Server, SMB Share, dan NTFS Permission
+### Network
+- Studi kasus integrasi Modul A Provinsi 2024 (Cisco Packet Tracer): dasar perangkat, L2, L3, layanan, dan matriks verifikasi
 ### Troubleshooting
 - Dasar alur identifikasi masalah, pengumpulan gejala, dan pemeriksaan berlapis pada sistem serta jaringan.
 ### DevOps
@@ -150,6 +157,7 @@ Memulai persiapan tahap Provinsi setelah target tingkat Kabupaten tercapai. Foku
 - Otomasi Linux dengan Ansible: hostname, BIND9 DNS server (template Jinja2), DNS client, Nginx dinamis, dan impor user dari CSV
 ### Praktik
 - Lab 14: Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS, dan SMB)
+- Lab 16: Simulasi Modul A Provinsi 2024 (EtherChannel LACP, VTPv2, STP, OSPF process 5, HSRP v1/v2, DHCP, PAT, SSH v2)
 - Mengelompokkan gejala pada satu skenario gangguan sederhana menggunakan pendekatan baca-saja.
 - Menggambar alur perubahan kode sampai proses build dan deployment.
 ### Output

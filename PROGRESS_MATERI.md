@@ -18,6 +18,7 @@ Terakhir diperbarui: 19 Desember 2026
 - **20 Des 2026 (Perbaikan Keterbacaan Topologi):** Mesin tata letak `TopologyDiagram.jsx` ditingkatkan agar label penghubung dan garis antar perangkat tidak saling menumpuk atau tertutup kartu node.
 - **20 Des 2026 (Client Server Tingkat Provinsi):** Ditambahkan 5 materi lanjutan (`windows-server-ad-ds-dan-dns`, `windows-server-dhcp-failover-dan-gpo`, `windows-server-iis-smb-dan-ca`, `linux-mail-server-dan-webmail`, `integrasi-hybrid-linux-dan-windows-server`) dan soal `lab-14-windows-server-adds-dhcp-gpo.md` pada bulan `2027-06` dan `2027-07`.
 - **20 Des 2026 (Infra Automation Tingkat Provinsi — Acuan Modul B 2024):** Ditambahkan 5 materi Ansible (`ansible-arsitektur-inventory-dan-idempotensi`, `ansible-otomasi-linux-hostname-dns-dan-client`, `ansible-otomasi-nginx-jinja2-dan-users-csv`, `ansible-otomasi-windows-server-winrm`, `ansible-verifikasi-debugging-dan-best-practice`) dan soal `lab-15-otomasi-ansible-linux-dan-windows.md`.
+- **20 Des 2026 (Penyesuaian Network Systems dengan Modul A Provinsi 2024):** Setelah audit cakupan terhadap soal Modul A, ditambahkan 6 materi Network yang belum ada tanpa menghapus materi lama: `konfigurasi-dasar-seluruh-perangkat` (2026-12), `vtp-v2-sinkronisasi-vlan` (2027-01), `link-wan-serial-dan-loopback` (2027-02), `pat-acl-bernama-dan-ssh-v2-isp` dan `hsrp-v1-v2-dan-interface-tracking` (2027-03), serta `studi-kasus-modul-a-provinsi-2024` (2027-06). Ditambahkan juga `lab-16-simulasi-modul-a-provinsi-2024.md` dan topik baru di `src/content/network/_modul.md`.
 
 ## Materi yang sudah tersedia
 
@@ -50,6 +51,7 @@ Terakhir diperbarui: 19 Desember 2026
 | Lab 13 | Desember 2026 | Linux (Client Server) | Pengenalan topologi & kesiapan dasar Windows Server (AD DS, DNS, join domain) |
 | Lab 14 | Juni 2027 | Linux (Client Server - Provinsi) | Integrasi Windows Server (AD DS, DNS, DHCP, GPO, IIS, SMB & NTFS) |
 | Lab 15 | Juli 2027 | DevOps (Infra Automation - Provinsi) | Otomasi infrastruktur Linux & Windows dengan Ansible (Simulasi Modul B 2024) |
+| Lab 16 | Juni 2027 | Network (Provinsi) | Simulasi Modul A 2024: EtherChannel LACP, VTPv2, STP, OSPF process 5, HSRP v1/v2, DHCP, PAT, SSH v2 |
 
 Semua soal mengikuti format `AGENTS.md`: berisi tugas dan kondisi akhir yang dapat diuji, tanpa langkah atau perintah solusi.
 

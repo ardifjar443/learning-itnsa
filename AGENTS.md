@@ -155,3 +155,191 @@ Pertahankan ID agar status checklist yang tersimpan di browser tidak berubah.
 - Jangan menghapus konten lama atau membuang aset yang masih dirujuk.
 - Setelah mengubah konten atau parser, jalankan `npm run build`.
 - Jika mengubah format parser atau menambah data yang dibaca React, update dokumentasi dan `PROGRESS.md`.
+
+---
+
+# Panduan Pengembangan LMS Dinamis (Prioritas Utama)
+
+## Tujuan Proyek
+
+Mengembangkan website pembelajaran ITNSA yang saat ini berbasis React + Vite + GitHub Pages menjadi LMS dinamis yang dapat digunakan siswa, instruktur/guru, dan admin.
+
+Pengembangan harus dilakukan bertahap dalam tugas-tugas kecil karena agent dapat menggunakan model AI gratis dengan batas token/konteks. Jangan mencoba membangun seluruh LMS dalam satu kali pengerjaan.
+
+## Keputusan Arsitektur yang Sudah Disepakati
+
+- Backend: Laravel.
+- Frontend: React JSX melalui Inertia.js.
+- Database: MySQL.
+- Styling: pertahankan pendekatan dan komponen UI proyek yang sudah ada; gunakan Tailwind jika memang sudah menjadi bagian stack atau setelah audit kebutuhan.
+- Build frontend: Vite + npm.
+- Bahasa frontend: JavaScript JSX, bukan TypeScript/TSX.
+- Package manager: npm, bukan Yarn.
+- Hosting aplikasi LMS: Hostinger shared hosting yang mendukung versi PHP, Composer, ekstensi, dan kebutuhan Laravel yang dipakai.
+- Autentikasi: session-based Laravel authentication.
+- Otorisasi: middleware, policies, dan validasi server-side.
+- Jangan membuat React SPA terpisah dengan REST API sebagai arsitektur default. Gunakan Laravel + Inertia agar frontend dan backend menjadi satu aplikasi.
+- Jangan menambahkan layanan berbayar atau infrastruktur yang membutuhkan biaya tanpa persetujuan pengguna.
+- Jangan mengasumsikan fitur, versi, konfigurasi hosting, atau dependency sudah tersedia sebelum memeriksa repository dan environment.
+
+## Prioritas Produk
+
+### Prioritas sekarang: LMS
+
+Fokus sampai LMS inti berjalan dengan baik:
+1. Audit dan pahami aplikasi statis yang sudah ada.
+2. Rancang struktur aplikasi Laravel + Inertia tanpa merusak konten dan pengalaman belajar yang sudah ada.
+3. Siapkan autentikasi dan role.
+4. Siapkan fondasi multi-kompetisi.
+5. Kelola kelas, keanggotaan, dan siswa.
+6. Kelola materi dan modul.
+7. Kelola tugas/latihan.
+8. Kumpulkan jawaban atau hasil pengerjaan siswa.
+9. Siapkan penilaian instruktur dan/atau penilaian otomatis untuk tipe soal yang memang dapat diperiksa otomatis.
+10. Simpan progress belajar dan tampilkan dashboard siswa serta instruktur.
+11. Siapkan administrasi, keamanan, pengujian, dan deployment.
+
+### Prioritas nanti: Virtual Lab
+
+Virtual Lab BUKAN bagian dari tahap implementasi LMS awal. Jangan mulai memasang GNS3, Docker lab, EVE-NG, atau membuat server praktikum saat ini.
+
+Namun, desain LMS harus menyediakan ruang integrasi di masa depan tanpa mengimplementasikannya sekarang. Rencana jangka panjang:
+- Cisco Lab, kemungkinan menggunakan GNS3/QEMU.
+- Linux Lab, kemungkinan menggunakan container Docker.
+- Keduanya akan dikelola oleh satu Virtual Lab Manager dengan provider yang berbeda.
+- Akses praktikum melalui browser menggunakan gateway yang aman.
+- Hasil evaluasi lab dapat dikirim kembali ke LMS.
+- Lab akan ditempatkan pada server fisik sekolah, terpisah dari hosting LMS.
+- Detail perangkat keras, kapasitas, lisensi image Cisco, jaringan, keamanan, dan biaya harus divalidasi sebelum implementasi.
+
+Untuk saat ini, cukup siapkan konsep integrasi yang longgar, misalnya metadata tipe aktivitas `external_lab` atau kontrak integrasi yang terdokumentasi ketika memang diperlukan. Jangan membuat tabel, API, service, atau UI Virtual Lab terlalu dini tanpa kebutuhan tahap aktif.
+
+## Kebutuhan Fungsional LMS
+
+Sistem direncanakan mendukung:
+
+### Role pengguna
+- `admin`: mengelola konfigurasi, pengguna, kompetisi, dan data global.
+- `instructor`: mengelola kelas yang menjadi tanggung jawabnya, materi/tugas kelas, memeriksa submission, memberi nilai, dan melihat progress siswa.
+- `student`: mengikuti kompetisi/kelas, membaca materi, mengerjakan latihan/tugas, melihat nilai, dan memantau progress sendiri.
+
+Jangan hanya mengandalkan penyembunyian tombol di frontend. Semua akses wajib diverifikasi di backend. Instruktur hanya boleh mengakses kelas dan submission yang menjadi kewenangannya. Siswa hanya boleh mengakses data miliknya dan materi yang memang tersedia untuknya.
+
+### Multi-kompetisi
+LMS harus dirancang agar dapat menampung beberapa bidang kompetisi, bukan hanya ITNSA. ITNSA menjadi kompetisi pertama. Bidang lain yang mungkin ditambahkan kelak antara lain Web Technologies, Cyber Security, Cloud Computing, dan bidang lain.
+
+Hindari menanam nama `ITNSA` secara permanen pada seluruh tabel, model, route, atau logika bisnis. Gunakan entitas/relasi kompetisi dan slug yang fleksibel. Jangan membuat sistem plugin kompleks jika relasi database sederhana sudah mencukupi.
+
+### Konten yang sudah ada
+Konten Markdown dan struktur React yang saat ini ada merupakan aset penting. Jangan menghapus, menulis ulang, atau memindahkan konten secara massal sebelum audit.
+
+Perhatikan sumber kebenaran konten yang tercantum pada bagian awal dokumen ini, termasuk:
+- `src/content/linux/`
+- `src/content/network/`
+- `src/content/troubleshooting/`
+- `src/content/devops/`
+- `src/content/labs/`
+- `src/content/roadmap.md`
+- `src/content/kompetensi.md`
+
+Pertahankan slug, tautan, struktur Markdown, diagram `topology`, aset, dan perilaku LocalStorage lama selama belum ada rencana migrasi yang telah diuji. Buat strategi migrasi konten secara bertahap dan dapat diverifikasi.
+
+## Protokol Kerja Wajib: Satu Tugas Kecil per Eksekusi
+
+Agent wajib mengikuti aturan ini:
+
+1. Baca `AGENTS.md` dan `PROGRESS.md` sebelum melakukan pekerjaan.
+2. Periksa status repository (`git status`, branch, dan perubahan lokal) sebelum mengedit.
+3. Jangan menimpa atau membuang perubahan pengguna yang belum di-commit.
+4. Pilih hanya SATU tugas kecil dari bagian `NEXT TASK` di `PROGRESS.md`.
+5. Jika tugas terlalu besar untuk satu sesi, pecah lagi menjadi sub-tugas yang dapat diselesaikan dan diverifikasi secara mandiri.
+6. Sebelum mengedit, tuliskan secara singkat:
+   - tujuan tugas;
+   - file yang kemungkinan akan diubah;
+   - batasan perubahan;
+   - cara menguji hasilnya.
+7. Implementasikan hanya ruang lingkup tugas tersebut. Jangan mengerjakan tugas berikutnya secara otomatis.
+8. Jangan melakukan refactor besar, rename massal, upgrade dependency, atau perubahan arsitektur di luar tugas aktif.
+9. Setelah implementasi, jalankan pemeriksaan yang relevan, misalnya test, lint, type/build check, atau `npm run build`. Jangan mengklaim test berhasil jika tidak benar-benar dijalankan.
+10. Tinjau `git diff` untuk memastikan tidak ada perubahan tak sengaja.
+11. Perbarui `PROGRESS.md` pada setiap sesi, termasuk ketika pekerjaan gagal atau belum selesai.
+12. Catat keputusan teknis baru, asumsi, masalah, file yang diubah, perintah pengujian, hasil pengujian, dan langkah berikutnya.
+13. Hentikan pekerjaan setelah satu tugas selesai. Jangan melanjutkan ke tugas berikutnya kecuali pengguna memerintahkan.
+14. Jika konteks/token hampir habis, prioritaskan menyimpan keadaan kerja yang akurat ke `PROGRESS.md` daripada memulai pekerjaan baru.
+15. Jika instruksi pengguna bertentangan dengan keputusan lama, ikuti instruksi terbaru setelah menjelaskan dampaknya dan perbarui dokumentasi keputusan.
+
+## Format Pembagian Tugas
+
+Gunakan tugas berukuran kecil, idealnya selesai dalam satu sesi AI. Contoh:
+- Tugas: audit struktur repository dan dependency.
+- Tugas: dokumentasikan arsitektur target.
+- Tugas: siapkan skeleton Laravel tanpa mengubah frontend lama.
+- Tugas: verifikasi koneksi MySQL lokal.
+- Tugas: integrasi Inertia React pada satu halaman uji.
+- Tugas: buat migration tabel users/roles sesuai desain yang disetujui.
+- Tugas: implementasikan login.
+- Tugas: implementasikan satu policy.
+- Tugas: buat satu halaman dashboard untuk satu role.
+- Tugas: migrasikan satu jenis konten Markdown.
+- Tugas: buat satu jenis submission.
+- Tugas: buat satu alur penilaian.
+
+Jangan menggabungkan beberapa contoh tugas di atas menjadi satu pekerjaan besar. Sebelum membuat migration atau mengubah skema database, buat/validasi desain tabel dan relasinya terlebih dahulu.
+
+## Format Pembaruan PROGRESS.md
+
+`PROGRESS.md` adalah catatan kesinambungan proyek lintas sesi, lintas model, dan lintas batas token. File ini wajib menjadi ringkasan operasional yang aktual.
+
+Setiap pembaruan minimal mencakup:
+- tanggal;
+- status proyek saat ini;
+- fase aktif;
+- tugas terakhir dan hasilnya;
+- file yang dibuat/diubah;
+- test/perintah yang dijalankan beserta hasil nyata;
+- keputusan teknis yang sudah disepakati;
+- masalah/risiko yang belum selesai;
+- `NEXT TASK` yang spesifik dan kecil;
+- hal yang tidak boleh dikerjakan dahulu.
+
+Jangan mengandalkan riwayat chat sebagai satu-satunya sumber konteks. Jika informasi tidak diketahui, tulis `Belum diverifikasi`; jangan mengarang progres atau hasil pengujian.
+
+## Protokol Memulai Sesi Baru / Ganti Model
+
+Saat memulai sesi baru atau menggunakan model AI lain:
+1. Baca `AGENTS.md` secara menyeluruh.
+2. Baca `PROGRESS.md` secara menyeluruh.
+3. Periksa repository dan perubahan lokal.
+4. Cocokkan kondisi repository dengan catatan progress.
+5. Jika ada perbedaan, jangan langsung mengubah kode. Laporkan perbedaan dan perbarui catatan setelah verifikasi.
+6. Kerjakan hanya `NEXT TASK`.
+7. Jangan meminta pengguna menjelaskan ulang keputusan yang sudah tercatat di kedua file.
+8. Jika ada informasi penting yang belum tercatat dan tidak dapat disimpulkan dari repository, tanyakan hanya hal yang benar-benar diperlukan.
+
+## Standar Kualitas dan Keamanan
+
+- Validasi semua input di backend.
+- Gunakan CSRF protection dan session security bawaan Laravel.
+- Hash password dengan mekanisme Laravel; jangan pernah menyimpan password plaintext.
+- Terapkan authorization pada setiap operasi baca/tulis yang sensitif.
+- Cegah IDOR dengan memeriksa kepemilikan dan relasi kelas/kompetisi.
+- Gunakan database transaction untuk operasi yang mengubah beberapa data terkait.
+- Gunakan pagination untuk daftar data yang berpotensi besar.
+- Hindari query N+1; gunakan eager loading bila sesuai.
+- Jangan menyimpan secret/API key di repository atau frontend.
+- Gunakan `.env.example` tanpa kredensial nyata.
+- Jangan mengirim secret, password, token, atau data pribadi ke log.
+- Jangan menonaktifkan middleware keamanan untuk sekadar membuat fitur bekerja.
+- Sediakan migration dan seeder yang aman untuk pengembangan; jangan menjalankan operasi destruktif pada database pengguna.
+- Jangan menghapus data atau menjalankan `migrate:fresh`, `db:wipe`, atau perintah destruktif tanpa persetujuan eksplisit.
+- Jangan menganggap penilaian otomatis dapat memeriksa semua jawaban. Sediakan penilaian manual untuk tugas yang membutuhkan pertimbangan instruktur.
+
+## Aturan Komunikasi Agent
+
+- Gunakan Bahasa Indonesia untuk dokumentasi dan laporan kepada pengguna.
+- Jelaskan perubahan dengan ringkas dan konkret.
+- Sebutkan file yang benar-benar berubah.
+- Bedakan fakta yang sudah diperiksa dari asumsi/rencana.
+- Jangan mengklaim deployment, integrasi, atau pengujian berhasil tanpa bukti.
+- Jangan membuat banyak file dokumentasi duplikat. `AGENTS.md` berisi aturan tetap; `PROGRESS.md` berisi keadaan proyek yang berubah dari waktu ke waktu.
+

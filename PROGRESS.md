@@ -617,6 +617,11 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Beranda:** admin dan instruktur mendapat kartu angka, grafik kiriman 14 hari, kiriman terbaru, dan progres latihan per kelas (`app/Support/ClassStats.php`; instruktur hanya kelasnya). Siswa mendapat ringkasan angka dan grafik aktivitas belajar. Hari dihitung memakai WIB.
 - **Pemeriksaan:** `php artisan test` lulus (92 tes, 887 assertion); `pint` dan `build:laravel` lulus; beranda tiga peran, mode gelap, dan lebar HP dicek di browser. Tanpa migration.
 
+### 23 Desember 2026 - Halaman "Kelas diikuti" siswa
+- Daftar satu baris diganti kartu per kelas: kepala biru (bidang, kelas, instruktur, rata-rata), progres materi dan latihan, bacaan dan latihan berikutnya, tombol Buka materi dan Roadmap.
+- Hitungan progres siswa dipindah ke `app/Support/StudentProgress.php`, dipakai juga oleh beranda.
+- **Pemeriksaan:** `php artisan test` lulus (92 tes, 890 assertion); `pint` dan `build:laravel` lulus; dicek di browser desktop dan HP. Tanpa migration.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

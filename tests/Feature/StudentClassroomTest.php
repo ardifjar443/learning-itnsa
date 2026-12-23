@@ -48,7 +48,9 @@ class StudentClassroomTest extends TestCase
         $this->actingAs($student)->get('/my-classes')->assertInertia(fn (Assert $page) => $page
             ->component('Student/Classrooms')
             ->has('classrooms', 1)
-            ->where('classrooms.0.name', 'Terlihat'));
+            ->where('classrooms.0.name', 'Terlihat')
+            ->has('classrooms.0.instructors')
+            ->where('classrooms.0.lessons', 0));
     }
 
     public function test_selain_siswa_ditolak(): void

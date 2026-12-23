@@ -322,6 +322,28 @@
     .rm-items strong { @apply text-sm; }
     .rm-items small { @apply text-xs text-muted; }
 
+    /* Kelas diikuti */
+    .courses { @apply grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))]; }
+    .course { @apply flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface; }
+    .course > header { @apply flex flex-wrap items-end justify-between gap-4 border-b-4 border-gold bg-side px-5 py-5 text-white sm:px-6; }
+    .course > header p { @apply text-[13px] text-white/85; }
+    .course > header h2 { @apply my-1 text-2xl leading-tight font-extrabold; }
+    .course-teacher { @apply flex items-center gap-1.5; }
+    .course > header .course-score { @apply flex items-baseline gap-2; }
+    .course-score strong { @apply text-3xl font-extrabold text-gold; }
+    .course-body { @apply flex flex-1 flex-col gap-4 px-5 py-5 sm:px-6; }
+    .course-progress { @apply grid gap-4 sm:grid-cols-2; }
+    .course-progress p { @apply mb-1.5 flex justify-between gap-2 text-[13px] text-muted; }
+    .course-progress strong { @apply text-ink tabular-nums; }
+    .course-list { @apply flex flex-col gap-2; }
+    .course-next { @apply flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 text-sm font-semibold transition-colors; }
+    a.course-next { @apply hover:border-accent hover:bg-subtle; }
+    .course-next svg { @apply shrink-0 text-accent; }
+    .course-next span { @apply min-w-0 flex-1 leading-snug; }
+    .course-next small { @apply block text-xs font-medium text-muted; }
+    .course-next.done { @apply border-dashed text-muted; }
+    .course > footer { @apply flex flex-wrap gap-2 border-t border-line px-5 py-4 sm:px-6; }
+
     /* Beranda */
     .dash-head { @apply mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border-b-4 border-gold bg-side px-5 py-5 text-white sm:px-7; }
     .dash-head h1 { @apply mb-1; }

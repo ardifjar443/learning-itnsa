@@ -2,20 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Classroom;
+use App\Support\StudentProgress;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class StudentClassroomController extends Controller
 {
-    // Syaratnya sama dengan bagian siswa di ClassroomPolicy::view.
     public function __invoke(Request $request): Response
     {
         return Inertia::render('Student/Classrooms', [
-            'classrooms' => Classroom::activeForStudent($request->user())
-                ->with(['competition:id,name', 'instructors:id,name'])
-                ->orderByDesc('period')->orderBy('name')->get(),
+            'classrooms' => StudentProgress::for($request->user()),
         ]);
     }
 }

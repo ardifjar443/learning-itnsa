@@ -10,6 +10,7 @@ use App\Models\Module;
 use App\Models\Submission;
 use App\Models\User;
 use App\Support\ClassStats;
+use App\Support\StudentProgress;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +25,7 @@ class DashboardController extends Controller
 
         return Inertia::render('Dashboard', [
             'name' => $user->name,
-            'classrooms' => $user->hasRole(UserRole::Student) ? $this->studentSummary($user) : [],
+            'classrooms' => $user->hasRole(UserRole::Student) ? StudentProgress::for($user) : [],
             'teaching' => $user->hasRole(UserRole::Instructor) ? $this->instructorSummary($user) : [],
             'admin' => $user->hasRole(UserRole::Admin) ? $this->adminSummary() : null,
             'pending' => $user->hasRole(UserRole::Instructor) ? $this->pendingSubmissions($user) : [],
@@ -91,50 +92,5 @@ class DashboardController extends Controller
                 'submissions as ungraded_count' => fn ($query) => $query->whereNull('graded_at'),
             ])
             ->orderByDesc('period')->orderBy('name')->get(['id', 'name', 'period', 'is_active']);
-    }
-
-    // Jumlah query tetap, berapa pun jumlah kelasnya.
-    private function studentSummary(User $user): array
-    {
-        $classrooms = Classroom::activeForStudent($user)->with(['modules:id', 'competition'])
-            ->orderByDesc('period')->orderBy('name')->get();
-        $items = LearningItem::where('is_published', true)
-            ->whereIn('module_id', $classrooms->pluck('modules.*.id')->flatten()->unique())
-            ->orderByRaw('month is null')->orderBy('month')->orderBy('sort_order')->orderBy('id')
-            ->get(['id', 'module_id', 'type', 'title', 'month']);
-        $done = $user->completedLessons()->pluck('learning_items.id');
-        $submissions = Submission::where('user_id', $user->id)->whereIn('classroom_id', $classrooms->modelKeys())
-            ->get(['classroom_id', 'learning_item_id', 'score', 'graded_at']);
-
-        return $classrooms->map(function (Classroom $classroom) use ($items, $done, $submissions) {
-            $available = $items->whereIn('module_id', $classroom->modules->modelKeys());
-            $offered = $available->where('type', LearningItem::EXERCISE)->keyBy('id');
-            $lessons = $available->where('type', LearningItem::LESSON);
-            // Kiriman untuk latihan yang sudah tidak ditawarkan tidak ikut dihitung.
-            $sent = $submissions->where('classroom_id', $classroom->id)
-                ->filter(fn (Submission $submission) => $offered->has($submission->learning_item_id));
-            $graded = $sent->whereNotNull('graded_at');
-
-            return [
-                ...$classroom->only('id', 'name', 'period'),
-                'competition' => $classroom->competition->name,
-                'roadmap' => $classroom->competition->roadmap,
-                'average' => $graded->isEmpty() ? null : (int) round($graded->avg('score')),
-                // Latihan yang belum dikirim, sesuai urutan bulan.
-                'next' => $offered->except($sent->pluck('learning_item_id')->all())->take(3)->values()
-                    ->map->only('id', 'title', 'month'),
-                'exercises' => $offered->count(),
-                'lessons' => $lessons->count(),
-                'read' => $lessons->whereIn('id', $done)->count(),
-                'next_lessons' => $lessons->whereNotIn('id', $done)->take(3)->values()->map->only('id', 'title', 'month'),
-                'submitted' => $sent->count(),
-                'graded' => $graded->count(),
-                'recent' => $graded->sortByDesc('graded_at')->take(3)->map(fn (Submission $submission) => [
-                    'item_id' => $submission->learning_item_id,
-                    'title' => $offered[$submission->learning_item_id]->title,
-                    'score' => $submission->score,
-                ])->values(),
-            ];
-        })->all();
     }
 }

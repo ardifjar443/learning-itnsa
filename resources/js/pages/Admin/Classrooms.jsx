@@ -75,6 +75,7 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
               <div className="row-actions">
                 <Link className="btn secondary" href={`/classrooms/${classroom.id}`}>Siswa</Link>
                 <Link className="btn secondary" href={`/classrooms/${classroom.id}/submissions`}>Kiriman</Link>
+                <Link className="btn secondary" href={`/classrooms/${classroom.id}/grades`}>Rekap nilai</Link>
                 <button type="button" className="btn secondary" onClick={() => edit(classroom)}>Ubah</button>
                 <button type="button" className="btn secondary"
                   onClick={() => router.put(`/admin/classrooms/${classroom.id}`,

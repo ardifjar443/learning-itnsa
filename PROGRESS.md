@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Tambah modul dan materi multi-bidang selesai (23 Desember 2026); berikutnya Fase 6, Tugas 6.3.
+- **Fase aktif:** Fase 6, Tugas 6.3 selesai (23 Desember 2026); berikutnya Tugas 6.4.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -97,7 +97,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 ### Fase 6 — Dashboard dan monitoring
 - [x] Dashboard siswa.
 - [x] Dashboard instruktur.
-- [ ] Monitoring progress per kelas/siswa.
+- [x] Monitoring progress per kelas/siswa.
 - [ ] Rekap nilai dan aktivitas.
 - [ ] Dashboard admin.
 
@@ -508,16 +508,22 @@ Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanp
 - **Pemeriksaan:** `php artisan test` lulus (74 tes, 532 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: tambah modul IT Cabling dan materi berhasil.
 - **Belum:** Hapus modul/materi; urutkan manual; unggah gambar. Belum di-commit.
 
+### 23 Desember 2026 - Tugas 6.3 rekap nilai per kelas
+- **Hasil:** `/classrooms/{classroom}/grades` untuk instruktur kelas dan admin: per siswa aktif jumlah latihan dikirim, dinilai, rata-rata; 30 per halaman; tautan ke kirimannya (`?student=`).
+- **File dibuat/diubah:** `app/Http/Controllers/GradingController.php`, `app/Models/User.php`, `routes/web.php`, `resources/js/pages/`, `tests/Feature/RecapTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (75 tes, 567 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: rekap tampil benar.
+- **Belum:** Rekap aktivitas dan ekspor berkas. Belum di-commit.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 6.3: Rekap nilai per kelas.**
+**Tugas 6.4: Dashboard admin.**
 
 Agent harus:
-1. Untuk instruktur kelas dan admin: tabel siswa aktif berisi jumlah latihan dikirim, dinilai, dan rata-rata nilai (pagination), dengan tautan ke kirimannya.
-2. Hindari query N+1; hanya kelas yang berhak diakses (`ClassroomPolicy::manageStudents`).
+1. Di halaman admin, tampilkan ringkasan: jumlah akun per role, bidang aktif, kelas aktif, materi terbit dan draf, kiriman belum dinilai.
+2. Query agregat saja (tanpa memuat baris), hanya `role:admin`.
 3. Tulis test isi dan pembatasan akses.
 
-**Di luar tugas ini:** ekspor berkas, tandai materi selesai, dashboard admin.
+**Di luar tugas ini:** grafik, log aktivitas, ekspor.
 
 ## 9. Jangan Dikerjakan Dahulu
 

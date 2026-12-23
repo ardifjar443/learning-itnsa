@@ -25,6 +25,12 @@ class User extends Authenticatable
         return $this->hasMany(RoleAssignment::class);
     }
 
+    /** @return HasMany<Submission, $this> */
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class);
+    }
+
     public function hasRole(UserRole $role): bool
     {
         return $this->roleAssignments()->where('role', $role)->exists();

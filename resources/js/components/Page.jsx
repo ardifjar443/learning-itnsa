@@ -1,10 +1,30 @@
 import { Head, Link } from '@inertiajs/react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 
-export function Page({ title, eyebrow, lead, back, wide, children }) {
+// Jejak navigasi: [[alamat, label], ...].
+export function Breadcrumbs({ items }) {
+  return (
+    <nav className="crumbs" aria-label="Jejak halaman">
+      {items.map(([href, label], index) => (
+        <span key={href}>
+          {index > 0 && <ChevronRight size={14} aria-hidden="true" />}
+          <Link href={href}>{label}</Link>
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+export function Page({ title, eyebrow, lead, back, crumbs, wide, children }) {
   return (
     <div className={`shell page ${wide ? '' : 'page-narrow'}`}>
       <Head title={title} />
-      {back && <nav className="breadcrumbs"><Link href={back[0]}>{back[1]}</Link></nav>}
+      {crumbs && <Breadcrumbs items={crumbs} />}
+      {back && (
+        <Link className="back-btn" href={back[0]}>
+          <ArrowLeft size={16} aria-hidden="true" /> {back[1].replace(/^Kembali ke |^Ke /, '')}
+        </Link>
+      )}
       <header className="page-header">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h1>{title}</h1>

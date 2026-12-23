@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 6 selesai, roadmap dan tampilan baru selesai di kode (23 Desember 2026); migration dan impor roadmap ke MySQL sudah dijalankan.
+- **Fase aktif:** Fase 7, Tugas 7.1 selesai (23 Desember 2026); berikutnya Tugas 7.2.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -102,7 +102,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Dashboard admin.
 
 ### Fase 7 — Hardening dan deployment LMS
-- [ ] Pengujian otorisasi dan keamanan.
+- [x] Pengujian otorisasi dan keamanan.
 - [ ] Pengujian alur utama end-to-end.
 - [ ] Optimasi query dan pagination.
 - [ ] Siapkan deployment Hostinger.
@@ -248,6 +248,24 @@ Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanp
 - Berkas disimpan di disk privat (`storage/app/private`), bukan folder publik; diunduh lewat rute yang memeriksa akses; nama simpan acak.
 - Disetujui: maksimal 10 MB; jenis `pkt, pka, zip, pdf, png, jpg, txt, conf, cfg`; nilai 0-100. Batas unggah Hostinger **belum diverifikasi**.
 - Urutan tugas: 5.2 tabel dan pengiriman siswa; 5.3 daftar kiriman dan penilaian manual instruktur. Penilaian otomatis tidak dibuat.
+
+### Audit otorisasi dan keamanan (Tugas 7.1, 23 Desember 2026)
+
+Sudah baik: semua rute admin di bawah `role:admin`; rute kelas memanggil Policy di controller; CSRF dan regenerasi session aktif; berkas jawaban di disk privat dan diunduh sebagai attachment; Markdown tidak merender HTML mentah; tidak ada raw SQL dari input; `composer audit` dan `npm audit --omit=dev` bersih.
+
+Temuan yang diperbaiki di kode:
+1. Ganti password tidak memutus session lain.
+2. Batas login hanya per email + IP, sehingga satu IP bisa mencoba banyak email.
+3. Disk `local` memakai `serve => true` (membuka rute `storage/{path}` bertanda tangan yang tidak dipakai).
+4. Header keamanan (`X-Frame-Options`, `nosniff`, `Referrer-Policy`) belum ada.
+5. `/uji-inertia` terbuka untuk umum dan menampilkan versi Laravel.
+
+Temuan untuk deployment (belum dikerjakan):
+- **Penting:** `lms_kompetisi` berisi admin uji dari seeder dengan password contoh. Ganti password atau jangan bawa data itu ke produksi; buat admin dengan `php artisan app:create-admin`.
+- `.env` produksi: `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `LOG_LEVEL=warning`.
+- Document root harus `laravel-public/`, bukan akar proyek. HTTPS wajib.
+
+Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak pernah dieksekusi); akun tidak bisa dinonaktifkan (cabut peran atau ganti password); instruktur bisa mengetahui apakah sebuah email adalah akun siswa.
 
 ## 7. Riwayat Pengerjaan
 
@@ -521,14 +539,25 @@ Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanp
 - **Pemeriksaan:** `php artisan test` lulus (77 tes, 595 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: halaman depan (terang, gelap), beranda, roadmap (desktop, ponsel); tidak ada error console.
 - **Database:** Atas persetujuan pengguna, migration dan `content:import` dijalankan ke `lms_kompetisi`.
 
+### 23 Desember 2026 - Tugas 7.1 audit keamanan
+- **Hasil:** Temuan di bagian 6; lima temuan kode diperbaiki.
+- **File dibuat/diubah:** `bootstrap/app.php`, `app/Http/`, `config/filesystems.php`, `routes/web.php`, `tests/Feature/SecurityTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (81 tes, 613 assertion); `pint` lulus; header keamanan terlihat di server lokal port 8000.
+
+### 23 Desember 2026 - Perombakan tampilan roadmap, materi, navigasi, dan beranda (permintaan pengguna)
+- **Hasil:** Roadmap bergaris tengah dan berpenghubung seperti situs statis, klik kotak bulan membuka materi bulan itu. Daftar materi per modul dan per bulan sesuai roadmap, dengan status kiriman. Halaman baca punya daftar isi modul, daftar bab, serta tombol sebelumnya/berikutnya. Menu kelas, jejak halaman, dan tombol kembali baru. Beranda berisi sapaan, progres, fokus bulan ini, latihan berikutnya, nilai terbaru, dan kiriman yang menunggu dinilai.
+- **File:** `app/Http/Controllers/`, `resources/`, `tests/Feature/DashboardTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (81 tes, 621 assertion); `pint` dan `build:laravel` lulus. Dicek di browser dengan SQLite sementara (desktop, ponsel, mode gelap); tidak ada error console.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 7.1: Audit otorisasi dan keamanan (Fase 7).**
+**Tugas 7.2: Panduan deployment ke Hostinger (dokumen, belum deploy).**
 
 Agent harus:
-1. Tinjau semua rute terhadap middleware/policy, pembatasan percobaan login, dan unggahan berkas; catat temuan sebelum memperbaiki.
+1. Tanyakan paket hosting, domain/subdomain, versi PHP, serta apakah ada akses SSH dan Composer.
+2. Tulis langkah deploy, `.env` produksi, document root `laravel-public/`, build aset, migration, impor konten, pembuatan admin, batas unggah, dan cadangan (database serta `storage/app/private`).
 
-**Di luar tugas ini:** deployment ke hosting.
+**Di luar tugas ini:** menjalankan deployment atau mengubah server.
 
 ## 9. Jangan Dikerjakan Dahulu
 

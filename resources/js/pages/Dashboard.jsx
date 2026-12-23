@@ -1,50 +1,93 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import {
-  BookOpen, ClipboardCheck, FileText, GraduationCap, Layers, ListChecks, Map, Send, Shapes, Users,
+  ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ClipboardCheck, FileText, FlaskConical,
+  GraduationCap, Inbox, Layers, ListChecks, Map, Send, Shapes, Target, Users,
 } from 'lucide-react';
 import { MenuCard } from '../components/MenuCard';
-import { Page } from '../components/Page';
 import { StatTile } from '../components/StatTile';
+import { monthName, parseRoadmap } from '../lib/roadmap';
 
+const now = new Date();
+const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+function Ring({ percent }) {
+  return (
+    <div className="ring" style={{ '--percent': percent }} role="img" aria-label={`${percent}% latihan sudah dikirim`}>
+      <span><strong>{percent}%</strong><small>latihan</small></span>
+    </div>
+  );
+}
+
+// Satu kelas siswa: progres, fokus bulan ini dari roadmap, dan latihan berikutnya.
 function StudentClass({ classroom }) {
   const percent = classroom.exercises ? Math.round((classroom.submitted / classroom.exercises) * 100) : 0;
   const base = `/classrooms/${classroom.id}`;
+  const months = parseRoadmap(classroom.roadmap ?? '');
+  // Bulan berjalan; sebelum roadmap dimulai, bulan pertama yang akan datang.
+  const focus = months.find((month) => month.id === thisMonth) ?? months.find((month) => month.id > thisMonth);
 
   return (
-    <article className="card class-card">
-      <div>
-        <span className="chip">{classroom.competition}</span>
-        <h3>{classroom.name} · {classroom.period}</h3>
-      </div>
-
-      <div>
-        <div className="progress-label">
-          <span>Latihan dikirim</span>
-          <strong>{classroom.submitted} / {classroom.exercises}</strong>
+    <div className="study">
+      <article className="card study-main">
+        <Ring percent={percent} />
+        <div className="study-info">
+          <span className="chip">{classroom.competition}</span>
+          <h3>{classroom.name} · {classroom.period}</h3>
+          <p className="study-facts">
+            <span><Send size={14} aria-hidden="true" /> {classroom.submitted} dari {classroom.exercises} dikirim</span>
+            <span><CheckCircle2 size={14} aria-hidden="true" /> {classroom.graded} dinilai</span>
+            {classroom.average !== null && <span><Award size={14} aria-hidden="true" /> Rata-rata {classroom.average}</span>}
+          </p>
+          <div className="row-actions">
+            <Link className="btn primary" href={`${base}/materials`}><BookOpen size={16} aria-hidden="true" /> Materi</Link>
+            <Link className="btn secondary" href={`${base}/roadmap`}><Map size={16} aria-hidden="true" /> Roadmap</Link>
+          </div>
         </div>
-        <div className="progress" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}
-          aria-label="Latihan dikirim">
-          <span style={{ width: `${percent}%` }} />
-        </div>
-        <p className="muted small">{classroom.graded} sudah dinilai</p>
-      </div>
+      </article>
 
-      {classroom.recent.length > 0 && (
-        <ul className="score-list">
-          {classroom.recent.map((entry) => (
-            <li key={entry.item_id}>
-              <Link href={`${base}/materials/${entry.item_id}`}>{entry.title}</Link>
-              <strong>{entry.score}</strong>
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="study-grid">
+        {focus && (
+          <article className="card focus-card">
+            <h3><Target size={18} aria-hidden="true" /> Fokus {monthName(focus.id)}</h3>
+            <strong>{focus.title}</strong>
+            {focus.tujuan && <p>{focus.tujuan}</p>}
+            <Link className="text-link" href={`${base}/roadmap#bulan-${focus.id}`}>
+              Lihat di roadmap <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </article>
+        )}
 
-      <div className="row-actions card-actions">
-        <Link className="btn primary" href={`${base}/materials`}><BookOpen size={16} aria-hidden="true" /> Materi</Link>
-        <Link className="btn secondary" href={`${base}/roadmap`}><Map size={16} aria-hidden="true" /> Roadmap</Link>
+        <article className="card">
+          <h3><FlaskConical size={18} aria-hidden="true" /> Latihan berikutnya</h3>
+          {classroom.next.length === 0 && <p className="muted small">Semua latihan sudah dikirim.</p>}
+          <ul className="feed">
+            {classroom.next.map((item) => (
+              <li key={item.id}>
+                <Link href={`${base}/materials/${item.id}`}>
+                  <span><strong>{item.title}</strong><small>{item.month ? monthName(item.month) : 'Tanpa jadwal'}</small></span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="card">
+          <h3><Award size={18} aria-hidden="true" /> Nilai terbaru</h3>
+          {classroom.recent.length === 0 && <p className="muted small">Belum ada nilai.</p>}
+          <ul className="feed">
+            {classroom.recent.map((entry) => (
+              <li key={entry.item_id}>
+                <Link href={`${base}/materials/${entry.item_id}`}>
+                  <span><strong>{entry.title}</strong></span>
+                  <b className="score">{entry.score}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </article>
       </div>
-    </article>
+    </div>
   );
 }
 
@@ -72,26 +115,40 @@ function TeachingClass({ classroom }) {
   );
 }
 
-export default function Dashboard({ name, classrooms, teaching, admin }) {
+export default function Dashboard({ name, classrooms, teaching, pending, admin }) {
   const { auth } = usePage().props;
   const roles = [auth.user.isAdmin && 'Admin', auth.user.isInstructor && 'Instruktur', auth.user.isStudent && 'Siswa']
     .filter(Boolean);
+  const hour = now.getHours();
+  const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
+  const today = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const waiting = teaching.reduce((total, classroom) => total + classroom.ungraded_count, 0);
+  const todo = classrooms.reduce((total, classroom) => total + classroom.exercises - classroom.submitted, 0);
+  const message = waiting ? `${waiting} kiriman menunggu penilaian Anda.`
+    : todo ? `Masih ada ${todo} latihan yang bisa Anda kerjakan.` : 'Tidak ada tugas yang menunggu.';
 
   return (
-    <Page wide title={`Halo, ${name}`} eyebrow={roles.join(' · ') || 'Beranda'}
-      lead="Ringkasan kegiatan Anda di LMS LKS TJK.">
+    <div className="shell page">
+      <Head title="Beranda" />
+      <div className="banner">
+        <div>
+          <p className="banner-date"><CalendarDays size={14} aria-hidden="true" /> {today}</p>
+          <h1>{greeting}, {name}</h1>
+          <p>{message}</p>
+        </div>
+        <span className="banner-role">{roles.join(' · ')}</span>
+      </div>
+
       {auth.user.isStudent && (
         <section className="section">
-          <h2>Kelas yang Anda ikuti</h2>
+          <h2>Belajar Anda</h2>
           {classrooms.length === 0 && (
             <div className="card empty">
               <GraduationCap size={28} aria-hidden="true" />
               <p>Anda belum terdaftar di kelas aktif. Hubungi admin atau instruktur.</p>
             </div>
           )}
-          <div className="module-grid">
-            {classrooms.map((classroom) => <StudentClass key={classroom.id} classroom={classroom} />)}
-          </div>
+          {classrooms.map((classroom) => <StudentClass key={classroom.id} classroom={classroom} />)}
         </section>
       )}
 
@@ -102,6 +159,24 @@ export default function Dashboard({ name, classrooms, teaching, admin }) {
           <div className="module-grid">
             {teaching.map((classroom) => <TeachingClass key={classroom.id} classroom={classroom} />)}
           </div>
+          {pending.length > 0 && (
+            <article className="card">
+              <h3><Inbox size={18} aria-hidden="true" /> Menunggu dinilai</h3>
+              <ul className="feed">
+                {pending.map((entry) => (
+                  <li key={entry.id}>
+                    <Link href={`/classrooms/${entry.classroom_id}/submissions/${entry.id}`}>
+                      <span>
+                        <strong>{entry.student.name} · {entry.item.title}</strong>
+                        <small>{entry.classroom.name} · dikirim {new Date(entry.submitted_at).toLocaleDateString('id-ID')}</small>
+                      </span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          )}
         </section>
       )}
 
@@ -125,6 +200,6 @@ export default function Dashboard({ name, classrooms, teaching, admin }) {
           </div>
         </section>
       )}
-    </Page>
+    </div>
   );
 }

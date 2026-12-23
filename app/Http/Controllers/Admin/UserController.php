@@ -8,6 +8,7 @@ use App\Models\RoleAssignment;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -58,6 +59,11 @@ class UserController extends Controller
             $user->update(array_filter($data, fn ($value) => $value !== null));
             $this->syncRoles($user, $data['roles']);
         });
+
+        // Tanpa ini, admin yang mengganti password sendiri ikut dikeluarkan.
+        if ($user->is($request->user())) {
+            Auth::setUser($user);
+        }
 
         // Admin yang mencabut perannya sendiri tidak boleh lagi di halaman ini.
         return $user->is($request->user()) && ! $user->hasRole(UserRole::Admin)

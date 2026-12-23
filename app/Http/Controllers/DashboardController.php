@@ -25,6 +25,7 @@ class DashboardController extends Controller
             'classrooms' => $user->hasRole(UserRole::Student) ? $this->studentSummary($user) : [],
             'teaching' => $user->hasRole(UserRole::Instructor) ? $this->instructorSummary($user) : [],
             'admin' => $user->hasRole(UserRole::Admin) ? $this->adminSummary() : null,
+            'pending' => $user->hasRole(UserRole::Instructor) ? $this->pendingSubmissions($user) : [],
         ]);
     }
 
@@ -44,6 +45,16 @@ class DashboardController extends Controller
         ];
     }
 
+    // Kiriman terlama yang belum dinilai di kelas yang diajar.
+    private function pendingSubmissions(User $user): Collection
+    {
+        return Submission::whereNull('graded_at')
+            ->whereHas('classroom.instructors', fn ($query) => $query->whereKey($user->id))
+            ->with(['student:id,name', 'item:id,title', 'classroom:id,name'])
+            ->orderBy('submitted_at')->orderBy('id')->limit(5)
+            ->get(['id', 'classroom_id', 'user_id', 'learning_item_id', 'submitted_at']);
+    }
+
     private function instructorSummary(User $user): Collection
     {
         return Classroom::whereHas('instructors', fn ($query) => $query->whereKey($user->id))
@@ -61,7 +72,8 @@ class DashboardController extends Controller
             ->orderByDesc('period')->orderBy('name')->get();
         $exercises = LearningItem::where('type', LearningItem::EXERCISE)->where('is_published', true)
             ->whereIn('module_id', $classrooms->pluck('modules.*.id')->flatten()->unique())
-            ->get(['id', 'module_id', 'title']);
+            ->orderByRaw('month is null')->orderBy('month')->orderBy('sort_order')->orderBy('id')
+            ->get(['id', 'module_id', 'title', 'month']);
         $submissions = Submission::where('user_id', $user->id)->whereIn('classroom_id', $classrooms->modelKeys())
             ->get(['classroom_id', 'learning_item_id', 'score', 'graded_at']);
 
@@ -75,6 +87,11 @@ class DashboardController extends Controller
             return [
                 ...$classroom->only('id', 'name', 'period'),
                 'competition' => $classroom->competition->name,
+                'roadmap' => $classroom->competition->roadmap,
+                'average' => $graded->isEmpty() ? null : (int) round($graded->avg('score')),
+                // Latihan yang belum dikirim, sesuai urutan bulan.
+                'next' => $offered->except($sent->pluck('learning_item_id')->all())->take(3)->values()
+                    ->map->only('id', 'title', 'month'),
                 'exercises' => $offered->count(),
                 'submitted' => $sent->count(),
                 'graded' => $graded->count(),

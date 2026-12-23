@@ -12,21 +12,26 @@ use Inertia\Response;
 
 class ClassroomMaterialController extends Controller
 {
-    public function index(Classroom $classroom): Response
+    public function index(Request $request, Classroom $classroom): Response
     {
         Gate::authorize('view', $classroom);
 
         $modules = $classroom->modules()->orderBy('sort_order')
             // Kolom body tidak diambil: daftar tidak memerlukannya.
             ->with(['learningItems' => fn ($query) => $query->where('is_published', true)
-                ->select('id', 'module_id', 'type', 'title', 'month', 'duration')
-                ->orderBy('type', 'desc')->orderBy('month')->orderBy('sort_order')->orderBy('id')])
+                ->select('id', 'module_id', 'type', 'title', 'summary', 'month', 'duration')
+                ->tap($this->order(...))])
             ->get();
         $modules->each(fn ($module) => $module->learningItems->each->append('level'));
 
         return Inertia::render('Classroom/Materials', [
             'classroom' => $classroom->only('id', 'name', 'period'),
             'modules' => $modules,
+            // Status kiriman milik pengguna sendiri, per latihan.
+            'statuses' => (object) Submission::where('classroom_id', $classroom->id)->where('user_id', $request->user()->id)
+                ->get(['learning_item_id', 'score', 'graded_at'])->keyBy('learning_item_id')->all(),
+            'roadmap' => $classroom->competition->roadmap,
+            'canManage' => Gate::allows('manageStudents', $classroom),
         ]);
     }
 
@@ -40,13 +45,24 @@ class ClassroomMaterialController extends Controller
 
         return Inertia::render('Classroom/Material', [
             'classroom' => $classroom->only('id', 'name'),
+            'module' => $item->module->only('id', 'title'),
+            // Untuk daftar samping serta tombol sebelumnya dan berikutnya.
+            'siblings' => LearningItem::where('module_id', $item->module_id)->where('is_published', true)
+                ->tap($this->order(...))->get(['id', 'type', 'title', 'month']),
+            'canManage' => Gate::allows('manageStudents', $classroom),
             'item' => $item->append('level')
-                ->only('id', 'type', 'title', 'summary', 'duration', 'prerequisites', 'tools', 'level', 'body'),
+                ->only('id', 'type', 'title', 'month', 'summary', 'duration', 'prerequisites', 'tools', 'level', 'body'),
             'canSubmit' => $canSubmit,
             'submission' => $canSubmit ? Submission::where('classroom_id', $classroom->id)
                 ->where('learning_item_id', $item->id)->where('user_id', $request->user()->id)
                 ->first(['id', 'answer', 'file_name', 'submitted_at', 'score', 'feedback', 'graded_at']) : null,
             'limits' => ['max_kb' => Submission::MAX_FILE_KB, 'extensions' => Submission::EXTENSIONS],
         ]);
+    }
+
+    // Urutan belajar: bulan (tanpa jadwal terakhir), materi lalu latihan.
+    private function order($query): void
+    {
+        $query->orderByRaw('month is null')->orderBy('month')->orderBy('type', 'desc')->orderBy('sort_order')->orderBy('id');
     }
 }

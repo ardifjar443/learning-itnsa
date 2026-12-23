@@ -62,6 +62,8 @@ class DashboardTest extends TestCase
             ->where('classrooms.0.exercises', 3)
             ->where('classrooms.0.submitted', 2)
             ->where('classrooms.0.graded', 1)
+            ->where('classrooms.0.average', 90)
+            ->where('classrooms.0.next', [['id' => $todo->id, 'title' => 'c', 'month' => null]])
             ->where('classrooms.0.recent', [['item_id' => $graded->id, 'title' => 'a', 'score' => 90]]));
 
         $this->actingAs($this->userWith(UserRole::Admin))->get('/dashboard')
@@ -99,6 +101,8 @@ class DashboardTest extends TestCase
             ->where('teaching.0.name', 'A')
             ->where('teaching.0.students_count', 1)
             ->where('teaching.0.ungraded_count', 1)
+            ->has('pending', 1)
+            ->where('pending.0.item.title', 'a')
             ->where('classrooms', []));
 
         $this->actingAs($this->userWith(UserRole::Admin))->get('/dashboard')

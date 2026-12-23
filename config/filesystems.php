@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Berkas privat hanya diunduh lewat rute yang memeriksa akses.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

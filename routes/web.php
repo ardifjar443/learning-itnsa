@@ -20,11 +20,13 @@ use Inertia\Inertia;
 Route::get('/', HomeController::class);
 
 // Halaman uji integrasi Inertia React (Tugas 1.2).
-Route::get('/uji-inertia', function () {
-    return Inertia::render('InertiaCheck', [
-        'laravelVersion' => app()->version(),
-    ]);
-})->name('inertia.check');
+if (app()->environment('local', 'testing')) {
+    Route::get('/uji-inertia', function () {
+        return Inertia::render('InertiaCheck', [
+            'laravelVersion' => app()->version(),
+        ]);
+    })->name('inertia.check');
+}
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

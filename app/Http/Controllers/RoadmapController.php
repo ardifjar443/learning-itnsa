@@ -16,7 +16,8 @@ class RoadmapController extends Controller
         // Materi dipakai untuk menautkan topik roadmap; isinya tidak diambil.
         $modules = $classroom->modules()->orderBy('sort_order')
             ->with(['learningItems' => fn ($query) => $query->where('is_published', true)
-                ->where('type', 'lesson')->select('id', 'module_id', 'title', 'summary', 'month')])
+                ->select('id', 'module_id', 'type', 'title', 'summary', 'month')
+                ->orderBy('type', 'desc')->orderBy('sort_order')->orderBy('id')])
             ->get(['modules.id', 'slug', 'title']);
 
         return Inertia::render('Classroom/Roadmap', [
@@ -24,6 +25,7 @@ class RoadmapController extends Controller
             'competition' => $classroom->competition->name,
             'roadmap' => $classroom->competition->roadmap,
             'modules' => $modules,
+            'canManage' => Gate::allows('manageStudents', $classroom),
         ]);
     }
 }

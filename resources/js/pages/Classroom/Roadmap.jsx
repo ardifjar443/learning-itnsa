@@ -1,18 +1,26 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, Flag, Trophy } from 'lucide-react';
+import { BookOpen, FileText, FlaskConical, Trophy, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ClassTabs } from '../../components/ClassTabs';
 import { Page } from '../../components/Page';
+import { useClassCrumbs } from '../../lib/classroom';
 import { findLesson, monthName, parseRoadmap } from '../../lib/roadmap';
 
-const levelClass = (level) => (/lanjutan/i.test(level) ? 'is-advanced' : /menengah/i.test(level) ? 'is-intermediate' : '');
+const levelClass = (level) => (/lanjutan/i.test(level) ? 'is-advanced' : /menengah/i.test(level) ? 'is-intermediate' : 'is-beginner');
 
-function Track({ classroom, track, month, modules, side }) {
+const moduleOf = (track, modules) => {
   const key = track.name.toLowerCase();
-  const module = modules.find((item) => item.slug === key || item.title.toLowerCase() === key);
-  const lessons = module?.learning_items.filter((lesson) => lesson.month === month) ?? [];
+
+  return modules.find((item) => item.slug === key || item.title.toLowerCase() === key);
+};
+
+function Track({ classroom, track, month, modules, color }) {
+  const module = moduleOf(track, modules);
+  const lessons = module?.learning_items.filter((item) => item.month === month && item.type === 'lesson') ?? [];
 
   return (
-    <article className={`rm-track ${side}`}>
-      <h3>{module?.title ?? track.name}</h3>
+    <article className="rm-track">
+      <h3><span className={`rm-dot dot-${color}`} aria-hidden="true" />{module?.title ?? track.name}</h3>
       <ul>
         {track.topics.map((topic) => {
           const lesson = findLesson(topic, lessons);
@@ -30,83 +38,149 @@ function Track({ classroom, track, month, modules, side }) {
   );
 }
 
-function Month({ classroom, month, index, modules, current }) {
-  const [first, ...others] = month.tracks;
+function MonthDialog({ classroom, month, modules, onClose }) {
+  const ref = useRef(null);
+  const items = modules.flatMap((module) => module.learning_items
+    .filter((item) => item.month === month.id)
+    .map((item) => ({ ...item, module: module.title })));
+
+  useEffect(() => {
+    ref.current.showModal();
+  }, []);
 
   return (
-    <article className={`rm-row ${levelClass(month.level)}`}>
-      <div className="rm-left">
-        {first && <Track classroom={classroom} track={first} month={month.id} modules={modules} />}
-      </div>
+    <dialog ref={ref} className="rm-dialog" onClose={onClose} aria-labelledby="rm-dialog-title">
+      <header>
+        <div>
+          <small>{monthName(month.id)} · {month.tingkat}</small>
+          <h2 id="rm-dialog-title">{month.title}</h2>
+        </div>
+        <button type="button" className="btn secondary" onClick={() => ref.current.close()}>
+          <X size={16} aria-hidden="true" /> Tutup
+        </button>
+      </header>
+
+      {month.tujuan && <p>{month.tujuan}</p>}
+
+      <h3>Materi dan latihan bulan ini</h3>
+      {items.length === 0 && <p className="muted small">Belum ada materi terbit untuk bulan ini.</p>}
+      <ul className="rm-items">
+        {items.map((item) => {
+          const Icon = item.type === 'exercise' ? FlaskConical : FileText;
+
+          return (
+            <li key={item.id}>
+              <Link href={`/classrooms/${classroom.id}/materials/${item.id}`}>
+                <Icon size={16} aria-hidden="true" />
+                <span><strong>{item.title}</strong><small>{item.module}</small></span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
+      {month.praktik.length > 0 && (
+        <>
+          <h3>Praktik</h3>
+          <ul className="rm-bullets">{month.praktik.map((task) => <li key={task}>{task}</li>)}</ul>
+        </>
+      )}
+      {month.output && (
+        <>
+          <h3>Hasil akhir bulan</h3>
+          <p>{month.output}</p>
+        </>
+      )}
+    </dialog>
+  );
+}
+
+function Row({ classroom, month, index, modules, colors, current, onOpen }) {
+  const [first, ...others] = month.tracks;
+  const track = (entry) => (
+    <Track key={entry.name} classroom={classroom} track={entry} month={month.id} modules={modules}
+      color={colors.indexOf(entry.name) % 4} />
+  );
+
+  return (
+    <article id={`bulan-${month.id}`} className={`rm-row ${levelClass(month.level)}`}>
+      <div className={`rm-side rm-left ${first ? 'has-track' : ''}`}>{first && track(first)}</div>
 
       <div className="rm-center">
-        <div className={`rm-node ${current ? 'is-current' : ''}`}>
+        <span className="rm-level">{month.level}</span>
+        <button type="button" className={`rm-node ${current ? 'is-current' : ''}`} onClick={onOpen}
+          aria-label={`Buka rincian ${monthName(month.id)}: ${month.title}`}>
           <small>Bulan {index + 1} · {monthName(month.id)}</small>
           <strong>{month.title}</strong>
-          <span className="rm-pill">{current ? 'Bulan ini' : month.level}</span>
-        </div>
-        <details className="rm-detail">
-          <summary>Rincian</summary>
-          {month.tujuan && <p>{month.tujuan}</p>}
-          {month.praktik.length > 0 && (
-            <>
-              <h4>Praktik</h4>
-              <ul>{month.praktik.map((task) => <li key={task}>{task}</li>)}</ul>
-            </>
-          )}
-          {month.output && (
-            <>
-              <h4>Hasil akhir bulan</h4>
-              <p>{month.output}</p>
-            </>
-          )}
-        </details>
+          <span>{current ? 'Bulan ini · ' : ''}Lihat materi</span>
+        </button>
       </div>
 
-      <div className="rm-right">
-        {others.map((track) => (
-          <Track key={track.name} classroom={classroom} track={track} month={month.id} modules={modules} />
-        ))}
-      </div>
+      <div className={`rm-side rm-right ${others.length ? 'has-track' : ''}`}>{others.map(track)}</div>
     </article>
   );
 }
 
-export default function Roadmap({ classroom, competition, roadmap, modules }) {
+export default function Roadmap({ classroom, competition, roadmap, modules, canManage }) {
   const months = parseRoadmap(roadmap ?? '');
+  const colors = [...new Set(months.flatMap((month) => month.tracks.map((track) => track.name)))];
+  const crumbs = useClassCrumbs(classroom, canManage);
+  const [selected, setSelected] = useState(null);
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-  // Penanda target muncul sesudah bulan terakhir tiap tingkat.
-  const lastOfStage = new Set(months.filter((month, i) => month.tingkat && months[i + 1]?.tingkat !== month.tingkat).map((month) => month.id));
+
+  useEffect(() => {
+    // Datang dari daftar atau halaman materi: langsung ke bulannya.
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'center' });
+  }, []);
 
   return (
-    <Page wide title="Peta Jalur Belajar" eyebrow={`${classroom.name} · ${classroom.period}`}
-      lead={`Urutan belajar ${competition} per bulan. Topik bergaris bawah bisa dibuka.`}
-      back={[`/classrooms/${classroom.id}/materials`, 'Ke daftar materi']}>
+    <Page wide title="Peta Jalur Belajar" eyebrow={`${classroom.name} · ${classroom.period}`} crumbs={crumbs}
+      lead={`Urutan belajar ${competition} per bulan. Klik kotak bulan untuk membuka materinya.`}>
+      <ClassTabs classroom={classroom} active="roadmap" canManage={canManage} />
+
       {months.length === 0 ? (
         <div className="card empty">
           <BookOpen size={28} aria-hidden="true" />
           <p>Roadmap bidang ini belum diisi.</p>
         </div>
       ) : (
-        <div className="rm">
-          <div className="rm-root"><Flag size={16} aria-hidden="true" /> Mulai persiapan</div>
-          {months.map((month, index) => (
-            <div key={month.id}>
-              <Month classroom={classroom} month={month} index={index} modules={modules} current={month.id === today} />
-              {lastOfStage.has(month.id) && (
-                <div className="rm-goal">
-                  <Trophy size={22} aria-hidden="true" />
-                  <div>
-                    <small>Target tingkat {month.tingkat}</small>
-                    <strong>Juara LKS tingkat {month.tingkat}</strong>
-                  </div>
+        <div className="card">
+          <div className="rm-legend" aria-label="Legenda tingkat">
+            <span className="is-beginner">Pemula</span>
+            <span className="is-intermediate">Menengah</span>
+            <span className="is-advanced">Lanjutan</span>
+          </div>
+
+          <div className="rm">
+            <div className="rm-root">Persiapan {competition}</div>
+            {months.map((month, index) => {
+              const before = months[index - 1];
+              const last = month.tingkat && months[index + 1]?.tingkat !== month.tingkat;
+
+              return (
+                <div key={month.id} className="rm-step">
+                  {before && before.tingkat !== month.tingkat && <div className="rm-transition">Lanjut ke tahap {month.tingkat}</div>}
+                  <Row classroom={classroom} month={month} index={index} modules={modules} colors={colors}
+                    current={month.id === today} onOpen={() => setSelected(month)} />
+                  {last && (
+                    <div className="rm-goal">
+                      <Trophy size={20} aria-hidden="true" />
+                      <div>
+                        <small>GOAL · TINGKAT {month.tingkat.toUpperCase()}</small>
+                        <strong>Juara LKS tingkat {month.tingkat}</strong>
+                        {month.output && <p>{month.output}</p>}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       )}
+
+      {selected && <MonthDialog classroom={classroom} month={selected} modules={modules} onClose={() => setSelected(null)} />}
     </Page>
   );
 }

@@ -16,6 +16,9 @@ class LoginController extends Controller
 {
     private const MAX_ATTEMPTS = 5;
 
+    // Longgar karena satu sekolah bisa berbagi satu IP; hanya kegagalan yang dihitung.
+    private const MAX_ATTEMPTS_PER_IP = 30;
+
     public function create(): Response
     {
         return Inertia::render('Auth/Login');
@@ -31,8 +34,15 @@ class LoginController extends Controller
         // Dikunci per pasangan email + IP selama 60 detik.
         $key = Str::transliterate(Str::lower($credentials['email']).'|'.$request->ip());
 
-        if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
-            $seconds = RateLimiter::availableIn($key);
+        $ipKey = 'login-ip|'.$request->ip();
+        $blocked = match (true) {
+            RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS) => $key,
+            RateLimiter::tooManyAttempts($ipKey, self::MAX_ATTEMPTS_PER_IP) => $ipKey,
+            default => null,
+        };
+
+        if ($blocked) {
+            $seconds = RateLimiter::availableIn($blocked);
 
             throw ValidationException::withMessages([
                 'email' => "Terlalu banyak percobaan. Coba lagi dalam {$seconds} detik.",
@@ -41,6 +51,7 @@ class LoginController extends Controller
 
         if (! Auth::attempt($credentials)) {
             RateLimiter::hit($key);
+            RateLimiter::hit($ipKey);
 
             throw ValidationException::withMessages(['email' => 'Email atau password salah.']);
         }

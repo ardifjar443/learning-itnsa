@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasUniqueSlug;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['module_id', 'type', 'slug', 'title', 'month', 'sort_order', 'difficulty', 'duration', 'prerequisites', 'tools', 'summary', 'body', 'is_published'])]
 class LearningItem extends Model
 {
+    use HasUniqueSlug;
+
     public const LESSON = 'lesson';
 
     public const EXERCISE = 'exercise';

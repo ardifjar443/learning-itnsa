@@ -1,5 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import { lazy, Suspense, useState } from 'react';
+import { ItemMetaFields } from '../../components/ItemMetaFields';
 import { FieldError, Page } from '../../components/Page';
 
 const MarkdownPreview = lazy(() => import('../../components/MarkdownPreview'));
@@ -8,6 +9,9 @@ export default function EditItem({ item }) {
   const [preview, setPreview] = useState(false);
   const { data, setData, put, processing, errors, isDirty, recentlySuccessful, setDefaults } = useForm({
     title: item.title,
+    month: item.month ?? '',
+    difficulty: item.difficulty,
+    duration: item.duration,
     summary: item.summary ?? '',
     body: item.body,
     is_published: item.is_published,
@@ -23,11 +27,7 @@ export default function EditItem({ item }) {
   return (
     <Page title="Ubah materi" eyebrow="Admin" back={[`/admin/modules/${item.module_id}`, 'Kembali ke daftar materi']}>
       <form onSubmit={submit} className="card form-stack">
-        <label className="field">
-          Judul
-          <input required maxLength={255} {...bind('title')} />
-          <FieldError message={errors.title} />
-        </label>
+        <ItemMetaFields bind={bind} errors={errors} />
         <label className="field">
           Ringkasan (opsional)
           <textarea rows={2} maxLength={2000} {...bind('summary')} />

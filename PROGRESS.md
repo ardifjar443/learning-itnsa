@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 6, Tugas 6.2 selesai (23 Desember 2026); berikutnya Tugas 6.3.
+- **Fase aktif:** Tambah modul dan materi multi-bidang selesai (23 Desember 2026); berikutnya Fase 6, Tugas 6.3.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -500,6 +500,13 @@ Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanp
 - **File diubah:** `app/Http/Controllers/DashboardController.php`, `app/Models/Classroom.php`, `resources/js/pages/Dashboard.jsx`, `tests/Feature/DashboardTest.php`, `PROGRESS.md`.
 - **Pemeriksaan:** `php artisan test` lulus (72 tes, 514 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: ringkasan tampil benar.
 - **Git:** Tugas 6.1 sudah di-commit; Tugas 6.2 belum.
+
+### 23 Desember 2026 - Tambah modul dan materi untuk bidang apa pun
+- **Alasan:** LMS multi-bidang, tetapi konten baru sebelumnya hanya bisa masuk lewat impor file ITNSA.
+- **Hasil:** Admin bisa menambah dan mengubah modul, serta menambah materi/latihan (selalu draf, slug otomatis) dan mengisi bulan, kesulitan, durasi. Materi tanpa bulan berlabel Kabupaten.
+- **File dibuat/diubah:** `app/Http/Controllers/Admin/`, `app/Models/`, `routes/web.php`, `resources/js/`, `tests/Feature/AdminContentTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (74 tes, 532 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: tambah modul IT Cabling dan materi berhasil.
+- **Belum:** Hapus modul/materi; urutkan manual; unggah gambar. Belum di-commit.
 
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 

@@ -57,7 +57,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('competitions', CompetitionController::class)->only(['index', 'store', 'update']);
         Route::resource('users', UserController::class)->only(['index', 'store', 'update']);
         Route::resource('classrooms', ClassroomController::class)->only(['index', 'store', 'update']);
-        Route::resource('modules', ModuleController::class)->only(['index', 'show']);
+        Route::resource('modules', ModuleController::class)->only(['index', 'store', 'show', 'update']);
+        Route::post('modules/{module}/items', [LearningItemController::class, 'store']);
         Route::resource('items', LearningItemController::class)->only(['edit', 'update']);
     });
 });

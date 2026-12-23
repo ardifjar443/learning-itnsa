@@ -1,7 +1,18 @@
-import { Link } from '@inertiajs/react';
-import { Page, Pager } from '../../components/Page';
+import { Link, useForm } from '@inertiajs/react';
+import { ItemMetaFields } from '../../components/ItemMetaFields';
+import { FieldError, Page, Pager } from '../../components/Page';
 
 export default function ModuleItems({ module, items }) {
+  const { data, setData, post, processing, errors } = useForm({
+    type: 'lesson', title: '', month: '', difficulty: 'Pemula', duration: '25 menit',
+  });
+  const bind = (name) => ({ value: data[name], onChange: (event) => setData(name, event.target.value) });
+
+  function submit(event) {
+    event.preventDefault();
+    post(`/admin/modules/${module.id}/items`);
+  }
+
   return (
     <Page title={module.title} eyebrow="Materi dan latihan" back={['/admin/modules', 'Kembali ke daftar modul']}>
       <div className="card">
@@ -22,6 +33,23 @@ export default function ModuleItems({ module, items }) {
         </ul>
         <Pager page={items} />
       </div>
+
+      <form onSubmit={submit} className="card form-stack">
+        <h2>Tambah materi atau latihan</h2>
+        <label className="field">
+          Jenis
+          <select {...bind('type')}>
+            <option value="lesson">Materi</option>
+            <option value="exercise">Latihan</option>
+          </select>
+          <FieldError message={errors.type} />
+        </label>
+        <ItemMetaFields bind={bind} errors={errors} />
+        <p className="muted small">Tersimpan sebagai draf. Tulis isinya di halaman berikutnya, lalu centang Terbit.</p>
+        <div className="row-actions">
+          <button type="submit" className="btn primary" disabled={processing}>Buat dan tulis isi</button>
+        </div>
+      </form>
     </Page>
   );
 }

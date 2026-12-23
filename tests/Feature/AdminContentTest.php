@@ -56,6 +56,9 @@ class AdminContentTest extends TestCase
             $this->get("/admin/modules/{$this->module->id}")->assertForbidden();
             $this->get("/admin/items/{$this->item->id}/edit")->assertForbidden();
             $this->put("/admin/items/{$this->item->id}", $this->payload())->assertForbidden();
+            $this->post('/admin/modules', [])->assertForbidden();
+            $this->put("/admin/modules/{$this->module->id}", [])->assertForbidden();
+            $this->post("/admin/modules/{$this->module->id}/items", [])->assertForbidden();
         }
 
         $this->assertSame('DNS', $this->item->fresh()->title);
@@ -91,5 +94,42 @@ class AdminContentTest extends TestCase
             ->assertSessionHasErrors(['title', 'body']);
 
         $this->assertSame('## Isi', $this->item->fresh()->body);
+    }
+
+    public function test_admin_membuat_modul_untuk_bidang_lain(): void
+    {
+        $this->actingAs($this->userWith(UserRole::Admin));
+        $cabling = Competition::create(['slug' => 'cabling', 'name' => 'IT Cabling']);
+        $data = ['competition_id' => $cabling->id, 'title' => 'Fiber Optik', 'difficulty' => 'Pemula'];
+
+        $this->post('/admin/modules', $data)->assertSessionHasNoErrors();
+        $this->post('/admin/modules', $data)->assertSessionHasNoErrors();
+
+        $this->assertSame(
+            [['fiber-optik', 'Fiber Optik', 1], ['fiber-optik-2', 'Fiber Optik', 2]],
+            Module::where('competition_id', $cabling->id)->orderBy('id')->get()
+                ->map(fn (Module $module) => [$module->slug, $module->short_title, $module->sort_order])->all(),
+        );
+
+        // Bidang tidak bisa dipindah lewat ubah.
+        $this->put("/admin/modules/{$this->module->id}", [...$data, 'title' => 'Linux Baru'])->assertSessionHasNoErrors();
+        $this->assertSame(['Linux Baru', 'linux', 'itnsa'],
+            [$this->module->fresh()->title, $this->module->fresh()->slug, $this->module->competition->slug]);
+    }
+
+    public function test_materi_baru_selalu_draf_dengan_slug_unik(): void
+    {
+        $this->actingAs($this->userWith(UserRole::Admin));
+        $url = "/admin/modules/{$this->module->id}/items";
+        $data = ['type' => 'lesson', 'title' => 'DNS', 'month' => '2027-07', 'difficulty' => 'Pemula',
+            'duration' => '30 menit', 'is_published' => true, 'slug' => 'ganti'];
+
+        $response = $this->post($url, $data);
+        $item = LearningItem::latest('id')->first();
+        $response->assertRedirect("/admin/items/{$item->id}/edit");
+        $this->assertSame(['dns-2', false, 'Provinsi'], [$item->slug, $item->is_published, $item->level]);
+
+        $this->post($url, [...$data, 'type' => 'video', 'month' => '07/2027'])->assertSessionHasErrors(['type', 'month']);
+        $this->assertDatabaseCount('learning_items', 2);
     }
 }

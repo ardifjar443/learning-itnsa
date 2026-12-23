@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+#[Fillable(['competition_id', 'name', 'period', 'is_active'])]
+class Classroom extends Model
+{
+    // Samakan dengan default database, agar instance yang baru dibuat tidak terbaca nonaktif.
+    protected $attributes = ['is_active' => true];
+
+    protected function casts(): array
+    {
+        return ['is_active' => 'boolean'];
+    }
+
+    /** @return BelongsTo<Competition, $this> */
+    public function competition(): BelongsTo
+    {
+        return $this->belongsTo(Competition::class);
+    }
+
+    /** @return BelongsToMany<User, $this> */
+    public function instructors(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'classroom_instructor');
+    }
+
+    /** @return BelongsToMany<User, $this> */
+    public function students(): BelongsToMany
+    {
+        // status pivot: active | inactive
+        return $this->belongsToMany(User::class, 'classroom_student')->withPivot('status')->withTimestamps();
+    }
+}

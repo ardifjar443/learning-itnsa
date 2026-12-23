@@ -1,15 +1,23 @@
-import { Head, router } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
+import { MenuCard } from '../components/MenuCard';
+import { Page } from '../components/Page';
 
 export default function Dashboard({ name }) {
+  const { auth } = usePage().props;
+
   return (
-    <main className="mx-auto max-w-xl px-6 py-16">
-      <Head title="Dashboard" />
-      <h1 className="text-2xl font-semibold">Halo, {name}</h1>
-      <p className="mt-2">Anda sudah masuk.</p>
-      <button type="button" onClick={() => router.post('/logout')}
-        className="mt-6 rounded border border-gray-300 px-3 py-2">
-        Keluar
-      </button>
-    </main>
+    <Page title={`Halo, ${name}`} eyebrow="Beranda" lead="Anda sudah masuk ke LMS ITNSA.">
+      <div className="module-grid">
+        {auth.user.isInstructor && (
+          <MenuCard href="/classrooms" title="Kelas Saya" text="Kelola siswa di kelas yang Anda ajar." />
+        )}
+        {auth.user.isAdmin && (
+          <MenuCard href="/admin" title="Halaman admin" text="Kompetisi, kelas, dan akun." />
+        )}
+      </div>
+      {!auth.user.isAdmin && !auth.user.isInstructor && (
+        <p className="muted">Materi dan latihan untuk siswa belum tersedia di LMS.</p>
+      )}
+    </Page>
   );
 }

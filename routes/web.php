@@ -1,14 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\ClassroomController;
 use App\Http\Controllers\Admin\CompetitionController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ClassroomStudentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::redirect('/', '/dashboard');
 
 // Halaman uji integrasi Inertia React (Tugas 1.2).
 Route::get('/uji-inertia', function () {
@@ -28,8 +29,16 @@ Route::middleware('auth')->group(function () {
     ]))->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
+    // Akses per kelas diperiksa ClassroomPolicy::manageStudents di controller.
+    Route::get('/classrooms', [ClassroomStudentController::class, 'classrooms'])->middleware('role:instructor');
+    Route::get('/classrooms/{classroom}', [ClassroomStudentController::class, 'index']);
+    Route::post('/classrooms/{classroom}/students', [ClassroomStudentController::class, 'store']);
+    Route::patch('/classrooms/{classroom}/students/{user}', [ClassroomStudentController::class, 'update']);
+
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('/', fn () => Inertia::render('Admin'))->name('admin');
         Route::resource('competitions', CompetitionController::class)->only(['index', 'store', 'update']);
+        Route::resource('users', UserController::class)->only(['index', 'store', 'update']);
+        Route::resource('classrooms', ClassroomController::class)->only(['index', 'store', 'update']);
     });
 });

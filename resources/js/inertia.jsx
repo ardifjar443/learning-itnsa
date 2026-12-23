@@ -1,5 +1,8 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
+import AppLayout from './components/AppLayout';
+import '../../src/styles.css';
+import '../css/lms.css';
 
 createInertiaApp({
   resolve: (name) => {
@@ -9,6 +12,8 @@ createInertiaApp({
     if (!page) {
       throw new Error(`Halaman Inertia tidak ditemukan: ${name}`);
     }
+
+    page.default.layout ??= (children) => <AppLayout>{children}</AppLayout>;
 
     return page;
   },

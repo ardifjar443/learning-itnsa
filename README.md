@@ -65,6 +65,8 @@ php artisan migrate
 php artisan app:create-admin
 ```
 
+Untuk mencoba di komputer lokal, `php artisan db:seed` membuat akun admin uji; email dan password-nya ada di `database/seeders/DatabaseSeeder.php`. Seeder ini tidak berjalan di luar `APP_ENV=local`.
+
 Halaman login ada di `/login`. Jangan jalankan `migrate:fresh` atau `db:wipe`.
 
 ### Menjalankan dengan hasil build

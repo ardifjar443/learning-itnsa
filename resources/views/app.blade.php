@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="id" data-theme="light">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+        <script>
+            try {
+                if (localStorage.getItem('itnsa-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            } catch (e) {}
+        </script>
+
         @viteReactRefresh
-        @vite(['resources/css/app.css', 'resources/js/inertia.jsx'])
+        @vite('resources/js/inertia.jsx')
         @inertiaHead
     </head>
     <body>

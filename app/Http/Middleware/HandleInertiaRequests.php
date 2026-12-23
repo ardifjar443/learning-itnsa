@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -37,7 +38,10 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'auth' => fn () => ['user' => $request->user() ? [
+                'isAdmin' => $request->user()->hasRole(UserRole::Admin),
+                'isInstructor' => $request->user()->hasRole(UserRole::Instructor),
+            ] : null],
         ];
     }
 }

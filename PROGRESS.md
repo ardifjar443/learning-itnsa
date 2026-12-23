@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 3, Tugas 3.3 (admin kompetisi) selesai (23 Desember 2026); berikutnya Tugas 3.4.
+- **Fase aktif:** Fase 3, Tugas 3.8 (kelas instruktur) selesai dan tampilan LMS disamakan dengan situs statis (23 Desember 2026); berikutnya Tugas 3.9.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -74,9 +74,9 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 
 ### Fase 3 — Fondasi multi-kompetisi dan kelas
 - [x] Rancang entitas kompetisi.
-- [ ] Rancang kelas dan keanggotaan.
+- [x] Rancang kelas dan keanggotaan.
 - [ ] Hubungkan materi dengan kompetisi/kelas sesuai kebutuhan.
-- [ ] Implementasikan pengelolaan kompetisi dan kelas secara bertahap.
+- [x] Implementasikan pengelolaan kompetisi dan kelas secara bertahap.
 
 ### Fase 4 — Materi dan pembelajaran
 - [ ] Audit format konten Markdown yang sudah ada.
@@ -205,6 +205,20 @@ Keputusan pengguna (23 Desember 2026): satu modul hanya milik satu kompetisi; ti
 - Siswa hanya melihat kompetisi aktif.
 - ITNSA diisi lewat seeder khusus yang aman untuk produksi (`DatabaseSeeder` hanya jalan di lokal).
 - Tingkat: disimpan di tabel materi nanti. Frontmatter materi belum punya field tingkat; `month` materi bisa dipetakan ke `Tingkat` di `roadmap.md` (perlu diverifikasi saat itu).
+
+### Desain kelas dan keanggotaan (Tugas 3.4, disetujui 23 Desember 2026)
+
+Keputusan pengguna (23 Desember 2026): admin dan instruktur mengelola siswa; keanggotaan yang keluar disimpan sebagai nonaktif; kelas punya kolom periode.
+
+- `classrooms`: `id`, `competition_id` (FK, restrict), `name`, `period` (string 20, mis. `2027` atau `2026/2027`), `is_active` (boolean, default true), timestamps; unique (`competition_id`, `period`, `name`).
+- `classroom_instructor`: `classroom_id`, `user_id`; primary key keduanya.
+- `classroom_student`: `classroom_id`, `user_id` (FK users, restrict agar riwayat tidak hilang), `status` (`active`/`inactive`, default `active`), timestamps; primary key (`classroom_id`, `user_id`).
+- `classroom_module`: menyusul setelah tabel `modules` ada.
+- Admin membuat/mengubah kelas dan menugaskan instruktur (akun berperan `instructor`).
+- Instruktur hanya mengelola siswa di kelas yang ditugaskan (`ClassroomPolicy`: cek peran dan penugasan). Siswa ditambahkan lewat email persis dari akun berperan `student`, sehingga instruktur tidak melihat daftar semua pengguna.
+- Mengeluarkan siswa hanya mengubah status; menambahkan lagi mengaktifkan baris yang sama.
+- Siswa hanya melihat kelas jika keanggotaan, kelas, dan kompetisinya aktif.
+- Kelas tidak dihapus, hanya dinonaktifkan.
 
 ## 7. Riwayat Pengerjaan
 
@@ -360,15 +374,46 @@ Keputusan pengguna (23 Desember 2026): satu modul hanya milik satu kompetisi; ti
 - **Pemeriksaan:** `php artisan test` lulus (26 tes, 120 assertion); `pint --test app database tests routes` dan `build:laravel` lulus. Di browser dengan SQLite sementara: aktifkan, tambah, dan ubah berjalan; tidak ada error console.
 - **Git:** Tugas 3.2 sudah di-commit; Tugas 3.3 belum.
 
+### 23 Desember 2026 - Tugas 3.4 desain kelas
+- **Hasil:** Desain tercatat di bagian 6. Desain disetujui pengguna.
+- **File diubah:** `PROGRESS.md`. Tidak ada kode, migration, atau database yang diubah; test tidak dijalankan.
+- **Git:** Tugas 3.3 sudah di-commit.
+
+### 23 Desember 2026 - Tugas 3.5 kelas (kode)
+- **Hasil:** Tabel `classrooms`, `classroom_instructor`, `classroom_student`; model `Classroom`; `ClassroomPolicy` (`create`, `update`, `manageStudents`, `view`).
+- **File dibuat/diubah:** `database/migrations/2026_12_23_000002_create_classrooms_tables.php`, `app/Models/Classroom.php`, `app/Policies/ClassroomPolicy.php`, `tests/Feature/ClassroomTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (32 tes, 139 assertion, SQLite in-memory); `pint --test app database tests` lulus.
+- **Database:** Migration kelas sudah dijalankan ke `lms_kompetisi`. Pemeriksaan bahwa instruktur/siswa yang ditambahkan punya peran yang sesuai dilakukan di halaman kelas nanti.
+
+### 23 Desember 2026 - Tugas 3.6 kelola akun
+- **Hasil:** `/admin/users`: daftar (20 per halaman), tambah, ubah nama/email/peran, ganti password. Admin terakhir tidak bisa dicabut. Dashboard menampilkan tautan admin. `DatabaseSeeder` (khusus lokal) membuat akun admin uji dan sudah dijalankan ke `lms_kompetisi`.
+- **File dibuat/diubah:** `app/Http/Controllers/Admin/UserController.php`, `resources/js/pages/Admin/Users.jsx`, `resources/js/pages/Admin.jsx`, `resources/js/pages/Dashboard.jsx`, `routes/web.php`, `database/seeders/DatabaseSeeder.php`, `tests/Feature/AdminUserTest.php`, `README.md`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (38 tes, 176 assertion); `pint --test app database tests routes` dan `build:laravel` lulus. Di browser dengan SQLite sementara: daftar dan tambah akun berjalan; ubah akun hanya diuji lewat test.
+- **Catatan:** Ganti password tidak mengakhiri sesi lain milik akun tersebut. Tidak ada hapus akun.
+- **Git:** Tugas 3.5 dan 3.6 belum di-commit.
+
+### 23 Desember 2026 - Tugas 3.7 halaman admin kelas
+- **Hasil:** `/admin/classrooms`: daftar (20 per halaman), tambah, ubah, aktif/nonaktif, tugaskan instruktur. Kompetisi kelas tidak bisa dipindah; tidak ada hapus.
+- **File dibuat/diubah:** `app/Http/Controllers/Admin/ClassroomController.php`, `resources/js/pages/Admin/Classrooms.jsx`, `resources/js/pages/Admin.jsx`, `routes/web.php`, `tests/Feature/AdminClassroomTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (43 tes, 208 assertion); `pint --test app database tests routes` dan `build:laravel` lulus. Di browser dengan SQLite sementara: tambah dan nonaktifkan kelas berjalan; ubah hanya diuji lewat test.
+- **Git:** Tugas 3.5 sampai 3.7 belum di-commit.
+
+### 23 Desember 2026 - Tugas 3.8 kelas instruktur dan penyamaan tampilan
+- **Hasil:** `/classrooms` (kelas milik instruktur) dan `/classrooms/{id}` (tambah siswa lewat email, keluarkan, aktifkan lagi). Semua halaman Inertia memakai layout dan `src/styles.css` situs statis (logo, topbar, mode gelap, kartu, tombol). `/` mengarah ke `/dashboard`.
+- **Keputusan:** `src/styles.css` menjadi sumber gaya bersama; tambahan khusus LMS di `resources/css/lms.css`. Perubahan pada `src/styles.css` ikut memengaruhi LMS.
+- **File dibuat/diubah:** `app/Http/Controllers/ClassroomStudentController.php`, `app/Http/Middleware/HandleInertiaRequests.php`, `routes/web.php`, `resources/css/lms.css`, `resources/js/inertia.jsx`, `resources/js/components/`, `resources/js/pages/`, `resources/views/app.blade.php`, `tests/Feature/ClassroomStudentTest.php`, `tests/Feature/ExampleTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (47 tes, 252 assertion); `pint --test app database tests routes`, `build:laravel`, dan `build` lulus. Di browser dengan SQLite sementara: tambah siswa, mode gelap, dan lebar ponsel tampil benar; tidak ada error console.
+- **Git:** Tugas 3.5 sampai 3.8 belum di-commit.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 3.4: Rancang kelas dan keanggotaan (desain saja).**
+**Tugas 3.9: Daftar kelas untuk siswa.**
 
 Agent harus:
-1. Tinjau desain `Classroom` di bagian 6.
-2. Usulkan kolom `classrooms` serta relasi instruktur, siswa (status keanggotaan), dan modul.
-3. Konfirmasi desain ke pengguna dan catat di `PROGRESS.md`.
-4. Jangan membuat atau menjalankan migration sebelum desain disetujui.
+1. Halaman `/my-classes` (role `student`): hanya kelas dengan keanggotaan, kelas, dan kompetisi aktif; tautan dari beranda.
+2. Tulis test visibilitas.
+
+**Di luar tugas ini:** modul dan materi (Fase 4).
 
 ## 9. Jangan Dikerjakan Dahulu
 

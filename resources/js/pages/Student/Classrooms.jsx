@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { Page } from '../../components/Page';
 
 export default function Classrooms({ classrooms }) {
@@ -15,6 +16,7 @@ export default function Classrooms({ classrooms }) {
                   {classroom.instructors.map((user) => user.name).join(', ') || 'belum ada'}
                 </p>
               </div>
+              <Link className="btn secondary" href={`/classrooms/${classroom.id}/materials`}>Buka materi</Link>
             </li>
           ))}
         </ul>

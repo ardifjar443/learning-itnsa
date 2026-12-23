@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\LearningItemController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ClassroomMaterialController;
 use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\StudentClassroomController;
 use Illuminate\Http\Request;
@@ -39,6 +40,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/classrooms/{classroom}', [ClassroomStudentController::class, 'index']);
     Route::post('/classrooms/{classroom}/students', [ClassroomStudentController::class, 'store']);
     Route::patch('/classrooms/{classroom}/students/{user}', [ClassroomStudentController::class, 'update']);
+
+    // Baca materi: ClassroomPolicy::view (admin, instruktur kelas, siswa aktif).
+    Route::get('/classrooms/{classroom}/materials', [ClassroomMaterialController::class, 'index']);
+    Route::get('/classrooms/{classroom}/materials/{item}', [ClassroomMaterialController::class, 'show']);
 
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('/', fn () => Inertia::render('Admin'))->name('admin');

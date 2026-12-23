@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 4, Tugas 4.4 selesai (23 Desember 2026); berikutnya Tugas 4.5.
+- **Fase aktif:** Fase 4 selesai (Tugas 4.5, 23 Desember 2026); berikutnya Fase 5, Tugas 5.1.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -453,16 +453,20 @@ Keputusan pengguna: isi materi pindah ke database; modul dipilih per kelas; ting
 - **Pemeriksaan:** `php artisan test` lulus (57 tes, 334 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: tambah kelas dengan dua modul berhasil, tidak ada error console.
 - **Git:** Tugas 4.3 sudah di-commit; Tugas 4.4 belum.
 
+### 23 Desember 2026 - Tugas 4.5 halaman baca materi
+- **Hasil:** `/classrooms/{classroom}/materials` dan `.../{item}` untuk siswa aktif, instruktur kelas, dan admin. Hanya materi terbit dari modul kelas; akses lain 403/404. Tautan ada di "Kelas Diikuti" dan "Kelas Saya".
+- **File dibuat/diubah:** `app/Http/Controllers/ClassroomMaterialController.php`, `routes/web.php`, `resources/js/pages/`, `tests/Feature/ClassroomMaterialTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (61 tes, 368 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: daftar materi, halaman baca, dan lebar ponsel benar; tidak ada error console.
+- **Git:** Tugas 4.4 sudah di-commit; Tugas 4.5 belum.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 4.5: Halaman baca materi untuk siswa dan instruktur.**
+**Tugas 5.1: Rancang tugas/latihan dan pengumpulan jawaban (desain saja).**
 
 Agent harus:
-1. Dari kelas, tampilkan modul kelas, daftar materi/latihan terbit, dan halaman baca memakai `MarkdownPreview`.
-2. Verifikasi di backend: keanggotaan aktif, kelas dan kompetisi aktif, modul termasuk kelas, materi terbit.
-3. Tulis test otorisasi (termasuk IDOR antar kelas).
-
-**Di luar tugas ini:** tandai selesai/progress, pengumpulan jawaban, penilaian.
+1. Tentukan bersama pengguna: bentuk jawaban (teks, berkas, atau keduanya), tenggat, batas pengumpulan ulang, dan batas ukuran berkas di shared hosting.
+2. Rancang tabel (penugasan latihan ke kelas, submission, nilai) dan aturan aksesnya.
+3. Catat di `PROGRESS.md`. Jangan membuat migration sebelum disetujui.
 
 ## 9. Jangan Dikerjakan Dahulu
 

@@ -16,7 +16,10 @@ export default function Classrooms({ classrooms }) {
                   {!classroom.is_active && ' · Kelas nonaktif'}
                 </p>
               </div>
-              <Link className="btn secondary" href={`/classrooms/${classroom.id}`}>Kelola siswa</Link>
+              <div className="row-actions">
+                <Link className="btn secondary" href={`/classrooms/${classroom.id}/materials`}>Materi</Link>
+                <Link className="btn secondary" href={`/classrooms/${classroom.id}`}>Kelola siswa</Link>
+              </div>
             </li>
           ))}
         </ul>

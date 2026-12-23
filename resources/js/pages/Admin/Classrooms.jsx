@@ -71,11 +71,17 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
                 <p className="muted small">
                   Modul: {classroom.modules.map((module) => module.title).join(', ') || 'belum dipilih'}
                 </p>
+                {!classroom.competition.is_active && (
+                  <p className="notice">
+                    Bidang ini nonaktif, siswa belum bisa membuka kelasnya.{' '}
+                    <Link className="text-link" href="/admin/competitions">Aktifkan di menu Bidang</Link>
+                  </p>
+                )}
               </div>
               <div className="row-actions">
                 <Link className="btn secondary" href={`/classrooms/${classroom.id}`}>Siswa</Link>
                 <Link className="btn secondary" href={`/classrooms/${classroom.id}/submissions`}>Kiriman</Link>
-                <Link className="btn secondary" href={`/classrooms/${classroom.id}/grades`}>Rekap nilai</Link>
+                <Link className="btn secondary" href={`/classrooms/${classroom.id}/grades`}>Rekap</Link>
                 <button type="button" className="btn secondary" onClick={() => edit(classroom)}>Ubah</button>
                 <button type="button" className="btn secondary"
                   onClick={() => router.put(`/admin/classrooms/${classroom.id}`,

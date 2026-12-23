@@ -292,4 +292,13 @@
     .feed small { @apply text-xs text-muted; }
     .feed svg { @apply shrink-0 text-muted; }
     .feed .score { @apply rounded-lg bg-accent-soft px-2 py-0.5 text-sm text-accent tabular-nums; }
+
+    /* Formulir */
+    .form-stack { @apply flex flex-col gap-3.5; }
+    .field { @apply flex flex-col gap-1 text-sm font-medium; }
+    .field input, .field select, .field textarea { @apply w-full rounded-lg border border-line-strong bg-surface px-3 py-2 font-normal; }
+    .checks { @apply text-sm; }
+    .checks legend { @apply mb-1 font-medium; }
+    .checks label { @apply mr-4 inline-flex items-center gap-1.5; }
+    .form-error { @apply text-[13px] font-medium text-danger; }
 }

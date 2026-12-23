@@ -26,7 +26,7 @@ class ClassroomStudentController extends Controller
         ]);
     }
 
-    public function index(Request $request, Classroom $classroom): Response
+    public function index(Classroom $classroom): Response
     {
         Gate::authorize('manageStudents', $classroom);
 
@@ -44,9 +44,6 @@ class ClassroomStudentController extends Controller
                     'email' => $student->email,
                     'status' => $student->pivot->status,
                 ]),
-            'back' => $request->user()->hasRole(UserRole::Admin)
-                ? ['/admin/classrooms', 'Kembali ke kelola kelas']
-                : ['/classrooms', 'Kembali ke kelas saya'],
         ]);
     }
 

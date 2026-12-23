@@ -103,7 +103,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 
 ### Fase 7 — Hardening dan deployment LMS
 - [x] Pengujian otorisasi dan keamanan.
-- [ ] Pengujian alur utama end-to-end.
+- [x] Pengujian alur utama end-to-end.
 - [ ] Optimasi query dan pagination.
 - [ ] Siapkan deployment Hostinger.
 - [ ] Verifikasi backup, environment, HTTPS, storage, queue/cron bila dibutuhkan.
@@ -564,6 +564,14 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Hasil:** Halaman Rekap menampilkan materi selesai dan aktivitas terakhir tiap siswa; halaman rincian per siswa di `/classrooms/{classroom}/students/{user}/activity`. Hanya instruktur kelas dan admin, hanya isi kelas tersebut.
 - **File:** `app/Http/Controllers/GradingController.php`, `routes/web.php`, `resources/`, `tests/Feature/RecapTest.php`, `PROGRESS.md`. Tanpa migration.
 - **Pemeriksaan:** `php artisan test` lulus (82 tes, 685 assertion); `pint` dan `build:laravel` lulus; dicek di browser (desktop, ponsel).
+
+### 23 Desember 2026 - Uji alur end-to-end
+- **Alur yang dijalankan di browser (SQLite baru):** admin membuat akun instruktur dan siswa serta kelas, mendaftarkan siswa; siswa menandai materi dan mengirim jawaban dengan berkas; instruktur menilai dan membuka rekap; siswa melihat nilai.
+- **Temuan dan perbaikan:**
+  1. Regresi sejak `8d7cb1e`: gaya formulir terhapus sehingga kotak isian tidak terlihat. Dipulihkan.
+  2. Bidang hasil impor nonaktif, jadi siswa mendapat 403 tanpa petunjuk. Daftar kelas admin sekarang memberi tahu; langkahnya ditambahkan di `DEPLOYMENT.md`.
+  3. Halaman siswa kelas belum memakai menu kelas dan jejak halaman. Disamakan.
+- **Pemeriksaan:** `php artisan test` lulus (82 tes, 685 assertion); `pint` dan `build:laravel` lulus. Peringatan bidang nonaktif (temuan 2) belum dicek di browser.
 
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 

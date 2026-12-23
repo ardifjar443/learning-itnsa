@@ -21,7 +21,7 @@ class ClassroomController extends Controller
     public function index(): Response
     {
         return Inertia::render('Admin/Classrooms', [
-            'classrooms' => Classroom::with(['competition:id,name', 'instructors:id,name', 'modules:id,title'])
+            'classrooms' => Classroom::with(['competition:id,name,is_active', 'instructors:id,name', 'modules:id,title'])
                 ->orderByDesc('period')->orderBy('name')->orderBy('id')->paginate(20),
             'competitions' => Competition::orderBy('name')->get(['id', 'name']),
             'modules' => Module::orderBy('sort_order')->get(['id', 'competition_id', 'title']),

@@ -1,7 +1,10 @@
 import { router, useForm } from '@inertiajs/react';
+import { ClassTabs } from '../../components/ClassTabs';
 import { FieldError, Page, Pager } from '../../components/Page';
+import { useClassCrumbs } from '../../lib/classroom';
 
-export default function Students({ classroom, students, back }) {
+export default function Students({ classroom, students }) {
+  const crumbs = useClassCrumbs(classroom, true);
   const { data, setData, post, processing, errors, reset } = useForm({ email: '' });
 
   function submit(event) {
@@ -14,7 +17,9 @@ export default function Students({ classroom, students, back }) {
   }
 
   return (
-    <Page title={`${classroom.name} · ${classroom.period}`} eyebrow={classroom.competition} back={back}>
+    <Page title={`${classroom.name} · ${classroom.period}`} eyebrow={classroom.competition} crumbs={crumbs}>
+      <ClassTabs classroom={classroom} active="students" canManage />
+
       <form className="card form-stack" onSubmit={submit}>
         <h2>Tambah siswa</h2>
         <label className="field">

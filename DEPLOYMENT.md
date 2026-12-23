@@ -122,6 +122,7 @@ Jawaban siswa dibatasi 10 MB oleh aplikasi. Di hPanel → PHP Configuration *(ce
 - [ ] `https://DOMAIN/.env` dan `https://DOMAIN/composer.json` menghasilkan 404.
 - [ ] `https://DOMAIN/uji-inertia` menghasilkan 404.
 - [ ] Login admin berhasil.
+- [ ] Di menu **Bidang**, tekan **Aktifkan**. Bidang hasil impor berstatus nonaktif, dan selama itu siswa tidak bisa membuka kelasnya.
 - [ ] Buat satu kelas dan satu siswa percobaan: buka materi dan roadmap, kirim berkas 9 MB, lalu nilai.
 - [ ] Salah password 6 kali: muncul pesan "Terlalu banyak percobaan".
 

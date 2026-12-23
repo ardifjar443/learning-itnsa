@@ -1,9 +1,9 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
   ArrowRight, Award, BookOpen, CheckCircle2, ClipboardCheck, FileText, FlaskConical,
-  GraduationCap, Inbox, Layers, Map, Send, Shapes, Target, Users,
+  GraduationCap, Inbox, Layers, Map, Send, Target, UserPlus, Users,
 } from 'lucide-react';
-import { StatTile } from '../components/StatTile';
+import { ActivityChart, ClassProgress, Kpi, RecentSubmissions } from '../components/Widgets';
 import { monthName, parseRoadmap } from '../lib/roadmap';
 
 const now = new Date();
@@ -157,8 +157,30 @@ function Setup({ admin }) {
   );
 }
 
-export default function Dashboard({ name, classrooms, teaching, pending, admin }) {
+// Angka gabungan semua kelas siswa.
+function StudentOverview({ classrooms, activity }) {
+  const sum = (key) => classrooms.reduce((total, classroom) => total + classroom[key], 0);
+  const scores = classrooms.filter((classroom) => classroom.average !== null);
+  const graded = scores.reduce((total, classroom) => total + classroom.graded, 0);
+  const average = graded
+    ? Math.round(scores.reduce((total, classroom) => total + classroom.average * classroom.graded, 0) / graded) : '-';
+
+  return (
+    <>
+      <div className="kpis">
+        <Kpi icon={BookOpen} label="Materi selesai" value={sum('read')} note={`dari ${sum('lessons')} materi`} />
+        <Kpi icon={Send} label="Latihan dikirim" value={sum('submitted')} note={`dari ${sum('exercises')} latihan`} />
+        <Kpi icon={CheckCircle2} label="Sudah dinilai" value={sum('graded')} note={`${sum('submitted') - sum('graded')} menunggu`} />
+        <Kpi icon={Award} label="Nilai rata-rata" value={average} note="dari latihan yang dinilai" />
+      </div>
+      <div className="section"><ActivityChart title="Aktivitas belajar Anda" unit="aktivitas" data={activity} /></div>
+    </>
+  );
+}
+
+export default function Dashboard({ name, classrooms, teaching, pending, admin, overview, activity }) {
   const { auth } = usePage().props;
+  const { isAdmin, isInstructor, isStudent } = auth.user;
   const hour = now.getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
   const today = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -166,30 +188,60 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin }
   const todo = classrooms.reduce((total, classroom) => total + classroom.exercises - classroom.submitted, 0);
   const message = waiting ? `${waiting} kiriman menunggu penilaian Anda.`
     : todo ? `Masih ada ${todo} latihan yang bisa Anda kerjakan.` : 'Tidak ada tugas yang menunggu.';
+  const classLink = (classroom) => `/classrooms/${classroom.id}/grades`;
 
   return (
-    <div className="page">
+    <div className="page page-wide">
       <Head title="Beranda" />
-      <header className="greeting">
-        <h1>{greeting}, {name}</h1>
-        <p className="lead">{today}. {message}</p>
+      <header className="dash-head">
+        <div>
+          <h1>{greeting}, {name}</h1>
+          <p>{today}. {message}</p>
+        </div>
+        <div className="row-actions">
+          {isAdmin && (
+            <>
+              <Link className="btn gold" href="/admin/users"><UserPlus size={16} aria-hidden="true" /> Kelola akun</Link>
+              <Link className="btn on-side" href="/admin/modules">Kelola materi</Link>
+            </>
+          )}
+          {!isAdmin && isInstructor && <Link className="btn gold" href="/classrooms">Kelas saya</Link>}
+          {!isAdmin && !isInstructor && classrooms[0] && (
+            <Link className="btn gold" href={`/classrooms/${classrooms[0].id}/materials`}>Lanjut belajar</Link>
+          )}
+        </div>
       </header>
+
       {admin && <Setup admin={admin} />}
 
-      {auth.user.isStudent && (
-        <section className="section">
-          <h2>Belajar Anda</h2>
-          {classrooms.length === 0 && (
-            <div className="card empty">
-              <GraduationCap size={28} aria-hidden="true" />
-              <p>Anda belum terdaftar di kelas aktif. Hubungi admin atau instruktur.</p>
-            </div>
-          )}
-          {classrooms.map((classroom) => <StudentClass key={classroom.id} classroom={classroom} />)}
-        </section>
+      {admin && (
+        <div className="kpis">
+          <Kpi icon={Users} label="Siswa" value={admin.students} note={`${admin.instructors} instruktur`} href="/admin/users" />
+          <Kpi icon={Layers} label="Kelas aktif" value={admin.classrooms} note={`${admin.competitions} bidang aktif`} href="/admin/classrooms" />
+          <Kpi icon={FileText} label="Materi terbit" value={admin.published} note={`${admin.drafts} draf, ${admin.modules} modul`} href="/admin/modules" />
+          <Kpi icon={ClipboardCheck} label="Belum dinilai" value={admin.ungraded} note="semua kelas" />
+        </div>
+      )}
+      {!admin && isInstructor && overview && (
+        <div className="kpis">
+          <Kpi icon={Layers} label="Kelas aktif" value={overview.classes.length} href="/classrooms" />
+          <Kpi icon={GraduationCap} label="Siswa" value={overview.classes.reduce((total, item) => total + item.students_count, 0)} />
+          <Kpi icon={Send} label="Kiriman masuk" value={overview.classes.reduce((total, item) => total + item.sent, 0)} />
+          <Kpi icon={ClipboardCheck} label="Belum dinilai" value={waiting} />
+        </div>
       )}
 
-      {auth.user.isInstructor && (
+      {overview && (
+        <>
+          <div className="dash-grid">
+            <ActivityChart title="Kiriman latihan" unit="kiriman" data={overview.activity} />
+            <RecentSubmissions entries={overview.recent} />
+          </div>
+          <div className="section"><ClassProgress classes={overview.classes} href={classLink} /></div>
+        </>
+      )}
+
+      {isInstructor && (
         <section className="section">
           <h2>Kelas yang Anda ajar</h2>
           {teaching.length === 0 && <p className="card muted">Belum ada kelas yang ditugaskan.</p>}
@@ -197,15 +249,15 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin }
             {teaching.map((classroom) => <TeachingClass key={classroom.id} classroom={classroom} />)}
           </div>
           {pending.length > 0 && (
-            <article className="card">
-              <h3><Inbox size={18} aria-hidden="true" /> Menunggu dinilai</h3>
+            <article className="card mt-4">
+              <h3><Inbox size={18} aria-hidden="true" /> Menunggu dinilai paling lama</h3>
               <ul className="feed">
                 {pending.map((entry) => (
                   <li key={entry.id}>
                     <Link href={`/classrooms/${entry.classroom_id}/submissions/${entry.id}`}>
                       <span>
-                        <strong>{entry.student.name} · {entry.item.title}</strong>
-                        <small>{entry.classroom.name} · dikirim {new Date(entry.submitted_at).toLocaleDateString('id-ID')}</small>
+                        <strong>{entry.student.name}: {entry.item.title}</strong>
+                        <small>{entry.classroom.name}, dikirim {new Date(entry.submitted_at).toLocaleDateString('id-ID')}</small>
                       </span>
                       <ArrowRight size={16} aria-hidden="true" />
                     </Link>
@@ -217,18 +269,20 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin }
         </section>
       )}
 
-      {admin && (
+      {isStudent && (
         <section className="section">
-          <h2>Ringkasan LMS</h2>
-          <div className="stat-grid">
-            <StatTile icon={Users} value={admin.students} label="Siswa" />
-            <StatTile icon={GraduationCap} value={admin.instructors} label="Instruktur" />
-            <StatTile icon={Shapes} value={admin.competitions} label="Bidang aktif" />
-            <StatTile icon={Layers} value={admin.classrooms} label="Kelas aktif" />
-            <StatTile icon={FileText} value={admin.published} label="Materi terbit" />
-            <StatTile icon={ClipboardCheck} value={admin.ungraded} label="Belum dinilai" />
-          </div>
-          {admin.drafts > 0 && <p className="muted small">{admin.drafts} materi masih draf.</p>}
+          <h2>Belajar Anda</h2>
+          {classrooms.length === 0 ? (
+            <div className="card empty">
+              <GraduationCap size={28} aria-hidden="true" />
+              <p>Anda belum terdaftar di kelas aktif. Hubungi admin atau instruktur.</p>
+            </div>
+          ) : (
+            <>
+              <StudentOverview classrooms={classrooms} activity={activity} />
+              {classrooms.map((classroom) => <StudentClass key={classroom.id} classroom={classroom} />)}
+            </>
+          )}
         </section>
       )}
     </div>

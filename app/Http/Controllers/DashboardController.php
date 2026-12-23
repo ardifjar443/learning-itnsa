@@ -9,6 +9,7 @@ use App\Models\LearningItem;
 use App\Models\Module;
 use App\Models\Submission;
 use App\Models\User;
+use App\Support\ClassStats;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -27,7 +28,32 @@ class DashboardController extends Controller
             'teaching' => $user->hasRole(UserRole::Instructor) ? $this->instructorSummary($user) : [],
             'admin' => $user->hasRole(UserRole::Admin) ? $this->adminSummary() : null,
             'pending' => $user->hasRole(UserRole::Instructor) ? $this->pendingSubmissions($user) : [],
+            // Admin melihat semua kelas aktif; instruktur hanya kelasnya.
+            'overview' => $this->overview($user),
+            'activity' => $user->hasRole(UserRole::Student) ? $this->studyActivity($user) : [],
         ]);
+    }
+
+    private function overview(User $user): ?array
+    {
+        if ($user->hasRole(UserRole::Admin)) {
+            return ClassStats::for(Classroom::query()->where('is_active', true));
+        }
+
+        return $user->hasRole(UserRole::Instructor)
+            ? ClassStats::for(Classroom::query()->where('is_active', true)
+                ->whereHas('instructors', fn ($query) => $query->whereKey($user->id)))
+            : null;
+    }
+
+    // Materi yang ditandai selesai dan latihan yang dikirim, per hari.
+    private function studyActivity(User $user): array
+    {
+        $since = ClassStats::since();
+
+        return ClassStats::perDay(DB::table('lesson_progress')->where('user_id', $user->id)
+            ->where('created_at', '>=', $since)->pluck('created_at')
+            ->concat(Submission::where('user_id', $user->id)->where('submitted_at', '>=', $since)->pluck('submitted_at')));
     }
 
     // Hanya query agregat; tidak ada baris yang dimuat.

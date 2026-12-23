@@ -612,6 +612,11 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Catatan:** `src/materials.css` ikut dimuat di halaman baca dan tidak berlapis, jadi nama kelas LMS tidak boleh sama dengan kelasnya (`.sidebar`, `.reader` sudah diganti).
 - **Pemeriksaan:** `php artisan test` lulus (91 tes, 855 assertion); `pint` dan `build:laravel` lulus; dicek di browser desktop dan HP. Tanpa migration.
 
+### 23 Desember 2026 - Warna logo dan beranda dashboard
+- **Warna:** diambil dari logo sekolah (biru `#005599`, emas `#ffcc00`, merah bingkai untuk bahaya); menu samping biru, mode gelap biru tua.
+- **Beranda:** admin dan instruktur mendapat kartu angka, grafik kiriman 14 hari, kiriman terbaru, dan progres latihan per kelas (`app/Support/ClassStats.php`; instruktur hanya kelasnya). Siswa mendapat ringkasan angka dan grafik aktivitas belajar. Hari dihitung memakai WIB.
+- **Pemeriksaan:** `php artisan test` lulus (92 tes, 887 assertion); `pint` dan `build:laravel` lulus; beranda tiga peran, mode gelap, dan lebar HP dicek di browser. Tanpa migration.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

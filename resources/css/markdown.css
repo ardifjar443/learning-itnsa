@@ -14,8 +14,8 @@
     --linux-soft: var(--subtle);
     --warn: var(--ink);
     --warn-soft: var(--subtle);
-    --code-bg: #001840;
-    --code-bar: #102a71;
+    --code-bg: #062a4d;
+    --code-bar: #0a3d6e;
     --code-text: #fffdf0;
     --code-border: rgb(255 253 240 / 0.24);
     --radius-sm: 6px;

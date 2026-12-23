@@ -72,7 +72,12 @@ Route::middleware('auth')->group(function () {
         Route::resource('competitions', CompetitionController::class)->only(['index', 'store', 'update']);
         Route::resource('users', UserController::class)->only(['index', 'store', 'update']);
         Route::resource('classrooms', ClassroomController::class)->only(['index', 'store', 'update']);
-        Route::resource('modules', ModuleController::class)->only(['index', 'store', 'show', 'update']);
+        Route::resource('modules', ModuleController::class)->only(['store', 'update']);
+    });
+
+    // Materi juga dikelola instruktur; batas per modul ada di ModulePolicy.
+    Route::middleware('role:admin,instructor')->prefix('admin')->group(function () {
+        Route::resource('modules', ModuleController::class)->only(['index', 'show']);
         Route::post('modules/{module}/items', [LearningItemController::class, 'store']);
         Route::resource('items', LearningItemController::class)->only(['edit', 'update']);
     });

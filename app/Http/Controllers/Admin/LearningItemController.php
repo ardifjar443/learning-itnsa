@@ -7,6 +7,7 @@ use App\Models\LearningItem;
 use App\Models\Module;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,6 +17,8 @@ class LearningItemController extends Controller
     // Materi baru selalu draf; isinya diisi di halaman ubah.
     public function store(Request $request, Module $module): RedirectResponse
     {
+        Gate::authorize('manage', $module);
+
         $data = $request->validate([
             'type' => ['required', Rule::in([LearningItem::LESSON, LearningItem::EXERCISE])],
             ...$this->metaRules('required'),
@@ -37,6 +40,8 @@ class LearningItemController extends Controller
 
     public function edit(LearningItem $item): Response
     {
+        Gate::authorize('manage', $item->module);
+
         return Inertia::render('Admin/EditItem', [
             'item' => $item->only('id', 'module_id', 'title', 'month', 'difficulty', 'duration', 'summary', 'body', 'is_published'),
         ]);
@@ -44,6 +49,8 @@ class LearningItemController extends Controller
 
     public function update(Request $request, LearningItem $item): RedirectResponse
     {
+        Gate::authorize('manage', $item->module);
+
         $item->update($request->validate([
             ...$this->metaRules('sometimes'),
             'summary' => ['nullable', 'string', 'max:2000'],

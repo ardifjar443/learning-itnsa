@@ -2,7 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import { ItemMetaFields } from '../../components/ItemMetaFields';
 import { FieldError, Page, Pager } from '../../components/Page';
 
-export default function ModuleItems({ module, items }) {
+export default function ModuleItems({ module, classrooms, items }) {
   const { data, setData, post, processing, errors } = useForm({
     type: 'lesson', title: '', month: '', difficulty: 'Pemula', duration: '25 menit',
   });
@@ -15,6 +15,10 @@ export default function ModuleItems({ module, items }) {
 
   return (
     <Page title={module.title} eyebrow="Materi dan latihan" back={['/admin/modules', 'Kembali ke daftar modul']}>
+      {classrooms > 1 && (
+        <p className="notice">Modul ini dipakai {classrooms} kelas. Perubahan materi terlihat di semuanya.</p>
+      )}
+
       <div className="card">
         {items.data.length === 0 && <p className="muted">Modul ini belum punya materi.</p>}
         <ul className="list-rows">

@@ -25,7 +25,7 @@ export default function EditItem({ item }) {
   const bind = (name) => ({ value: data[name], onChange: (event) => setData(name, event.target.value) });
 
   return (
-    <Page title="Ubah materi" eyebrow="Admin" back={[`/admin/modules/${item.module_id}`, 'Kembali ke daftar materi']}>
+    <Page title="Ubah materi" eyebrow="Materi dan latihan" back={[`/admin/modules/${item.module_id}`, 'Kembali ke daftar materi']}>
       <form onSubmit={submit} className="card form-stack">
         <ItemMetaFields bind={bind} errors={errors} />
         <label className="field">

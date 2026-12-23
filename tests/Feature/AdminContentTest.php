@@ -46,13 +46,17 @@ class AdminContentTest extends TestCase
         return ['title' => 'Baru', 'summary' => '', 'body' => '## Baru', 'is_published' => false, ...$override];
     }
 
-    public function test_selain_admin_ditolak(): void
+    public function test_tanpa_hak_atas_modul_ditolak(): void
     {
+        $this->withoutVite();
         $this->get('/admin/modules')->assertRedirect('/login');
 
         foreach ([UserRole::Instructor, UserRole::Student] as $role) {
             $this->actingAs($this->userWith($role));
-            $this->get('/admin/modules')->assertForbidden();
+            // Instruktur tanpa kelas boleh membuka daftar, tetapi kosong.
+            $role === UserRole::Instructor
+                ? $this->get('/admin/modules')->assertOk()->assertInertia(fn ($page) => $page->has('modules', 0))
+                : $this->get('/admin/modules')->assertForbidden();
             $this->get("/admin/modules/{$this->module->id}")->assertForbidden();
             $this->get("/admin/items/{$this->item->id}/edit")->assertForbidden();
             $this->put("/admin/items/{$this->item->id}", $this->payload())->assertForbidden();

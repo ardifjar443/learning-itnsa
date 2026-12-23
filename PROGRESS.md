@@ -584,6 +584,12 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **File:** `app/Http/Controllers/StudentImportController.php`, `routes/web.php`, `resources/`, `tests/Feature/StudentImportTest.php`, `PROGRESS.md`. Tanpa migration.
 - **Pemeriksaan:** `php artisan test` lulus (85 tes, 726 assertion); `pint` dan `build:laravel` lulus; dicek di browser sebagai admin.
 
+### 23 Desember 2026 - Instruktur mengelola materi
+- **Hasil:** Instruktur menambah dan mengubah materi/latihan pada modul yang dipakai kelas aktifnya (menu **Kelola Materi**). Peringatan tampil bila modul dipakai lebih dari satu kelas.
+- **Keputusan:** Membuat/mengubah modul tetap khusus admin. Batas akses di `ModulePolicy`. Dua orang yang menyunting materi yang sama: simpanan terakhir yang berlaku.
+- **File:** `app/Policies/ModulePolicy.php`, `app/Models/Module.php`, `app/Http/Controllers/Admin/`, `routes/web.php`, `resources/`, `tests/Feature/`. Tanpa migration.
+- **Pemeriksaan:** `php artisan test` lulus (86 tes, 761 assertion); `pint` dan `build:laravel` lulus; dicek di browser sebagai instruktur.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

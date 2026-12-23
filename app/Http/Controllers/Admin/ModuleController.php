@@ -2,23 +2,30 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Competition;
 use App\Models\Module;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ModuleController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $isAdmin = $request->user()->hasRole(UserRole::Admin);
+
         return Inertia::render('Admin/Modules', [
             'modules' => Module::with('competition:id,name')->withCount('learningItems')
+                // Instruktur hanya melihat modul kelas yang diajarnya.
+                ->when(! $isAdmin, fn ($query) => $query->taughtBy($request->user()))
                 ->orderBy('competition_id')->orderBy('sort_order')->orderBy('id')->get(),
-            'competitions' => Competition::orderBy('name')->get(['id', 'name']),
+            'competitions' => $isAdmin ? Competition::orderBy('name')->get(['id', 'name']) : [],
         ]);
     }
 
@@ -50,8 +57,12 @@ class ModuleController extends Controller
 
     public function show(Module $module): Response
     {
+        Gate::authorize('manage', $module);
+
         return Inertia::render('Admin/ModuleItems', [
             'module' => $module->only('id', 'title'),
+            // Perubahan materi terlihat di semua kelas yang memakai modul ini.
+            'classrooms' => DB::table('classroom_module')->where('module_id', $module->id)->count(),
             // Kolom body tidak diambil: daftar tidak memerlukannya.
             'items' => $module->learningItems()
                 ->select('id', 'type', 'title', 'month', 'is_published')

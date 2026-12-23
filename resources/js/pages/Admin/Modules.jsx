@@ -1,10 +1,11 @@
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { FieldError, Page } from '../../components/Page';
 
 const emptyForm = { competition_id: '', title: '', short_title: '', difficulty: 'Pemula', summary: '' };
 
 export default function Modules({ modules, competitions }) {
+  const isAdmin = usePage().props.auth.user.isAdmin;
   const [editing, setEditing] = useState(null);
   const form = useForm(emptyForm);
   const { data, setData, errors, processing } = form;
@@ -37,8 +38,9 @@ export default function Modules({ modules, competitions }) {
   const bind = (name) => ({ value: data[name], onChange: (event) => setData(name, event.target.value) });
 
   return (
-    <Page title="Materi" eyebrow="Admin" lead="Modul tiap bidang beserta materi dan latihannya."
-      back={['/admin', 'Kembali ke admin']}>
+    <Page title="Materi" eyebrow={isAdmin ? 'Admin' : 'Instruktur'}
+      lead={isAdmin ? 'Modul tiap bidang beserta materi dan latihannya.' : 'Modul dari kelas yang Anda ajar.'}
+      back={isAdmin ? ['/admin', 'Kembali ke admin'] : ['/dashboard', 'Kembali ke beranda']}>
       <div className="card">
         {modules.length === 0 && <p className="muted">Belum ada modul.</p>}
         <ul className="list-rows">
@@ -49,7 +51,7 @@ export default function Modules({ modules, competitions }) {
                 <p className="muted small">{module.competition.name} · {module.learning_items_count} materi dan latihan</p>
               </div>
               <div className="row-actions">
-                <button type="button" className="btn secondary" onClick={() => edit(module)}>Ubah</button>
+                {isAdmin && <button type="button" className="btn secondary" onClick={() => edit(module)}>Ubah</button>}
                 <Link className="btn secondary" href={`/admin/modules/${module.id}`}>Buka</Link>
               </div>
             </li>
@@ -57,7 +59,7 @@ export default function Modules({ modules, competitions }) {
         </ul>
       </div>
 
-      <form onSubmit={submit} className="card form-stack">
+      {isAdmin && <form onSubmit={submit} className="card form-stack">
         <h2>{editing ? `Ubah ${editing.title}` : 'Tambah modul'}</h2>
         {!editing && (
           <label className="field">
@@ -93,7 +95,7 @@ export default function Modules({ modules, competitions }) {
           <button type="submit" className="btn primary" disabled={processing}>Simpan</button>
           {editing && <button type="button" className="btn secondary" onClick={() => edit(null)}>Batal</button>}
         </div>
-      </form>
+      </form>}
     </Page>
   );
 }

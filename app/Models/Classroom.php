@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['competition_id', 'name', 'period', 'is_active'])]
 class Classroom extends Model
@@ -53,6 +54,12 @@ class Classroom extends Model
             ->whereRelation('competition', 'is_active', true)
             ->whereHas('students', fn (Builder $students) => $students->whereKey($user->id)
                 ->where('classroom_student.status', 'active'));
+    }
+
+    /** @return HasMany<Submission, $this> */
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class);
     }
 
     // Materi terbit dari salah satu modul kelas.

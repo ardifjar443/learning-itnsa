@@ -11,7 +11,7 @@ export default function Login() {
 
   return (
     <div className="auth-card">
-      <Page title="Masuk" eyebrow="LMS ITNSA" lead="Gunakan akun yang diberikan admin.">
+      <Page title="Masuk" eyebrow="LMS LKS TJK" lead="Gunakan akun yang diberikan admin.">
         <form onSubmit={submit} className="card form-stack">
           <label className="field">
             Email

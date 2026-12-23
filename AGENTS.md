@@ -228,6 +228,8 @@ Sistem direncanakan mendukung:
 Jangan hanya mengandalkan penyembunyian tombol di frontend. Semua akses wajib diverifikasi di backend. Instruktur hanya boleh mengakses kelas dan submission yang menjadi kewenangannya. Siswa hanya boleh mengakses data miliknya dan materi yang memang tersedia untuknya.
 
 ### Multi-kompetisi
+Produknya adalah **LMS LKS TJK** yang menampung banyak bidang (ITNSA, IT Cabling, dan lain-lain). Di UI LMS sebut "Bidang"; jangan menulis ITNSA sebagai nama aplikasi. Situs statis lama tetap khusus ITNSA.
+
 LMS harus dirancang agar dapat menampung beberapa bidang kompetisi, bukan hanya ITNSA. ITNSA menjadi kompetisi pertama. Bidang lain yang mungkin ditambahkan kelak antara lain Web Technologies, Cyber Security, Cloud Computing, dan bidang lain.
 
 Hindari menanam nama `ITNSA` secara permanen pada seluruh tabel, model, route, atau logika bisnis. Gunakan entitas/relasi kompetisi dan slug yang fleksibel. Jangan membuat sistem plugin kompleks jika relasi database sederhana sudah mencukupi.

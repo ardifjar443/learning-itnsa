@@ -57,7 +57,7 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
   );
 
   return (
-    <Page title="Kelas" eyebrow="Admin" lead="Kelas per kompetisi dan periode." back={['/admin', 'Kembali ke admin']}>
+    <Page title="Kelas" eyebrow="Admin" lead="Kelas per bidang dan periode." back={['/admin', 'Kembali ke admin']}>
       <div className="card">
         <ul className="list-rows">
           {classrooms.data.map((classroom) => (
@@ -94,10 +94,10 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
         <h2>{editing ? `Ubah ${editing.name}` : 'Tambah kelas'}</h2>
         {!editing && (
           <label className="field">
-            Kompetisi
+            Bidang
             <select required value={data.competition_id}
               onChange={(event) => setData((values) => ({ ...values, competition_id: event.target.value, module_ids: [] }))}>
-              <option value="">Pilih kompetisi</option>
+              <option value="">Pilih bidang</option>
               {competitions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
             {error(errors.competition_id)}
@@ -129,7 +129,7 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
             </label>
           ))}
           {moduleOptions.length === 0 && (
-            <p className="muted small">{competitionId ? 'Kompetisi ini belum punya modul.' : 'Pilih kompetisi dulu.'}</p>
+            <p className="muted small">{competitionId ? 'Bidang ini belum punya modul.' : 'Pilih bidang dulu.'}</p>
           )}
           {error(listError('module_ids'))}
         </fieldset>

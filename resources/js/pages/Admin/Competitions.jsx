@@ -45,7 +45,7 @@ export default function Competitions({ competitions }) {
   );
 
   return (
-    <Page title="Kompetisi" eyebrow="Admin" lead="Bidang kompetisi yang dikelola LMS." back={['/admin', 'Kembali ke admin']}>
+    <Page title="Bidang" eyebrow="Admin" lead="Bidang lomba yang dikelola LMS." back={['/admin', 'Kembali ke admin']}>
       <div className="card">
         <ul className="list-rows">
           {competitions.map((competition) => (
@@ -65,11 +65,11 @@ export default function Competitions({ competitions }) {
             </li>
           ))}
         </ul>
-        {competitions.length === 0 && <p className="muted">Belum ada kompetisi.</p>}
+        {competitions.length === 0 && <p className="muted">Belum ada bidang.</p>}
       </div>
 
       <form onSubmit={submit} className="card form-stack">
-        <h2>{editing ? `Ubah ${editing.slug}` : 'Tambah kompetisi'}</h2>
+        <h2>{editing ? `Ubah ${editing.slug}` : 'Tambah bidang'}</h2>
         {!editing && field('slug', 'Slug (huruf kecil, angka, tanda -)', (props) => <input {...props} required maxLength={50} />)}
         {field('name', 'Nama', (props) => <input {...props} required maxLength={255} />)}
         {field('description', 'Deskripsi (opsional)', (props) => <textarea {...props} rows={3} maxLength={2000} />)}

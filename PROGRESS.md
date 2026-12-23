@@ -1,11 +1,11 @@
-# PROGRESS — LMS ITNSA / Multi-Kompetisi
+# PROGRESS — LMS LKS TJK (Multi-Bidang)
 
 > Dokumen kesinambungan proyek. Perbarui setiap kali satu tugas agent dimulai, selesai, tertunda, atau gagal. Model AI berikutnya wajib membaca `AGENTS.md` dan file ini sebelum bekerja.
 
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 6, Tugas 6.1 selesai (23 Desember 2026); berikutnya Tugas 6.2.
+- **Fase aktif:** Fase 6, Tugas 6.2 selesai (23 Desember 2026); berikutnya Tugas 6.3.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -20,6 +20,7 @@ Website saat ini diketahui menggunakan React + Vite dan sebelumnya ditujukan unt
 
 Tujuan produk adalah mengubah website statis menjadi LMS yang mendukung:
 - Admin, instructor/guru, dan student.
+- LMS LKS TJK multi-bidang (keputusan 23 Desember 2026): ITNSA bidang pertama, IT Cabling dan bidang lain menyusul. Di UI "kompetisi" disebut **Bidang**; nama tabel, model, dan rute tetap `competitions`.
 - Multi-kompetisi; ITNSA menjadi kompetisi pertama.
 - Kelas dan keanggotaan siswa.
 - Materi dan modul.
@@ -95,7 +96,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 
 ### Fase 6 — Dashboard dan monitoring
 - [x] Dashboard siswa.
-- [ ] Dashboard instruktur.
+- [x] Dashboard instruktur.
 - [ ] Monitoring progress per kelas/siswa.
 - [ ] Rekap nilai dan aktivitas.
 - [ ] Dashboard admin.
@@ -494,16 +495,22 @@ Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanp
 - **Pemeriksaan:** `php artisan test` lulus (71 tes, 490 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: ringkasan dan nilai tampil benar, tidak ada error console.
 - **Git:** Tugas 5.3 sudah di-commit; Tugas 6.1 belum.
 
+### 23 Desember 2026 - Tugas 6.2 dashboard instruktur
+- **Hasil:** Beranda instruktur menampilkan per kelas yang diajar: siswa aktif, kiriman belum dinilai, dan tautan ke daftar kiriman.
+- **File diubah:** `app/Http/Controllers/DashboardController.php`, `app/Models/Classroom.php`, `resources/js/pages/Dashboard.jsx`, `tests/Feature/DashboardTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (72 tes, 514 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: ringkasan tampil benar.
+- **Git:** Tugas 6.1 sudah di-commit; Tugas 6.2 belum.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 6.2: Dashboard instruktur.**
+**Tugas 6.3: Rekap nilai per kelas.**
 
 Agent harus:
-1. Di beranda instruktur, tampilkan per kelas yang ditugaskan: jumlah siswa aktif, kiriman belum dinilai, dan tautan ke daftar kiriman.
-2. Hanya kelas miliknya; hindari query N+1.
+1. Untuk instruktur kelas dan admin: tabel siswa aktif berisi jumlah latihan dikirim, dinilai, dan rata-rata nilai (pagination), dengan tautan ke kirimannya.
+2. Hindari query N+1; hanya kelas yang berhak diakses (`ClassroomPolicy::manageStudents`).
 3. Tulis test isi dan pembatasan akses.
 
-**Di luar tugas ini:** progress per siswa, rekap nilai, dashboard admin.
+**Di luar tugas ini:** ekspor berkas, tandai materi selesai, dashboard admin.
 
 ## 9. Jangan Dikerjakan Dahulu
 

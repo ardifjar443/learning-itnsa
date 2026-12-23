@@ -67,4 +67,41 @@ class DashboardTest extends TestCase
         $this->actingAs($this->userWith(UserRole::Admin))->get('/dashboard')
             ->assertInertia(fn (Assert $page) => $page->where('classrooms', []));
     }
+
+    public function test_instruktur_hanya_melihat_ringkasan_kelasnya(): void
+    {
+        $this->withoutVite();
+        $competition = Competition::create(['slug' => 'itnsa', 'name' => 'ITNSA', 'is_active' => true]);
+        $lab = Module::create([
+            'competition_id' => $competition->id, 'slug' => 'linux', 'title' => 'Linux',
+            'short_title' => 'Linux', 'difficulty' => 'Pemula',
+        ])->learningItems()->create([
+            'type' => LearningItem::EXERCISE, 'slug' => 'a', 'title' => 'a', 'difficulty' => 'Pemula',
+            'duration' => '25 menit', 'body' => '## Isi',
+        ]);
+
+        $instructor = $this->userWith(UserRole::Instructor);
+        [$mine, $other] = array_map(fn (string $name) => Classroom::create(
+            ['competition_id' => $competition->id, 'name' => $name, 'period' => '2027']), ['A', 'B']);
+        $mine->instructors()->attach($instructor);
+
+        foreach ([[$mine, null, 'active'], [$mine, 80, 'inactive'], [$other, null, 'active']] as [$classroom, $score, $status]) {
+            $student = $this->userWith(UserRole::Student);
+            $classroom->students()->attach($student, ['status' => $status]);
+            $classroom->submissions()->create([
+                'learning_item_id' => $lab->id, 'user_id' => $student->id, 'answer' => 'x',
+                'submitted_at' => now(), 'score' => $score, 'graded_at' => $score === null ? null : now(),
+            ]);
+        }
+
+        $this->actingAs($instructor)->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->has('teaching', 1)
+            ->where('teaching.0.name', 'A')
+            ->where('teaching.0.students_count', 1)
+            ->where('teaching.0.ungraded_count', 1)
+            ->where('classrooms', []));
+
+        $this->actingAs($this->userWith(UserRole::Admin))->get('/dashboard')
+            ->assertInertia(fn (Assert $page) => $page->where('teaching', []));
+    }
 }

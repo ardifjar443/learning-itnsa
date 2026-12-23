@@ -20,7 +20,7 @@ export default function AppLayout({ children }) {
     ['/dashboard', 'Beranda', true],
     auth.user.isStudent && ['/my-classes', 'Kelas Diikuti'],
     auth.user.isInstructor && ['/classrooms', 'Kelas Saya'],
-    auth.user.isAdmin && ['/admin/competitions', 'Kompetisi'],
+    auth.user.isAdmin && ['/admin/competitions', 'Bidang'],
     auth.user.isAdmin && ['/admin/classrooms', 'Kelas'],
     auth.user.isAdmin && ['/admin/modules', 'Materi'],
     auth.user.isAdmin && ['/admin/users', 'Akun'],
@@ -34,7 +34,7 @@ export default function AppLayout({ children }) {
             <span className="brand-mark" aria-hidden="true"><img src={logo} alt="" /></span>
             <span className="brand-text">
               <strong>SMKN 1 Garut</strong>
-              <small>ITNSA Training Hub</small>
+              <small>LMS LKS TJK</small>
             </span>
           </Link>
 
@@ -69,7 +69,7 @@ export default function AppLayout({ children }) {
       <main className="main-content">{children}</main>
       <footer className="footer">
         <div className="shell footer-inner">
-          <span><strong>SMKN 1 Garut</strong> · Panduan Belajar Mandiri LKS ITNSA · © {new Date().getFullYear()}</span>
+          <span><strong>SMKN 1 Garut</strong> · LMS LKS TJK · © {new Date().getFullYear()}</span>
         </div>
       </footer>
     </div>

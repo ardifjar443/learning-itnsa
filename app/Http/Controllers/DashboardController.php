@@ -7,6 +7,7 @@ use App\Models\Classroom;
 use App\Models\LearningItem;
 use App\Models\Submission;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -20,7 +21,18 @@ class DashboardController extends Controller
         return Inertia::render('Dashboard', [
             'name' => $user->name,
             'classrooms' => $user->hasRole(UserRole::Student) ? $this->studentSummary($user) : [],
+            'teaching' => $user->hasRole(UserRole::Instructor) ? $this->instructorSummary($user) : [],
         ]);
+    }
+
+    private function instructorSummary(User $user): Collection
+    {
+        return Classroom::whereHas('instructors', fn ($query) => $query->whereKey($user->id))
+            ->withCount([
+                'students' => fn ($query) => $query->where('classroom_student.status', 'active'),
+                'submissions as ungraded_count' => fn ($query) => $query->whereNull('graded_at'),
+            ])
+            ->orderByDesc('period')->orderBy('name')->get(['id', 'name', 'period', 'is_active']);
     }
 
     // Tiga query tetap, berapa pun jumlah kelasnya.

@@ -1,0 +1,36 @@
+/* Variabel yang dipakai src/materials.css, dipetakan ke warna LMS. */
+.markdown-scope {
+    --text: var(--ink);
+    --text-secondary: var(--accent);
+    --surface-subtle: var(--subtle);
+    --border: var(--line);
+    --border-strong: var(--line-strong);
+    --done: var(--accent);
+    --done-bg: var(--subtle);
+    --done-border: var(--line-strong);
+    --net: var(--accent);
+    --net-soft: var(--subtle);
+    --linux: var(--accent);
+    --linux-soft: var(--subtle);
+    --warn: var(--ink);
+    --warn-soft: var(--subtle);
+    --code-bg: #001840;
+    --code-bar: #102a71;
+    --code-text: #fffdf0;
+    --code-border: rgb(255 253 240 / 0.24);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+[data-theme='dark'] .markdown-scope {
+    --text-secondary: #c4cad5;
+    --net: #aabbd9;
+    --code-bg: #03060b;
+    --code-bar: #0b1424;
+}
+
+/* Preflight Tailwind menghapus penanda daftar. */
+.markdown-scope .markdown ul { list-style: disc; }
+.markdown-scope .markdown ol { list-style: decimal; }

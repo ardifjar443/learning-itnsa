@@ -4,10 +4,11 @@ import remarkGfm from 'remark-gfm'
 import CodeBlock from './CodeBlock'
 import LearningCallout from './LearningCallout'
 import TopologyDiagram from './TopologyDiagram'
-import { useStored } from '../lib/content'
+// Bukan dari lib/content: file itu ikut membundel seluruh materi, sedangkan LMS juga memakai perender ini.
+import { useStored } from '../lib/useStored'
 
 // Path gambar lokal (mis. images/foo.svg) disesuaikan dengan base path Vite.
-const asset = (src = '') => (/^(https?:|data:)/.test(src) ? src : import.meta.env.BASE_URL + src.replace(/^\.?\//, ''))
+const asset = (src, base) => (/^(https?:|data:)/.test(src) ? src : base + src.replace(/^\.?\//, ''))
 
 function extractText(node) {
   if (typeof node === 'string') return node
@@ -56,15 +57,15 @@ function PreOrTopology({ children }) {
   return <CodeBlock>{children}</CodeBlock>
 }
 
-export default function MarkdownRenderer({ content, checklistKey }) {
+export default function MarkdownRenderer({ content, checklistKey, assetBase = import.meta.env.BASE_URL }) {
   const [checkedItems, , toggleCheck] = useStored(checklistKey || 'itnsa-inline-checks-temp', [])
 
   const components = useMemo(() => ({
     pre: PreOrTopology,
     blockquote: CalloutOrBlockquote,
-    img: ({ node, src, alt, ...props }) => (
+    img: ({ node, src = '', alt, ...props }) => (
       <figure className="md-figure">
-        <img {...props} src={asset(src)} alt={alt || ''} loading="lazy" />
+        <img {...props} src={asset(src, assetBase)} alt={alt || ''} loading="lazy" />
         {alt && <figcaption>{alt}</figcaption>}
       </figure>
     ),
@@ -93,7 +94,7 @@ export default function MarkdownRenderer({ content, checklistKey }) {
       }
       return <li className={className} {...props}>{children}</li>
     },
-  }), [checklistKey, checkedItems, toggleCheck])
+  }), [checklistKey, checkedItems, toggleCheck, assetBase])
 
   return (
     <div className="markdown">

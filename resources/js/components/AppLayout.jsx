@@ -22,6 +22,7 @@ export default function AppLayout({ children }) {
     auth.user.isInstructor && ['/classrooms', 'Kelas Saya'],
     auth.user.isAdmin && ['/admin/competitions', 'Kompetisi'],
     auth.user.isAdmin && ['/admin/classrooms', 'Kelas'],
+    auth.user.isAdmin && ['/admin/modules', 'Materi'],
     auth.user.isAdmin && ['/admin/users', 'Akun'],
   ].filter(Boolean) : [];
 

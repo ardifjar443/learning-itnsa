@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\ClassroomController;
 use App\Http\Controllers\Admin\CompetitionController;
+use App\Http\Controllers\Admin\LearningItemController;
+use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClassroomStudentController;
@@ -43,5 +45,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('competitions', CompetitionController::class)->only(['index', 'store', 'update']);
         Route::resource('users', UserController::class)->only(['index', 'store', 'update']);
         Route::resource('classrooms', ClassroomController::class)->only(['index', 'store', 'update']);
+        Route::resource('modules', ModuleController::class)->only(['index', 'show']);
+        Route::resource('items', LearningItemController::class)->only(['edit', 'update']);
     });
 });

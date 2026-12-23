@@ -1,5 +1,5 @@
 // Semua isi website dibaca dari file di src/content (lihat PROGRESS.MD untuk formatnya).
-import { useEffect, useState } from 'react'
+import { useStored } from './useStored'
 
 const roadmapFile = import.meta.glob('../content/roadmap.md', { eager: true, query: '?raw', import: 'default' })
 const competencyFile = import.meta.glob('../content/kompetensi.md', { eager: true, query: '?raw', import: 'default' })
@@ -138,26 +138,7 @@ export const competencies = stripComments(Object.values(competencyFile)[0] || ''
     return { id: `comp-${index + 1}`, label: raw }
   })
 
-// State yang tersimpan di browser.
-export function useStored(key, initial) {
-  const [value, setValue] = useState(() => {
-    try {
-      const raw = localStorage.getItem(key)
-      return raw ? JSON.parse(raw) : initial
-    } catch {
-      return initial
-    }
-  })
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value))
-    } catch { /* penyimpanan tidak tersedia */ }
-  }, [key, value])
-
-  const toggle = (id) => setValue((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]))
-  return [value, setValue, toggle]
-}
+export { useStored }
 
 const ACTIVITY_KEY = 'itnsa-recent-activity'
 

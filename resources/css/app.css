@@ -108,7 +108,7 @@
     .module-card-foot { @apply mt-auto pt-2; }
     .list-rows li { @apply flex flex-wrap items-center justify-between gap-3 border-line py-3 not-first:border-t; }
     .row-actions { @apply flex flex-wrap items-center gap-2; }
-    .pager { @apply mt-3 flex items-center gap-4 text-sm; }
+    .list-pager { @apply mt-3 flex items-center gap-4 text-sm; }
     .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-55; }
     .btn.primary { @apply bg-accent text-accent-ink hover:opacity-90; }
     .btn.secondary { @apply border-line-strong hover:bg-subtle; }

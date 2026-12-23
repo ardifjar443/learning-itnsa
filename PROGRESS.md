@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 4, Tugas 4.2 selesai termasuk migration dan impor MySQL (23 Desember 2026); berikutnya Tugas 4.3.
+- **Fase aktif:** Fase 4, Tugas 4.3 selesai (23 Desember 2026); berikutnya Tugas 4.4.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -440,16 +440,23 @@ Keputusan pengguna: isi materi pindah ke database; modul dipilih per kelas; ting
 - **Database:** Atas persetujuan pengguna, migration dan `content:import` dijalankan ke `lms_kompetisi`: 4 modul, 67 materi, 17 latihan (linux 43, network 33, troubleshooting 1, devops 7). Belum di-commit.
 - **Catatan:** Aset `images/topologi-dasar.svg` ditangani saat halaman baca dibuat.
 
+### 23 Desember 2026 - Tugas 4.3 halaman admin materi
+- **Hasil:** `/admin/modules`, daftar materi per modul (20 per halaman), dan `/admin/items/{item}/edit` (judul, ringkasan, isi Markdown, status terbit, pratinjau). Slug tidak bisa diubah.
+- **Keputusan:** Pratinjau memakai `MarkdownRenderer` situs statis dan `src/materials.css`, dimuat hanya saat dibuka; warnanya dipetakan di `resources/css/markdown.css`. `useStored` dipindah ke `src/lib/useStored.js` agar LMS tidak ikut membundel seluruh materi. `laravel-public/images/topologi-dasar.svg` adalah salinan dari `public/images/`.
+- **File dibuat/diubah:** `app/Http/Controllers/Admin/`, `routes/web.php`, `resources/js/`, `resources/css/`, `src/components/MarkdownRenderer.jsx`, `src/lib/`, `laravel-public/images/`, `tests/Feature/AdminContentTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (55 tes, 324 assertion); `pint`, `build:laravel`, dan build situs statis lulus. Di browser dengan SQLite sementara: daftar modul, pratinjau (topologi, gambar), mode gelap topologi, dan simpan berjalan; tidak ada error console. Situs statis hanya diperiksa lewat build.
+- **Belum:** Tambah/hapus materi; unggah gambar. Belum di-commit.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 4.3: Halaman admin edit materi.**
+**Tugas 4.4: Pilih modul per kelas.**
 
 Agent harus:
-1. Pakai tabel dan data yang sudah ada di `lms_kompetisi`.
-2. Di bawah `role:admin`: daftar modul, daftar materi/latihan per modul (pagination), ubah judul, ringkasan, isi Markdown, dan status terbit, dengan pratinjau memakai `MarkdownRenderer`.
-3. Tulis test otorisasi dan validasi.
+1. Di halaman admin kelas, tambah pilihan modul (tabel `classroom_module` sudah ada).
+2. Validasi di backend bahwa modul berasal dari kompetisi yang sama dengan kelas, termasuk saat kompetisi kelas diganti.
+3. Tulis test validasi dan otorisasi.
 
-**Di luar tugas ini:** tambah/hapus materi, pilihan modul per kelas, halaman baca siswa.
+**Di luar tugas ini:** halaman baca siswa dan instruktur (Tugas 4.5).
 
 ## 9. Jangan Dikerjakan Dahulu
 

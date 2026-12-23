@@ -19,7 +19,7 @@ export function Pager({ page }) {
   if (page.last_page <= 1) return null;
 
   return (
-    <nav className="pager">
+    <nav className="list-pager">
       {page.prev_page_url && <Link className="text-link" href={page.prev_page_url}>Sebelumnya</Link>}
       <span className="muted">Halaman {page.current_page} dari {page.last_page}</span>
       {page.next_page_url && <Link className="text-link" href={page.next_page_url}>Berikutnya</Link>}

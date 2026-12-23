@@ -26,7 +26,7 @@ export default function Activity({ classroom, student, modules, events }) {
   const crumbs = useClassCrumbs(classroom, true);
 
   return (
-    <Page title={student.name} eyebrow={`${classroom.name} · ${classroom.period}`} lead="Aktivitas belajar di kelas ini."
+    <Page title={student.name} lead="Aktivitas belajar di kelas ini."
       crumbs={[...crumbs, [`/classrooms/${classroom.id}/grades`, 'Rekap']]}>
       <ClassTabs classroom={classroom} active="grades" canManage />
 

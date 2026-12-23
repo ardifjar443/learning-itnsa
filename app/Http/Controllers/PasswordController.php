@@ -31,6 +31,6 @@ class PasswordController extends Controller
         $request->user()->update(['password' => $data['password']]);
         $request->session()->regenerate();
 
-        return back();
+        return back()->with('success', 'Password diganti.');
     }
 }

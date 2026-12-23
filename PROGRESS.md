@@ -604,6 +604,14 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Migration:** `000007`, `000008`. Sudah dijalankan di `lms_kompetisi` (23 Des 2026).
 - **Pemeriksaan:** `php artisan test` lulus (91 tes, 853 assertion); `pint` dan `build:laravel` lulus; dicek di browser (hapus, unggah gambar, kuis, riwayat).
 
+### 23 Desember 2026 - Tampilan dan UX CRUD dirombak
+- **Kerangka:** menu samping per peran (laci di HP); tamu memakai bilah atas. Font Plus Jakarta Sans, putih kebiruan, biru tua, aksen emas.
+- **CRUD seragam:** tombol Tambah di kanan atas, formulir di panel (`Dialog`), hapus lewat dialog konfirmasi (`DeleteButton`), notifikasi (`Toast`, session `success`). Cari/saring di Akun dan isi modul.
+- **Tamu:** halaman depan menampilkan judul materi per modul dan bulan roadmap; isi materi dan rincian roadmap tetap tertutup.
+- **Panduan admin:** kartu "Mulai dari sini" di beranda sampai semua langkah terisi.
+- **Catatan:** `src/materials.css` ikut dimuat di halaman baca dan tidak berlapis, jadi nama kelas LMS tidak boleh sama dengan kelasnya (`.sidebar`, `.reader` sudah diganti).
+- **Pemeriksaan:** `php artisan test` lulus (91 tes, 855 assertion); `pint` dan `build:laravel` lulus; dicek di browser desktop dan HP. Tanpa migration.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

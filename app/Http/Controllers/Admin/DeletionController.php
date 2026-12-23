@@ -27,7 +27,7 @@ class DeletionController extends Controller
             $user->delete();
         });
 
-        return back();
+        return back()->with('success', 'Akun dihapus.');
     }
 
     public function classroom(Classroom $classroom): RedirectResponse
@@ -40,7 +40,7 @@ class DeletionController extends Controller
             $classroom->delete();
         });
 
-        return back();
+        return back()->with('success', 'Kelas dihapus.');
     }
 
     public function module(Module $module): RedirectResponse
@@ -51,7 +51,7 @@ class DeletionController extends Controller
             'Modul ini masih berisi materi atau latihan. Hapus isinya dulu.');
         $module->delete();
 
-        return back();
+        return back()->with('success', 'Modul dihapus.');
     }
 
     public function item(LearningItem $item): RedirectResponse
@@ -60,7 +60,7 @@ class DeletionController extends Controller
             'Latihan ini sudah punya kiriman. Hilangkan centang Terbit untuk menyembunyikannya.');
         $item->delete();
 
-        return to_route('modules.show', $item->module_id);
+        return to_route('modules.show', $item->module_id)->with('success', 'Materi dihapus.');
     }
 
     private function refuse(bool $blocked, string $message): void

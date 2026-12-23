@@ -7,7 +7,7 @@ export default function Recap({ classroom, exercises, lessons, students }) {
   const crumbs = useClassCrumbs(classroom, true);
 
   return (
-    <Page title="Rekap Siswa" eyebrow={`${classroom.name} · ${classroom.period}`}
+    <Page title="Rekap Siswa"
       lead={`Aktivitas dan nilai siswa aktif: ${lessons} materi dan ${exercises} latihan.`} crumbs={crumbs}>
       <ClassTabs classroom={classroom} active="grades" canManage />
       <div className="card">

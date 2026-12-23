@@ -1,87 +1,84 @@
 import { router, useForm, usePage } from '@inertiajs/react';
+import { useState } from 'react';
 import { ClassTabs } from '../../components/ClassTabs';
-import { FieldError, Page, Pager } from '../../components/Page';
+import { Dialog, DialogActions } from '../../components/Dialog';
+import { AddButton, Empty, Field, Page, Pager } from '../../components/Page';
 import { useClassCrumbs } from '../../lib/classroom';
 
-// Tempel banyak siswa sekaligus. Akun baru hanya bisa dibuat admin.
-function ImportForm({ classroom }) {
-  const isAdmin = usePage().props.auth.user.isAdmin;
-  const { data, setData, post, processing, errors, reset, recentlySuccessful } = useForm({ list: '', password: '' });
+// Satu siswa lewat email.
+function AddOne({ classroom, close }) {
+  const { data, setData, post, processing, errors } = useForm({ email: '' });
 
   function submit(event) {
     event.preventDefault();
-    post(`/classrooms/${classroom.id}/students/import`, { preserveScroll: true, onSuccess: () => reset() });
+    post(`/classrooms/${classroom.id}/students`, { preserveScroll: true, onSuccess: close });
   }
 
   return (
-    <details className="card">
-      <summary><strong>Impor banyak siswa</strong></summary>
-      <form className="form-stack import-form" onSubmit={submit}>
-        <p className="muted small">
-          Satu siswa per baris: {isAdmin ? 'Nama, email. Bisa ditempel dari spreadsheet.' : 'email akun siswa yang sudah ada.'}
-        </p>
-        <label className="field">
-          Daftar siswa
-          <textarea rows={8} required value={data.list} onChange={(event) => setData('list', event.target.value)}
-            placeholder={isAdmin ? 'Ani Putri, ani@sekolah.sch.id' : 'ani@sekolah.sch.id'} />
-          <FieldError message={errors.list} />
-        </label>
-        {isAdmin && (
-          <label className="field">
-            Password awal untuk akun baru
-            <input type="password" autoComplete="new-password" value={data.password}
-              onChange={(event) => setData('password', event.target.value)} />
-            <FieldError message={errors.password} />
-          </label>
-        )}
-        <div className="row-actions">
-          <button type="submit" className="btn primary" disabled={processing}>Impor</button>
-          <span className="muted small" role="status">{recentlySuccessful ? 'Impor selesai.' : ''}</span>
-        </div>
-      </form>
-    </details>
+    <form className="form-stack" onSubmit={submit}>
+      <Field label="Email akun siswa" hint="Akunnya harus sudah ada." error={errors.email}>
+        <input type="email" required value={data.email} onChange={(event) => setData('email', event.target.value)} />
+      </Field>
+      <DialogActions processing={processing} onCancel={close} label="Tambahkan" />
+    </form>
+  );
+}
+
+// Tempel banyak siswa sekaligus. Akun baru hanya bisa dibuat admin.
+function AddMany({ classroom, close }) {
+  const isAdmin = usePage().props.auth.user.isAdmin;
+  const { data, setData, post, processing, errors } = useForm({ list: '', password: '' });
+
+  function submit(event) {
+    event.preventDefault();
+    post(`/classrooms/${classroom.id}/students/import`, { preserveScroll: true, onSuccess: close });
+  }
+
+  return (
+    <form className="form-stack" onSubmit={submit}>
+      <Field label="Daftar siswa" error={errors.list}
+        hint={isAdmin ? 'Satu per baris: Nama, email. Bisa ditempel dari spreadsheet.' : 'Satu email akun siswa per baris.'}>
+        <textarea rows={10} required value={data.list} onChange={(event) => setData('list', event.target.value)}
+          placeholder={isAdmin ? 'Ani Putri, ani@sekolah.sch.id' : 'ani@sekolah.sch.id'} />
+      </Field>
+      {isAdmin && (
+        <Field label="Password awal untuk akun baru" hint="Dipakai semua akun baru. Minta siswa menggantinya." error={errors.password}>
+          <input type="password" autoComplete="new-password" value={data.password}
+            onChange={(event) => setData('password', event.target.value)} />
+        </Field>
+      )}
+      <DialogActions processing={processing} onCancel={close} label="Impor" />
+    </form>
   );
 }
 
 export default function Students({ classroom, students }) {
   const crumbs = useClassCrumbs(classroom, true);
-  const { data, setData, post, processing, errors, reset } = useForm({ email: '' });
-
-  function submit(event) {
-    event.preventDefault();
-    post(`/classrooms/${classroom.id}/students`, { preserveScroll: true, onSuccess: () => reset() });
-  }
+  const [mode, setMode] = useState(null);
+  const close = () => setMode(null);
 
   function setStatus(student, status) {
     router.patch(`/classrooms/${classroom.id}/students/${student.id}`, { status }, { preserveScroll: true });
   }
 
   return (
-    <Page title={`${classroom.name} · ${classroom.period}`} eyebrow={classroom.competition} crumbs={crumbs}>
+    <Page title="Siswa" lead={`${classroom.name} · ${classroom.period}, ${classroom.competition}`} crumbs={crumbs}
+      actions={<AddButton onClick={() => setMode('one')}>Tambah siswa</AddButton>}>
       <ClassTabs classroom={classroom} active="students" canManage />
 
-      <form className="card form-stack" onSubmit={submit}>
-        <h2>Tambah siswa</h2>
-        <label className="field">
-          Email akun siswa
-          <input type="email" required value={data.email} onChange={(event) => setData('email', event.target.value)} />
-          <FieldError message={errors.email} />
-        </label>
-        <div><button type="submit" className="btn primary" disabled={processing}>Tambahkan</button></div>
-      </form>
-
-      <ImportForm classroom={classroom} />
-
-      <div className="card">
-        <h2>Siswa</h2>
-        {students.data.length === 0 && <p className="muted">Belum ada siswa.</p>}
-        <ul className="list-rows">
+      <div className="list-panel">
+        {students.data.length === 0 && <Empty title="Belum ada siswa">Tambahkan satu per satu atau tempel daftarnya.</Empty>}
+        <ul>
           {students.data.map((student) => (
             <li key={student.id}>
-              <div>
+              <span className="avatar" aria-hidden="true">{student.name.charAt(0).toUpperCase()}</span>
+              <div className="item-main">
                 <h3>{student.name}</h3>
-                <p className="muted small">{student.email} · {student.status === 'active' ? 'Aktif' : 'Nonaktif'}</p>
+                <p>{student.email}</p>
               </div>
+              <span className={`badge ${student.status === 'active' ? 'good' : ''}`}>
+                {student.status === 'active' ? 'Aktif' : 'Dikeluarkan'}
+              </span>
               <button type="button" className="btn secondary"
                 onClick={() => setStatus(student, student.status === 'active' ? 'inactive' : 'active')}>
                 {student.status === 'active' ? 'Keluarkan' : 'Aktifkan lagi'}
@@ -91,6 +88,20 @@ export default function Students({ classroom, students }) {
         </ul>
         <Pager page={students} />
       </div>
+
+      <Dialog open={mode !== null} title="Tambah siswa" onClose={close}>
+        <div className="px-5 pt-4">
+          <div className="segmented" role="group" aria-label="Cara menambah">
+            {[['one', 'Satu siswa'], ['many', 'Banyak sekaligus']].map(([value, label]) => (
+              <button key={value} type="button" className={mode === value ? 'active' : undefined}
+                aria-pressed={mode === value} onClick={() => setMode(value)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {mode === 'many' ? <AddMany classroom={classroom} close={close} /> : <AddOne classroom={classroom} close={close} />}
+      </Dialog>
     </Page>
   );
 }

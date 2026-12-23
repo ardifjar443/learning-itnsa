@@ -61,7 +61,7 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
   }
 
   return (
-    <Page wide title="Materi" eyebrow={`${classroom.name} · ${classroom.period}`} crumbs={crumbs}
+    <Page wide title="Materi" crumbs={crumbs}
       lead="Pilih modul, lalu ikuti urutan bulannya sesuai roadmap.">
       <ClassTabs classroom={classroom} active="materials" canManage={canManage} />
 

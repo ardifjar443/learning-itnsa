@@ -147,7 +147,7 @@ class GradingController extends Controller
             $current->logGrade('graded', $request->user()->id);
         });
 
-        return back();
+        return back()->with('success', 'Nilai disimpan.');
     }
 
     // Buka lagi: siswa boleh mengirim ulang.
@@ -162,7 +162,7 @@ class GradingController extends Controller
             });
         }
 
-        return back();
+        return back()->with('success', 'Kiriman dibuka lagi.');
     }
 
     private function offeredItems(Classroom $classroom): Builder

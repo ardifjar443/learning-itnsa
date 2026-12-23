@@ -139,7 +139,7 @@ export default function Roadmap({ classroom, competition, roadmap, modules, done
   }, []);
 
   return (
-    <Page wide title="Peta Jalur Belajar" eyebrow={`${classroom.name} · ${classroom.period}`} crumbs={crumbs}
+    <Page wide title="Peta Jalur Belajar" crumbs={crumbs}
       lead={`Urutan belajar ${competition} per bulan. Klik kotak bulan untuk membuka materinya.`}>
       <ClassTabs classroom={classroom} active="roadmap" canManage={canManage} />
 

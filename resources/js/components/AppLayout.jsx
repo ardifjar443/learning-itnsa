@@ -1,12 +1,12 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { KeyRound, Menu, Moon, Sun, X } from 'lucide-react';
+import {
+  BookOpen, FileText, GraduationCap, House, KeyRound, Layers, LogIn, LogOut, Menu, Moon, Shapes, Sun, Users, X,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import logo from '../../images/logo.png';
+import { Toast } from './Toast';
 
-// Padanan TopNavigation + AppLayout situs statis; gayanya di resources/css/app.css (Tailwind).
-export default function AppLayout({ children }) {
-  const { props: { auth }, url } = usePage();
-  const [open, setOpen] = useState(false);
+function useTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') ?? 'light');
 
   useEffect(() => {
@@ -16,66 +16,129 @@ export default function AppLayout({ children }) {
     } catch { /* penyimpanan tidak tersedia */ }
   }, [theme]);
 
-  const links = auth.user ? [
-    ['/dashboard', 'Beranda', true],
-    auth.user.isStudent && ['/my-classes', 'Kelas Diikuti'],
-    auth.user.isInstructor && ['/classrooms', 'Kelas Saya'],
-    auth.user.isAdmin && ['/admin/competitions', 'Bidang'],
-    auth.user.isAdmin && ['/admin/classrooms', 'Kelas'],
-    (auth.user.isAdmin || auth.user.isInstructor) && ['/admin/modules', auth.user.isAdmin ? 'Materi' : 'Kelola Materi'],
-    auth.user.isAdmin && ['/admin/users', 'Akun'],
-  ].filter(Boolean) : [];
+  return [theme, () => setTheme(theme === 'dark' ? 'light' : 'dark')];
+}
+
+function Brand({ href }) {
+  return (
+    <Link className="brand" href={href}>
+      <img src={logo} alt="" width="36" height="36" />
+      <span>
+        <strong>LMS LKS TJK</strong>
+        <small>SMKN 1 Garut</small>
+      </span>
+    </Link>
+  );
+}
+
+function ThemeButton({ theme, toggle, text }) {
+  const Icon = theme === 'dark' ? Sun : Moon;
+  const label = theme === 'dark' ? 'Mode terang' : 'Mode gelap';
+
+  return (
+    <button type="button" className={text ? 'side-link' : 'icon-btn'} onClick={toggle} aria-label={label} title={label}>
+      <Icon size={18} aria-hidden="true" /> {text && label}
+    </button>
+  );
+}
+
+// Tamu memakai bilah atas; pengguna yang masuk memakai menu samping.
+export default function AppLayout({ children }) {
+  const { props: { auth }, url } = usePage();
+  const [theme, toggleTheme] = useTheme();
+  const [open, setOpen] = useState(false);
+  const path = url.split('?')[0];
+
+  useEffect(() => {
+    setOpen(false);
+  }, [url]);
+
+  if (!auth.user) {
+    return (
+      <div className="guest">
+        <header className="guest-bar">
+          <div className="shell">
+            <Brand href="/" />
+            <div className="row-actions">
+              <ThemeButton theme={theme} toggle={toggleTheme} />
+              {path !== '/login' && (
+                <Link className="btn primary" href="/login"><LogIn size={16} aria-hidden="true" /> Masuk</Link>
+              )}
+            </div>
+          </div>
+        </header>
+        <main className="guest-main">{children}</main>
+        <footer className="footer"><div className="shell">SMKN 1 Garut, {new Date().getFullYear()}</div></footer>
+      </div>
+    );
+  }
+
+  const { isAdmin, isInstructor, isStudent } = auth.user;
+  const groups = [
+    [null, [['/dashboard', 'Beranda', House]]],
+    ['Belajar', isStudent && [['/my-classes', 'Kelas diikuti', BookOpen]]],
+    ['Mengajar', isInstructor && [
+      ['/classrooms', 'Kelas saya', GraduationCap],
+      !isAdmin && ['/admin/modules', 'Materi', FileText],
+    ]],
+    ['Kelola', isAdmin && [
+      ['/admin/competitions', 'Bidang', Shapes],
+      ['/admin/modules', 'Materi', FileText],
+      ['/admin/users', 'Akun', Users],
+      ['/admin/classrooms', 'Kelas', Layers],
+    ]],
+  ].filter(([, links]) => links);
+  // "/classrooms/1/..." milik menu kelas sesuai peran.
+  const classHome = isAdmin ? '/admin/classrooms' : isInstructor ? '/classrooms' : '/my-classes';
+  const current = path.startsWith('/classrooms/') ? classHome
+    : path.startsWith('/admin/items') ? '/admin/modules' : path;
+  const active = (href) => current === href || (href.startsWith('/admin/') && current.startsWith(`${href}/`));
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="shell nav">
-          <Link className="brand" href={auth.user ? '/dashboard' : '/'}>
-            <span className="brand-mark" aria-hidden="true"><img src={logo} alt="" /></span>
-            <span className="brand-text">
-              <strong>SMKN 1 Garut</strong>
-              <small>LMS LKS TJK</small>
-            </span>
-          </Link>
-
-          <div className="nav-right">
-            {auth.user && (
-              <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Navigasi utama">
-                {links.map(([href, label]) => (
-                  <Link key={href} href={href} onClick={() => setOpen(false)}
-                    className={url.split('?')[0].startsWith(href) ? 'active' : undefined}>
-                    {label}
-                  </Link>
-                ))}
-              </nav>
-            )}
-            <button type="button" className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}>
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-              <span className="theme-label">{theme === 'dark' ? 'Terang' : 'Gelap'}</span>
-            </button>
-            {!auth.user && url !== '/login' && <Link className="btn primary" href="/login">Masuk</Link>}
-            {auth.user && (
-              <>
-                <Link className="theme-btn" href="/password" aria-label="Ganti password" title="Ganti password">
-                  <KeyRound size={16} aria-hidden="true" />
-                </Link>
-                <button type="button" className="theme-btn" onClick={() => router.post('/logout')}>Keluar</button>
-                <button type="button" className="menu-btn" onClick={() => setOpen(!open)}
-                  aria-label={open ? 'Tutup menu' : 'Buka menu'} aria-expanded={open}>
-                  {open ? <X size={18} /> : <Menu size={18} />}
-                </button>
-              </>
-            )}
-          </div>
-        </div>
+      <header className="mobile-bar">
+        <button type="button" className="icon-btn" onClick={() => setOpen(true)} aria-label="Buka menu" aria-expanded={open}>
+          <Menu size={20} />
+        </button>
+        <Brand href="/dashboard" />
+        <ThemeButton theme={theme} toggle={toggleTheme} />
       </header>
-      <main className="main-content">{children}</main>
-      <footer className="footer">
-        <div className="shell footer-inner">
-          <span><strong>SMKN 1 Garut</strong> · LMS LKS TJK · © {new Date().getFullYear()}</span>
+
+      {open && <button type="button" className="scrim" onClick={() => setOpen(false)} aria-label="Tutup menu" />}
+
+      <aside className={`app-menu ${open ? 'open' : ''}`}>
+        <div className="app-menu-head">
+          <Brand href="/dashboard" />
+          <button type="button" className="icon-btn lg:hidden" onClick={() => setOpen(false)} aria-label="Tutup menu">
+            <X size={18} />
+          </button>
         </div>
-      </footer>
+        <nav aria-label="Navigasi utama">
+          {groups.map(([title, links]) => (
+            <div key={title ?? 'utama'}>
+              {title && <p>{title}</p>}
+              {links.filter(Boolean).map(([href, label, Icon]) => (
+                <Link key={href} href={href} className={`side-link ${active(href) ? 'active' : ''}`}
+                  aria-current={active(href) ? 'page' : undefined}>
+                  <Icon size={18} aria-hidden="true" /> {label}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="app-menu-foot">
+          <ThemeButton theme={theme} toggle={toggleTheme} text />
+          <Link className={`side-link ${path === '/password' ? 'active' : ''}`} href="/password">
+            <KeyRound size={18} aria-hidden="true" /> Ganti password
+          </Link>
+          <button type="button" className="side-link" onClick={() => router.post('/logout')}>
+            <LogOut size={18} aria-hidden="true" /> Keluar
+          </button>
+        </div>
+      </aside>
+
+      <main className="main-content">{children}</main>
+      <Toast />
     </div>
   );
 }

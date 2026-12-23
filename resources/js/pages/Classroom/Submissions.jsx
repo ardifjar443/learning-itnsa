@@ -7,7 +7,7 @@ export default function Submissions({ classroom, submissions }) {
   const crumbs = useClassCrumbs(classroom, true);
 
   return (
-    <Page title="Kiriman Siswa" eyebrow={`${classroom.name} · ${classroom.period}`}
+    <Page title="Kiriman Siswa"
       lead="Jawaban latihan; yang belum dinilai di atas." crumbs={crumbs}>
       <ClassTabs classroom={classroom} active="submissions" canManage />
       <div className="card">

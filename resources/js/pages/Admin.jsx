@@ -4,7 +4,7 @@ import { Page } from '../components/Page';
 
 export default function Admin() {
   return (
-    <Page title="Halaman admin" eyebrow="Admin" lead="Hanya akun dengan peran admin yang bisa membuka halaman ini.">
+    <Page title="Halaman admin" lead="Hanya akun dengan peran admin yang bisa membuka halaman ini.">
       <div className="module-grid">
         <MenuCard href="/admin/competitions" icon={Shapes} title="Bidang" text="Tambah, ubah, dan aktifkan bidang lomba." />
         <MenuCard href="/admin/classrooms" icon={Layers} title="Kelas" text="Buat kelas dan tugaskan instruktur." />

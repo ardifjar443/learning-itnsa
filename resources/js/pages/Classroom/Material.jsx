@@ -42,7 +42,7 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
   const onHeadings = useCallback((list) => setHeadings(list), []);
 
   return (
-    <div className="shell page reader">
+    <div className="read-layout pt-6 pb-20">
       <Head title={item.title} />
 
       <aside className="reader-side">
@@ -76,14 +76,16 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
       <article className="reader-main">
         <Breadcrumbs items={[...crumbs, [listUrl, module.title]]} />
         <header className="page-header">
-          <span className="eyebrow">{kind} · {item.level} · {item.duration}</span>
+          <div>
           <h1>{item.title}</h1>
+          <p className="small muted">{kind}, {item.level}, {item.duration}</p>
           {item.summary && <p className="lead">{item.summary}</p>}
           {item.month && (
             <Link className="chip-link" href={`${base}/roadmap#bulan-${item.month}`}>
               <Map size={14} aria-hidden="true" /> Roadmap {monthName(item.month)}
             </Link>
           )}
+          </div>
         </header>
         {item.prerequisites && <p className="notice">Prasyarat: {item.prerequisites}</p>}
         {item.tools && <p className="notice">Alat: {item.tools}</p>}

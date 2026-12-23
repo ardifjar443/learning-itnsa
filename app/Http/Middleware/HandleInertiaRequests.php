@@ -38,7 +38,9 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'flash' => fn () => $request->session()->get('success'),
             'auth' => fn () => ['user' => $request->user() ? [
+                'id' => $request->user()->id,
                 'isAdmin' => $request->user()->hasRole(UserRole::Admin),
                 'isInstructor' => $request->user()->hasRole(UserRole::Instructor),
                 'isStudent' => $request->user()->hasRole(UserRole::Student),

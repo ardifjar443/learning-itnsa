@@ -15,14 +15,15 @@ class HomeTest extends TestCase
     public function test_tamu_hanya_melihat_bidang_aktif_dan_pengguna_dialihkan(): void
     {
         $this->withoutVite();
-        Competition::create(['slug' => 'itnsa', 'name' => 'ITNSA', 'is_active' => true, 'roadmap' => 'rahasia']);
+        Competition::create(['slug' => 'itnsa', 'name' => 'ITNSA', 'is_active' => true, 'roadmap' => "## 2027-01 | Dasar\n### Tujuan\nrahasia"]);
         Competition::create(['slug' => 'draf', 'name' => 'Draf']);
 
         $this->get('/')->assertInertia(fn (Assert $page) => $page
             ->component('Home')
             ->has('competitions', 1)
             ->where('competitions.0.name', 'ITNSA')
-            ->missing('competitions.0.roadmap'));
+            ->missing('competitions.0.roadmap')
+            ->where('competitions.0.months', [['id' => '2027-01', 'title' => 'Dasar']]));
 
         $this->actingAs(User::factory()->create())->get('/')->assertRedirect('/dashboard');
     }

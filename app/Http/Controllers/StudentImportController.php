@@ -83,7 +83,7 @@ class StudentImportController extends Controller
             $classroom->students()->syncWithoutDetaching(array_fill_keys($ids, ['status' => 'active']));
         });
 
-        return back();
+        return back()->with('success', 'Impor selesai.');
     }
 
     // Pemisah koma, titik koma, atau tab (tempel dari spreadsheet). Email selalu kolom terakhir.

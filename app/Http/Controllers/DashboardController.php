@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Models\Classroom;
 use App\Models\Competition;
 use App\Models\LearningItem;
+use App\Models\Module;
 use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -39,6 +40,7 @@ class DashboardController extends Controller
             'instructors' => (int) ($roles[UserRole::Instructor->value] ?? 0),
             'competitions' => Competition::where('is_active', true)->count(),
             'classrooms' => Classroom::where('is_active', true)->count(),
+            'modules' => Module::count(),
             'published' => LearningItem::where('is_published', true)->count(),
             'drafts' => LearningItem::where('is_published', false)->count(),
             'ungraded' => Submission::whereNull('graded_at')->count(),

@@ -18,10 +18,17 @@ use Inertia\Response;
 
 class UserController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $search = trim((string) $request->query('cari'));
+        $role = UserRole::tryFrom((string) $request->query('peran'));
+
         return Inertia::render('Admin/Users', [
-            'users' => User::with('roleAssignments')->orderBy('name')->orderBy('id')->paginate(20)
+            'users' => User::with('roleAssignments')->orderBy('name')->orderBy('id')
+                ->when($search !== '', fn ($query) => $query->where(
+                    fn ($match) => $match->whereLike('name', "%{$search}%")->orWhereLike('email', "%{$search}%")))
+                ->when($role, fn ($query) => $query->whereRelation('roleAssignments', 'role', $role))
+                ->paginate(20)->withQueryString()
                 ->through(fn (User $user) => [
                     'id' => $user->id,
                     'name' => $user->name,
@@ -29,6 +36,7 @@ class UserController extends Controller
                     'roles' => $user->roleAssignments->pluck('role'),
                 ]),
             'roles' => array_column(UserRole::cases(), 'value'),
+            'filters' => ['cari' => $search, 'peran' => $role?->value ?? ''],
         ]);
     }
 
@@ -38,7 +46,7 @@ class UserController extends Controller
 
         DB::transaction(fn () => $this->syncRoles(User::create($data), $data['roles']));
 
-        return back();
+        return back()->with('success', 'Akun ditambahkan.');
     }
 
     public function update(Request $request, User $user): RedirectResponse
@@ -68,7 +76,7 @@ class UserController extends Controller
         // Admin yang mencabut perannya sendiri tidak boleh lagi di halaman ini.
         return $user->is($request->user()) && ! $user->hasRole(UserRole::Admin)
             ? redirect()->route('dashboard')
-            : back();
+            : back()->with('success', 'Akun disimpan.');
     }
 
     private function validated(Request $request, ?User $user = null): array

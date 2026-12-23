@@ -67,7 +67,7 @@ class ClassroomStudentController extends Controller
         // Baris nonaktif yang lama diaktifkan lagi.
         $classroom->students()->syncWithoutDetaching([$student->id => ['status' => 'active']]);
 
-        return back();
+        return back()->with('success', 'Siswa ditambahkan.');
     }
 
     public function update(Request $request, Classroom $classroom, User $user): RedirectResponse
@@ -75,10 +75,11 @@ class ClassroomStudentController extends Controller
         Gate::authorize('manageStudents', $classroom);
         abort_unless($classroom->students()->whereKey($user->id)->exists(), 404);
 
-        $classroom->students()->updateExistingPivot($user->id, $request->validate([
+        $data = $request->validate([
             'status' => ['required', Rule::in(['active', 'inactive'])],
-        ]));
+        ]);
+        $classroom->students()->updateExistingPivot($user->id, $data);
 
-        return back();
+        return back()->with('success', $data['status'] === 'active' ? 'Siswa diaktifkan lagi.' : 'Siswa dikeluarkan dari kelas.');
     }
 }

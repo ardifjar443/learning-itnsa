@@ -36,7 +36,7 @@ class LearningItemController extends Controller
             'is_published' => false,
         ]);
 
-        return to_route('items.edit', $item);
+        return to_route('items.edit', $item)->with('success', 'Draf dibuat. Tulis isinya, lalu centang Terbit.');
     }
 
     public function edit(LearningItem $item): Response
@@ -68,7 +68,7 @@ class LearningItemController extends Controller
 
         $item->update($data);
 
-        return back();
+        return back()->with('success', 'Materi disimpan.');
     }
 
     // $presence: isian jadwal boleh tidak dikirim saat mengubah.

@@ -1,9 +1,8 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
-  ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ClipboardCheck, FileText, FlaskConical,
-  GraduationCap, Inbox, Layers, ListChecks, Map, Send, Shapes, Target, Users,
+  ArrowRight, Award, BookOpen, CheckCircle2, ClipboardCheck, FileText, FlaskConical,
+  GraduationCap, Inbox, Layers, Map, Send, Shapes, Target, Users,
 } from 'lucide-react';
-import { MenuCard } from '../components/MenuCard';
 import { StatTile } from '../components/StatTile';
 import { monthName, parseRoadmap } from '../lib/roadmap';
 
@@ -131,10 +130,35 @@ function TeachingClass({ classroom }) {
   );
 }
 
+// Urutan menyiapkan LMS; hilang sendiri setelah semua langkah terisi.
+function Setup({ admin }) {
+  const steps = [
+    [admin.competitions, 'Aktifkan bidang lomba', '/admin/competitions', 'Buka Bidang'],
+    [admin.modules && admin.published, 'Siapkan modul dan terbitkan materi', '/admin/modules', 'Buka Materi'],
+    [admin.instructors && admin.students, 'Buat akun instruktur dan siswa', '/admin/users', 'Buka Akun'],
+    [admin.classrooms, 'Buat kelas, lalu masukkan siswanya', '/admin/classrooms', 'Buka Kelas'],
+  ];
+
+  if (steps.every(([count]) => count > 0)) return null;
+
+  return (
+    <section className="setup">
+      <header><h2>Mulai dari sini</h2><p className="muted small">Kerjakan berurutan.</p></header>
+      <ol>
+        {steps.map(([count, label, href, action], index) => (
+          <li key={label}>
+            <span className={`step-dot ${count > 0 ? 'done' : ''}`}>{count > 0 ? <CheckCircle2 size={16} aria-label="Selesai" /> : index + 1}</span>
+            <span className="item-main">{label}</span>
+            <Link className="btn secondary" href={href}>{action}</Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export default function Dashboard({ name, classrooms, teaching, pending, admin }) {
   const { auth } = usePage().props;
-  const roles = [auth.user.isAdmin && 'Admin', auth.user.isInstructor && 'Instruktur', auth.user.isStudent && 'Siswa']
-    .filter(Boolean);
   const hour = now.getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
   const today = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -144,16 +168,13 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin }
     : todo ? `Masih ada ${todo} latihan yang bisa Anda kerjakan.` : 'Tidak ada tugas yang menunggu.';
 
   return (
-    <div className="shell page">
+    <div className="page">
       <Head title="Beranda" />
-      <div className="banner">
-        <div>
-          <p className="banner-date"><CalendarDays size={14} aria-hidden="true" /> {today}</p>
-          <h1>{greeting}, {name}</h1>
-          <p>{message}</p>
-        </div>
-        <span className="banner-role">{roles.join(' · ')}</span>
-      </div>
+      <header className="greeting">
+        <h1>{greeting}, {name}</h1>
+        <p className="lead">{today}. {message}</p>
+      </header>
+      {admin && <Setup admin={admin} />}
 
       {auth.user.isStudent && (
         <section className="section">
@@ -208,12 +229,6 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin }
             <StatTile icon={ClipboardCheck} value={admin.ungraded} label="Belum dinilai" />
           </div>
           {admin.drafts > 0 && <p className="muted small">{admin.drafts} materi masih draf.</p>}
-          <div className="module-grid">
-            <MenuCard href="/admin/competitions" icon={Shapes} title="Bidang" text="Bidang lomba dan roadmapnya." />
-            <MenuCard href="/admin/classrooms" icon={Layers} title="Kelas" text="Kelas, instruktur, dan modul." />
-            <MenuCard href="/admin/modules" icon={ListChecks} title="Materi" text="Modul, materi, dan latihan." />
-            <MenuCard href="/admin/users" icon={Send} title="Akun" text="Buat akun dan atur peran." />
-          </div>
         </section>
       )}
     </div>

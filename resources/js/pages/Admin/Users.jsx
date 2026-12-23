@@ -1,25 +1,32 @@
-import { Link, useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
+import { Pencil } from 'lucide-react';
 import { useState } from 'react';
-import { DeleteButton, DeleteError } from '../../components/DeleteButton';
-import { Page, Pager } from '../../components/Page';
+import { DeleteButton } from '../../components/DeleteButton';
+import { Dialog, DialogActions } from '../../components/Dialog';
+import { AddButton, Empty, Field, FieldError, Page, Pager, SearchBox } from '../../components/Page';
+import { useServerFilter } from '../../lib/useServerFilter';
 
 const emptyForm = { name: '', email: '', password: '', password_confirmation: '', roles: ['student'] };
+const roleNames = { admin: 'Admin', instructor: 'Instruktur', student: 'Siswa' };
 
-export default function Users({ users, roles }) {
+export default function Users({ users, roles, filters }) {
   const [editing, setEditing] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [filter, setFilter] = useServerFilter('/admin/users', filters);
   const form = useForm(emptyForm);
   const { data, setData, errors, processing } = form;
   const rolesError = errors.roles ?? Object.entries(errors).find(([key]) => key.startsWith('roles.'))?.[1];
 
-  function edit(user) {
+  function show(user) {
     setEditing(user);
     form.clearErrors();
     setData(user ? { ...emptyForm, name: user.name, email: user.email, roles: user.roles } : emptyForm);
+    setOpen(true);
   }
 
   function submit(event) {
     event.preventDefault();
-    const options = { preserveScroll: true, onSuccess: () => edit(null) };
+    const options = { preserveScroll: true, onSuccess: () => setOpen(false) };
 
     if (editing) {
       form.put(`/admin/users/${editing.id}`, options);
@@ -32,61 +39,69 @@ export default function Users({ users, roles }) {
     setData('roles', checked ? [...data.roles, role] : data.roles.filter((item) => item !== role));
   }
 
-  const field = (name, label, props) => (
-    <label className="field">
-      {label}
+  const input = (name, label, props, hint) => (
+    <Field label={label} hint={hint} error={errors[name]}>
       <input {...props} value={data[name]} onChange={(event) => setData(name, event.target.value)} />
-      {errors[name] && <span role="alert" className="form-error">{errors[name]}</span>}
-    </label>
+    </Field>
   );
+  const myId = usePage().props.auth.user.id;
 
   return (
-    <Page title="Akun" eyebrow="Admin" lead="Akun admin, instruktur, dan siswa." back={['/admin', 'Kembali ke admin']}>
-      <DeleteError />
-      <div className="card">
-        <ul className="list-rows">
+    <Page title="Akun" lead="Semua admin, instruktur, dan siswa." actions={<AddButton onClick={() => show(null)}>Tambah akun</AddButton>}>
+      <div className="toolbar">
+        <SearchBox label="Cari nama atau email" value={filter.cari} onChange={(value) => setFilter('cari', value)} />
+        <select aria-label="Saring peran" value={filter.peran} onChange={(event) => setFilter('peran', event.target.value)}>
+          <option value="">Semua peran</option>
+          {roles.map((role) => <option key={role} value={role}>{roleNames[role]}</option>)}
+        </select>
+      </div>
+
+      <div className="list-panel">
+        {users.data.length === 0 && <Empty title="Tidak ada akun yang cocok">Ubah kata cari atau saringan peran.</Empty>}
+        <ul>
           {users.data.map((user) => (
             <li key={user.id}>
-              <div>
+              <span className="avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>
+              <div className="item-main">
                 <h3>{user.name}</h3>
-                <p className="muted small">{user.email} · {user.roles.join(', ')}</p>
+                <p>{user.email}</p>
               </div>
+              {user.roles.map((role) => <span key={role} className="badge">{roleNames[role]}</span>)}
               <div className="row-actions">
-                <button type="button" className="btn secondary" onClick={() => edit(user)}>Ubah</button>
-                <DeleteButton url={`/admin/users/${user.id}`} name={user.name} />
+                <button type="button" className="btn secondary" onClick={() => show(user)}>
+                  <Pencil size={15} aria-hidden="true" /> Ubah
+                </button>
+                {user.id !== myId && <DeleteButton url={`/admin/users/${user.id}`} kind="akun" name={user.name} />}
               </div>
             </li>
           ))}
         </ul>
-
         <Pager page={users} />
       </div>
 
-      <form onSubmit={submit} className="card form-stack">
-        <h2>{editing ? `Ubah ${editing.name}` : 'Tambah akun'}</h2>
-        {field('name', 'Nama', { required: true, maxLength: 255 })}
-        {field('email', 'Email', { required: true, type: 'email', autoComplete: 'off' })}
-        {field('password', editing ? 'Password baru (kosongkan jika tidak diganti)' : 'Password (minimal 8 karakter)',
-          { required: !editing, type: 'password', autoComplete: 'new-password' })}
-        {field('password_confirmation', 'Ulangi password', { required: !editing, type: 'password', autoComplete: 'new-password' })}
-
-        <fieldset className="checks">
-          <legend>Peran</legend>
-          {roles.map((role) => (
-            <label key={role}>
-              <input type="checkbox" checked={data.roles.includes(role)}
-                onChange={(event) => toggleRole(role, event.target.checked)} />
-              {role}
-            </label>
-          ))}
-          {rolesError && <p role="alert" className="form-error">{rolesError}</p>}
-        </fieldset>
-
-        <div className="row-actions">
-          <button type="submit" disabled={processing} className="btn primary">Simpan</button>
-          {editing && <button type="button" className="btn secondary" onClick={() => edit(null)}>Batal</button>}
-        </div>
-      </form>
+      <Dialog open={open} title={editing ? 'Ubah akun' : 'Tambah akun'} hint={editing?.email} onClose={() => setOpen(false)}>
+        <form onSubmit={submit} className="form-stack">
+          {input('name', 'Nama', { required: true, maxLength: 255 })}
+          {input('email', 'Email', { required: true, type: 'email', autoComplete: 'off' })}
+          <fieldset className="checks stacked">
+            <legend>Peran</legend>
+            {roles.map((role) => (
+              <label key={role}>
+                <input type="checkbox" checked={data.roles.includes(role)}
+                  onChange={(event) => toggleRole(role, event.target.checked)} />
+                {roleNames[role]}
+              </label>
+            ))}
+            <FieldError message={rolesError} />
+          </fieldset>
+          {input('password', editing ? 'Password baru' : 'Password awal',
+            { required: !editing, type: 'password', autoComplete: 'new-password' },
+            editing ? 'Kosongkan jika tidak diganti.' : 'Minimal 8 karakter.')}
+          {(!editing || data.password) && input('password_confirmation', 'Ulangi password',
+            { required: true, type: 'password', autoComplete: 'new-password' })}
+          <DialogActions processing={processing} onCancel={() => setOpen(false)} />
+        </form>
+      </Dialog>
     </Page>
   );
 }

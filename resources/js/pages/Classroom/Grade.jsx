@@ -16,7 +16,7 @@ export default function Grade({ classroom, submission, history }) {
   }
 
   return (
-    <Page title={submission.student.name} eyebrow={submission.item.title}
+    <Page title={submission.student.name} lead={submission.item.title}
       back={[`/classrooms/${classroom.id}/submissions`, 'Kembali ke daftar kiriman']}>
       <div className="card form-stack">
         <p className="muted small">

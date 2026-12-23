@@ -33,7 +33,7 @@ class CompetitionController extends Controller
             ...self::RULES,
         ]));
 
-        return back();
+        return back()->with('success', 'Bidang ditambahkan. Aktifkan bila sudah siap dipakai.');
     }
 
     public function update(Request $request, Competition $competition): RedirectResponse
@@ -44,6 +44,6 @@ class CompetitionController extends Controller
             'is_active' => ['required', 'boolean'],
         ]));
 
-        return back();
+        return back()->with('success', 'Bidang disimpan.');
     }
 }

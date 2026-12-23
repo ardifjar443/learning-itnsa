@@ -2,7 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { FieldError, Page } from '../components/Page';
 
 export default function Password() {
-  const { data, setData, put, processing, errors, reset, recentlySuccessful } = useForm({
+  const { data, setData, put, processing, errors, reset } = useForm({
     current_password: '', password: '', password_confirmation: '',
   });
 
@@ -24,15 +24,13 @@ export default function Password() {
   );
 
   return (
-    <Page title="Ganti Password" lead="Setelah diganti, perangkat lain yang memakai akun ini akan keluar."
-      back={['/dashboard', 'Kembali ke beranda']}>
-      <form className="card form-stack auth-card" onSubmit={submit}>
+    <Page narrow title="Ganti password" lead="Setelah diganti, perangkat lain yang memakai akun ini akan keluar.">
+      <form className="card form-stack" onSubmit={submit}>
         {field('current_password', 'Password saat ini', 'current-password')}
         {field('password', 'Password baru (minimal 8 karakter)', 'new-password')}
         {field('password_confirmation', 'Ulangi password baru', 'new-password')}
         <div className="row-actions">
           <button type="submit" className="btn primary" disabled={processing}>Simpan</button>
-          <span className="muted small" role="status">{recentlySuccessful ? 'Password sudah diganti.' : ''}</span>
         </div>
       </form>
     </Page>

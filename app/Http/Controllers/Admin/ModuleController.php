@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Competition;
+use App\Models\LearningItem;
 use App\Models\Module;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,7 +45,7 @@ class ModuleController extends Controller
             'sort_order' => (int) $siblings->max('sort_order') + 1,
         ]);
 
-        return back();
+        return back()->with('success', 'Modul ditambahkan.');
     }
 
     // Bidang dan slug modul tidak bisa diubah: materi dan kelas bergantung padanya.
@@ -52,22 +53,29 @@ class ModuleController extends Controller
     {
         $module->update($this->validated($request));
 
-        return back();
+        return back()->with('success', 'Modul disimpan.');
     }
 
-    public function show(Module $module): Response
+    public function show(Request $request, Module $module): Response
     {
         Gate::authorize('manage', $module);
 
+        $search = trim((string) $request->query('cari'));
+        $type = (string) $request->query('jenis');
+
         return Inertia::render('Admin/ModuleItems', [
+            'filters' => ['cari' => $search, 'jenis' => $type],
             'module' => $module->only('id', 'title'),
             // Perubahan materi terlihat di semua kelas yang memakai modul ini.
             'classrooms' => DB::table('classroom_module')->where('module_id', $module->id)->count(),
             // Kolom body tidak diambil: daftar tidak memerlukannya.
             'items' => $module->learningItems()
                 ->select('id', 'type', 'title', 'month', 'is_published')
+                ->when($search !== '', fn ($query) => $query->whereLike('title', "%{$search}%"))
+                ->when(in_array($type, [LearningItem::LESSON, LearningItem::EXERCISE], true),
+                    fn ($query) => $query->where('type', $type))
                 ->orderBy('type', 'desc')->orderBy('month')->orderBy('sort_order')->orderBy('id')
-                ->paginate(20),
+                ->paginate(20)->withQueryString(),
         ]);
     }
 

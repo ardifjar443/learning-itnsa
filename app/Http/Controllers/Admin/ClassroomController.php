@@ -45,7 +45,7 @@ class ClassroomController extends Controller
             $classroom->modules()->sync($data['module_ids']);
         });
 
-        return back();
+        return back()->with('success', 'Kelas dibuat. Lanjutkan dengan menambahkan siswa.');
     }
 
     public function update(Request $request, Classroom $classroom): RedirectResponse
@@ -62,7 +62,7 @@ class ClassroomController extends Controller
             $classroom->modules()->sync($data['module_ids']);
         });
 
-        return back();
+        return back()->with('success', 'Kelas disimpan.');
     }
 
     private function validated(Request $request, int|string $competitionId, ?Classroom $classroom = null): array

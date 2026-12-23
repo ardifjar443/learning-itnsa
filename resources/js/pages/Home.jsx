@@ -1,64 +1,85 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, Award, BookOpen, FlaskConical, Layers, LogIn } from 'lucide-react';
-import { MenuCard } from '../components/MenuCard';
-import { StatTile } from '../components/StatTile';
+import { LogIn } from 'lucide-react';
+import { monthName } from '../lib/roadmap';
 
-const steps = [
-  [BookOpen, 'Pelajari materi', 'Ikuti modul dan roadmap bulanan sesuai bidang kelas Anda.'],
-  [FlaskConical, 'Kerjakan latihan', 'Kirim jawaban berupa teks atau berkas langsung dari halaman latihan.'],
-  [Award, 'Terima nilai', 'Instruktur memberi nilai dan catatan, progres terlihat di beranda.'],
-];
+const now = new Date();
+const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+// Jalur belajar nyata dari roadmap: bulan berjalan dan beberapa bulan sesudahnya.
+function LearningPath({ competition }) {
+  const { months } = competition;
+  const start = Math.max(0, months.findIndex((month) => month.id >= thisMonth));
+  const shown = months.slice(start, start + 6);
+
+  if (shown.length === 0) return null;
+
+  return (
+    <aside className="path">
+      <h2>Jalur belajar {competition.name}</h2>
+      <ol>
+        {shown.map((month) => (
+          <li key={month.id} className={month.id === thisMonth ? 'now' : undefined}>
+            <strong>{month.title}</strong>
+            <small>{monthName(month.id)}</small>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
+}
 
 export default function Home({ competitions, totals }) {
+  const featured = competitions.find((competition) => competition.months.length > 0);
+
   return (
     <>
       <Head title="Beranda" />
-      <section className="hero">
-        <div className="shell hero-inner">
-          <span className="eyebrow">SMKN 1 Garut</span>
-          <h1>Latihan terarah untuk LKS bidang TJK</h1>
-          <p>Materi, roadmap, latihan, dan penilaian dalam satu tempat bagi siswa dan instruktur.</p>
-          <div className="hero-actions">
-            <Link className="btn primary large" href="/login"><LogIn size={18} aria-hidden="true" /> Masuk</Link>
-            <a className="btn secondary large" href="#bidang">Lihat bidang <ArrowRight size={18} aria-hidden="true" /></a>
+      <div className="shell">
+        <section className="hero">
+          <div>
+            <h1>Persiapan LKS bidang TJK, dari konfigurasi pertama sampai lomba</h1>
+            <p>
+              {totals.lessons} materi dan {totals.exercises} latihan yang tersusun per bulan.
+              Siswa mengirim jawaban, instruktur memberi nilai.
+            </p>
+            <div className="hero-actions">
+              <Link className="btn primary large" href="/login"><LogIn size={18} aria-hidden="true" /> Masuk</Link>
+              <a className="btn secondary large" href="#materi">Lihat daftar materi</a>
+            </div>
           </div>
-          <div className="stat-grid">
-            <StatTile icon={Layers} value={totals.modules} label="Modul" />
-            <StatTile icon={BookOpen} value={totals.lessons} label="Materi" />
-            <StatTile icon={FlaskConical} value={totals.exercises} label="Latihan" />
-          </div>
-        </div>
-      </section>
-
-      <div className="shell page">
-        <section id="bidang" className="section">
-          <h2>Bidang lomba</h2>
-          {competitions.length === 0 && <p className="muted">Belum ada bidang yang aktif.</p>}
-          <div className="module-grid">
-            {competitions.map((competition) => (
-              <div key={competition.id} className="card module-card">
-                <span className="chip">{competition.modules} modul</span>
-                <h3>{competition.name}</h3>
-                {competition.description && <p className="muted">{competition.description}</p>}
-              </div>
-            ))}
-          </div>
+          {featured && <LearningPath competition={featured} />}
         </section>
 
-        <section className="section">
-          <h2>Cara belajar</h2>
+        <section id="materi" className="guest-section">
+          <h2>Yang dipelajari</h2>
+          {competitions.length === 0 && <p className="muted">Belum ada bidang yang aktif.</p>}
+          {competitions.map((competition) => (
+            <div key={competition.id} className="mt-6">
+              <h3>{competition.name}</h3>
+              {competition.description && <p className="muted">{competition.description}</p>}
+              <div className="catalog">
+                {competition.modules.map((module) => (
+                  <details key={module.id}>
+                    <summary>
+                      {module.title}
+                      <small>{module.lessons.length} materi, {module.exercises} latihan</small>
+                    </summary>
+                    <ul>{module.lessons.map((title, index) => <li key={index}>{title}</li>)}</ul>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="guest-section">
+          <h2>Cara bergabung</h2>
           <ol className="steps">
-            {steps.map(([Icon, title, text], index) => (
-              <li key={title} className="card">
-                <span className="stat-icon" aria-hidden="true"><Icon size={18} /></span>
-                <h3>{index + 1}. {title}</h3>
-                <p className="muted small">{text}</p>
-              </li>
-            ))}
+            <li><h3>1. Minta akun</h3><p className="muted small">Akun dibuat admin sekolah. Tidak ada pendaftaran mandiri.</p></li>
+            <li><h3>2. Masuk dan buka kelas</h3><p className="muted small">Pakai email dan password awal, lalu ganti password Anda.</p></li>
+            <li><h3>3. Belajar dan kirim latihan</h3><p className="muted small">Nilai dan catatan instruktur muncul di beranda.</p></li>
           </ol>
         </section>
-
-        <MenuCard href="/login" icon={LogIn} title="Sudah punya akun?" text="Masuk dengan email yang diberikan admin." />
       </div>
     </>
   );

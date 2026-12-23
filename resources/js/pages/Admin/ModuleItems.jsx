@@ -1,8 +1,15 @@
 import { Link, useForm } from '@inertiajs/react';
+import { FileText, FlaskConical, Pencil } from 'lucide-react';
+import { useState } from 'react';
+import { Dialog, DialogActions } from '../../components/Dialog';
 import { ItemMetaFields } from '../../components/ItemMetaFields';
-import { FieldError, Page, Pager } from '../../components/Page';
+import { AddButton, Empty, FieldError, Page, Pager, SearchBox } from '../../components/Page';
+import { monthName } from '../../lib/roadmap';
+import { useServerFilter } from '../../lib/useServerFilter';
 
-export default function ModuleItems({ module, classrooms, items }) {
+export default function ModuleItems({ module, classrooms, items, filters }) {
+  const [open, setOpen] = useState(false);
+  const [filter, setFilter] = useServerFilter(`/admin/modules/${module.id}`, filters);
   const { data, setData, post, processing, errors } = useForm({
     type: 'lesson', title: '', month: '', difficulty: 'Pemula', duration: '25 menit',
   });
@@ -14,46 +21,63 @@ export default function ModuleItems({ module, classrooms, items }) {
   }
 
   return (
-    <Page title={module.title} eyebrow="Materi dan latihan" back={['/admin/modules', 'Kembali ke daftar modul']}>
+    <Page title={module.title} lead="Materi dan latihan di modul ini." back={['/admin/modules', 'Semua modul']}
+      actions={<AddButton onClick={() => setOpen(true)}>Tambah materi</AddButton>}>
       {classrooms > 1 && (
         <p className="notice">Modul ini dipakai {classrooms} kelas. Perubahan materi terlihat di semuanya.</p>
       )}
 
-      <div className="card">
-        {items.data.length === 0 && <p className="muted">Modul ini belum punya materi.</p>}
-        <ul className="list-rows">
-          {items.data.map((item) => (
-            <li key={item.id}>
-              <div>
-                <h3>{item.title}</h3>
-                <p className="muted small">
-                  {item.type === 'exercise' ? 'Latihan' : 'Materi'} · {item.month ?? 'tanpa jadwal'} ·{' '}
-                  {item.is_published ? 'Terbit' : 'Draf'}
-                </p>
-              </div>
-              <Link className="btn secondary" href={`/admin/items/${item.id}/edit`}>Ubah</Link>
-            </li>
-          ))}
+      <div className="toolbar">
+        <SearchBox label="Cari judul" value={filter.cari} onChange={(value) => setFilter('cari', value)} />
+        <select aria-label="Saring jenis" value={filter.jenis} onChange={(event) => setFilter('jenis', event.target.value)}>
+          <option value="">Semua jenis</option>
+          <option value="lesson">Materi</option>
+          <option value="exercise">Latihan</option>
+        </select>
+      </div>
+
+      <div className="list-panel">
+        {items.data.length === 0 && (
+          <Empty title="Tidak ada materi">{filter.cari || filter.jenis ? 'Ubah kata cari atau saringan.' : 'Tambahkan materi pertama.'}</Empty>
+        )}
+        <ul>
+          {items.data.map((item) => {
+            const Icon = item.type === 'exercise' ? FlaskConical : FileText;
+
+            return (
+              <li key={item.id}>
+                <span className="avatar" aria-hidden="true"><Icon size={17} /></span>
+                <div className="item-main">
+                  <h3><Link href={`/admin/items/${item.id}/edit`}>{item.title}</Link></h3>
+                  <p>{item.type === 'exercise' ? 'Latihan' : 'Materi'}, {item.month ? monthName(item.month) : 'tanpa jadwal'}</p>
+                </div>
+                <span className={`badge ${item.is_published ? 'good' : 'warn'}`}>{item.is_published ? 'Terbit' : 'Draf'}</span>
+                <Link className="btn secondary" href={`/admin/items/${item.id}/edit`}>
+                  <Pencil size={15} aria-hidden="true" /> Ubah
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <Pager page={items} />
       </div>
 
-      <form onSubmit={submit} className="card form-stack">
-        <h2>Tambah materi atau latihan</h2>
-        <label className="field">
-          Jenis
-          <select {...bind('type')}>
-            <option value="lesson">Materi</option>
-            <option value="exercise">Latihan</option>
-          </select>
+      <Dialog open={open} title="Tambah materi atau latihan" hint="Disimpan sebagai draf. Isinya ditulis di halaman berikutnya."
+        onClose={() => setOpen(false)}>
+        <form onSubmit={submit} className="form-stack">
+          <div className="segmented" role="group" aria-label="Jenis">
+            {[['lesson', 'Materi'], ['exercise', 'Latihan']].map(([value, label]) => (
+              <button key={value} type="button" className={data.type === value ? 'active' : undefined}
+                aria-pressed={data.type === value} onClick={() => setData('type', value)}>
+                {label}
+              </button>
+            ))}
+          </div>
           <FieldError message={errors.type} />
-        </label>
-        <ItemMetaFields bind={bind} errors={errors} />
-        <p className="muted small">Tersimpan sebagai draf. Tulis isinya di halaman berikutnya, lalu centang Terbit.</p>
-        <div className="row-actions">
-          <button type="submit" className="btn primary" disabled={processing}>Buat dan tulis isi</button>
-        </div>
-      </form>
+          <ItemMetaFields bind={bind} errors={errors} />
+          <DialogActions processing={processing} onCancel={() => setOpen(false)} label="Buat dan tulis isi" />
+        </form>
+      </Dialog>
     </Page>
   );
 }

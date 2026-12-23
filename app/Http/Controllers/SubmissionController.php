@@ -81,7 +81,7 @@ class SubmissionController extends Controller
             Storage::disk('local')->delete($oldPath);
         }
 
-        return back();
+        return back()->with('success', 'Jawaban terkirim.');
     }
 
     // Kuis diperiksa otomatis dan boleh diulang; yang disimpan percobaan terakhir.

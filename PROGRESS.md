@@ -625,8 +625,14 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 ### 23 Desember 2026 - Perbaikan dari audit
 - Kuis yang sudah dinilai instruktur terkunci; "Buka lagi" membukanya kembali.
 - "Belum dinilai" di beranda memakai satu aturan: semua kiriman di kelas aktif.
-- **Temuan audit yang belum dikerjakan:** password awal impor sama dan tidak wajib diganti; dua pengubah materi saling menimpa; editor tidak memperingatkan perubahan belum tersimpan; `/admin` lama dan `/uji-inertia` tidak terpakai; `roadmap` ikut terkirim ke halaman Kelas diikuti; gambar materi tidak pernah dihapus; versi paket `latest`.
+- **Temuan audit yang belum dikerjakan:** dua pengubah materi saling menimpa; editor tidak memperingatkan perubahan belum tersimpan; `/admin` lama dan `/uji-inertia` tidak terpakai; `roadmap` ikut terkirim ke halaman Kelas diikuti; gambar materi tidak pernah dihapus; versi paket `latest`.
 - **Pemeriksaan:** `php artisan test`, `pint`, dan `build:laravel` lulus. Tanpa migration.
+
+### 23 Desember 2026 - Ganti password wajib dan ubah roadmap
+- **Password awal impor:** akun baru hasil impor tertahan di `/password` sampai passwordnya diganti (`ForcePasswordChange`, kolom `users.must_change_password`). Akun yang sudah ada tidak terkena.
+- **Roadmap:** tombol "Ubah roadmap" di halaman roadmap kelas untuk admin dan instruktur kelas aktif. Berlaku untuk semua kelas bidang itu; simpanan versi lama ditolak.
+- **Pemeriksaan:** `php artisan test` lulus (93 tes, 937 assertion); `pint` dan `build:laravel` lulus; keduanya dicek di browser.
+- Migration 000009 sudah dijalankan di database lokal.
 
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 

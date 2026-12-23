@@ -28,9 +28,10 @@ class PasswordController extends Controller
             'password.min' => 'Password minimal :min karakter.',
         ]);
 
-        $request->user()->update(['password' => $data['password']]);
+        $forced = $request->user()->must_change_password;
+        $request->user()->update(['password' => $data['password'], 'must_change_password' => false]);
         $request->session()->regenerate();
 
-        return back()->with('success', 'Password diganti.');
+        return ($forced ? to_route('dashboard') : back())->with('success', 'Password diganti.');
     }
 }

@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => fn () => $request->session()->get('success'),
             'auth' => fn () => ['user' => $request->user() ? [
                 'id' => $request->user()->id,
+                'mustChangePassword' => (bool) $request->user()->must_change_password,
                 'isAdmin' => $request->user()->hasRole(UserRole::Admin),
                 'isInstructor' => $request->user()->hasRole(UserRole::Instructor),
                 'isStudent' => $request->user()->hasRole(UserRole::Student),

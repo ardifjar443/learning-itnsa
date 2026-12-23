@@ -42,7 +42,7 @@ function AddMany({ classroom, close }) {
           placeholder={isAdmin ? 'Ani Putri, ani@sekolah.sch.id' : 'ani@sekolah.sch.id'} />
       </Field>
       {isAdmin && (
-        <Field label="Password awal untuk akun baru" hint="Dipakai semua akun baru. Minta siswa menggantinya." error={errors.password}>
+        <Field label="Password awal untuk akun baru" hint="Dipakai semua akun baru. Siswa wajib menggantinya saat login pertama." error={errors.password}>
           <input type="password" autoComplete="new-password" value={data.password}
             onChange={(event) => setData('password', event.target.value)} />
         </Field>

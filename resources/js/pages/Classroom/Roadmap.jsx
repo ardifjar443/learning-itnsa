@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ClassTabs } from '../../components/ClassTabs';
 import { Page } from '../../components/Page';
 import { useClassCrumbs } from '../../lib/classroom';
+import { RoadmapEditor } from './RoadmapEditor';
 import { findLesson, monthName, parseRoadmap } from '../../lib/roadmap';
 
 const levelClass = (level) => (/lanjutan/i.test(level) ? 'is-advanced' : /menengah/i.test(level) ? 'is-intermediate' : 'is-beginner');
@@ -125,7 +126,7 @@ function Row({ classroom, month, index, modules, colors, current, done, onOpen }
   );
 }
 
-export default function Roadmap({ classroom, competition, roadmap, modules, done, canManage }) {
+export default function Roadmap({ classroom, competition, roadmap, modules, done, canManage, canEdit, version }) {
   const months = parseRoadmap(roadmap ?? '');
   const colors = [...new Set(months.flatMap((month) => month.tracks.map((track) => track.name)))];
   const crumbs = useClassCrumbs(classroom, canManage);
@@ -140,6 +141,9 @@ export default function Roadmap({ classroom, competition, roadmap, modules, done
 
   return (
     <Page wide title="Peta Jalur Belajar" crumbs={crumbs}
+      actions={canEdit && (
+        <RoadmapEditor classroom={classroom} competition={competition} roadmap={roadmap} version={version} />
+      )}
       lead={`Urutan belajar ${competition} per bulan. Klik kotak bulan untuk membuka materinya.`}>
       <ClassTabs classroom={classroom} active="roadmap" canManage={canManage} />
 

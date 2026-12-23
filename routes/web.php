@@ -19,6 +19,7 @@ use App\Http\Controllers\RoadmapController;
 use App\Http\Controllers\StudentClassroomController;
 use App\Http\Controllers\StudentImportController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Middleware\ForcePasswordChange;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -38,11 +39,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store']);
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', ForcePasswordChange::class])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
-    Route::get('/password', [PasswordController::class, 'edit']);
-    Route::put('/password', [PasswordController::class, 'update'])->middleware('throttle:6,1');
-    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('/password', [PasswordController::class, 'edit'])->withoutMiddleware(ForcePasswordChange::class);
+    Route::put('/password', [PasswordController::class, 'update'])->middleware('throttle:6,1')
+        ->withoutMiddleware(ForcePasswordChange::class);
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')->withoutMiddleware(ForcePasswordChange::class);
 
     Route::get('/my-classes', StudentClassroomController::class)->middleware('role:student');
 
@@ -54,7 +56,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/classrooms/{classroom}/students/{user}', [ClassroomStudentController::class, 'update']);
 
     // Baca materi: ClassroomPolicy::view (admin, instruktur kelas, siswa aktif).
-    Route::get('/classrooms/{classroom}/roadmap', RoadmapController::class);
+    Route::get('/classrooms/{classroom}/roadmap', [RoadmapController::class, 'show']);
+    Route::put('/classrooms/{classroom}/roadmap', [RoadmapController::class, 'update']);
     Route::get('/classrooms/{classroom}/materials', [ClassroomMaterialController::class, 'index']);
     Route::get('/classrooms/{classroom}/materials/{item}', [ClassroomMaterialController::class, 'show']);
     Route::post('/classrooms/{classroom}/materials/{item}/submission', [SubmissionController::class, 'store'])->middleware('throttle:30,1');

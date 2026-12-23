@@ -74,7 +74,9 @@ class StudentImportController extends Controller
             $hash = $new ? Hash::make($password) : null;
 
             foreach ($new as $email => $name) {
-                $user = User::create(['name' => $name, 'email' => $email, 'password' => $hash]);
+                $user = User::create([
+                    'name' => $name, 'email' => $email, 'password' => $hash, 'must_change_password' => true,
+                ]);
                 $user->roleAssignments()->create(['role' => UserRole::Student]);
                 $ids[] = $user->id;
             }

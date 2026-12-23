@@ -59,5 +59,19 @@ class StudentImportTest extends TestCase
         // Akun lama tidak diubah namanya maupun passwordnya.
         $this->assertSame('Lama', $old->fresh()->name);
         $this->assertDatabaseCount('classroom_student', 2);
+        $this->assertFalse((bool) $old->fresh()->must_change_password);
+
+        // Akun baru tertahan di halaman ganti password sampai passwordnya diganti.
+        $this->flushSession();
+        $this->withoutVite()->actingAs($ani);
+        $this->get('/dashboard')->assertRedirect('/password');
+        $this->get('/my-classes')->assertRedirect('/password');
+        $this->get('/password')->assertOk();
+        $this->put('/password', [
+            'current_password' => 'password-awal', 'password' => 'password-sendiri',
+            'password_confirmation' => 'password-sendiri',
+        ])->assertRedirect('/dashboard');
+        $this->assertFalse($ani->fresh()->must_change_password);
+        $this->get('/dashboard')->assertOk();
     }
 }

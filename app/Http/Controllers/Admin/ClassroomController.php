@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Classroom;
 use App\Models\Competition;
+use App\Models\Module;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,9 +21,10 @@ class ClassroomController extends Controller
     public function index(): Response
     {
         return Inertia::render('Admin/Classrooms', [
-            'classrooms' => Classroom::with(['competition:id,name', 'instructors:id,name'])
+            'classrooms' => Classroom::with(['competition:id,name', 'instructors:id,name', 'modules:id,title'])
                 ->orderByDesc('period')->orderBy('name')->orderBy('id')->paginate(20),
             'competitions' => Competition::orderBy('name')->get(['id', 'name']),
+            'modules' => Module::orderBy('sort_order')->get(['id', 'competition_id', 'title']),
             'instructors' => User::whereHas('roleAssignments', fn ($query) => $query->where('role', UserRole::Instructor))
                 ->orderBy('name')->get(['id', 'name', 'email']),
         ]);
@@ -38,8 +40,9 @@ class ClassroomController extends Controller
         $data = $this->validated($request, $competitionId);
 
         DB::transaction(function () use ($data, $competitionId) {
-            Classroom::create([...$data, 'competition_id' => $competitionId])
-                ->instructors()->sync($data['instructor_ids']);
+            $classroom = Classroom::create([...$data, 'competition_id' => $competitionId]);
+            $classroom->instructors()->sync($data['instructor_ids']);
+            $classroom->modules()->sync($data['module_ids']);
         });
 
         return back();
@@ -56,6 +59,7 @@ class ClassroomController extends Controller
         DB::transaction(function () use ($classroom, $data) {
             $classroom->update($data);
             $classroom->instructors()->sync($data['instructor_ids']);
+            $classroom->modules()->sync($data['module_ids']);
         });
 
         return back();
@@ -72,6 +76,9 @@ class ClassroomController extends Controller
             'instructor_ids' => ['present', 'array'],
             'instructor_ids.*' => ['integer', 'distinct', Rule::exists('user_roles', 'user_id')
                 ->where('role', UserRole::Instructor->value)],
+            'module_ids' => ['present', 'array'],
+            'module_ids.*' => ['integer', 'distinct', Rule::exists('modules', 'id')
+                ->where('competition_id', $competitionId)],
         ]);
     }
 }

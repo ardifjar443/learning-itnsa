@@ -2,13 +2,15 @@ import { Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { Page, Pager } from '../../components/Page';
 
-const emptyForm = { competition_id: '', name: '', period: '', instructor_ids: [] };
+const emptyForm = { competition_id: '', name: '', period: '', instructor_ids: [], module_ids: [] };
 
-export default function Classrooms({ classrooms, competitions, instructors }) {
+export default function Classrooms({ classrooms, competitions, instructors, modules }) {
   const [editing, setEditing] = useState(null);
   const form = useForm(emptyForm);
   const { data, setData, errors, processing } = form;
-  const instructorError = Object.entries(errors).find(([key]) => key.startsWith('instructor_ids'))?.[1];
+  const listError = (name) => Object.entries(errors).find(([key]) => key.startsWith(name))?.[1];
+  const competitionId = Number(editing ? editing.competition_id : data.competition_id);
+  const moduleOptions = modules.filter((module) => module.competition_id === competitionId);
 
   // Hanya akun yang masih berperan instruktur yang boleh dikirim ulang.
   const assignedIds = (classroom) => classroom.instructors
@@ -20,6 +22,7 @@ export default function Classrooms({ classrooms, competitions, instructors }) {
     period: classroom.period,
     is_active: classroom.is_active,
     instructor_ids: assignedIds(classroom),
+    module_ids: classroom.modules.map((module) => module.id),
   });
 
   function edit(classroom) {
@@ -39,8 +42,8 @@ export default function Classrooms({ classrooms, competitions, instructors }) {
     }
   }
 
-  function toggleInstructor(id, checked) {
-    setData('instructor_ids', checked ? [...data.instructor_ids, id] : data.instructor_ids.filter((item) => item !== id));
+  function toggle(name, id, checked) {
+    setData(name, checked ? [...data[name], id] : data[name].filter((item) => item !== id));
   }
 
   const error = (message) => message && <span role="alert" className="form-error">{message}</span>;
@@ -64,6 +67,9 @@ export default function Classrooms({ classrooms, competitions, instructors }) {
                 <p className="muted small">
                   {classroom.competition.name} · {classroom.is_active ? 'Aktif' : 'Nonaktif'} · Instruktur:{' '}
                   {classroom.instructors.map((user) => user.name).join(', ') || 'belum ada'}
+                </p>
+                <p className="muted small">
+                  Modul: {classroom.modules.map((module) => module.title).join(', ') || 'belum dipilih'}
                 </p>
               </div>
               <div className="row-actions">
@@ -89,7 +95,7 @@ export default function Classrooms({ classrooms, competitions, instructors }) {
           <label className="field">
             Kompetisi
             <select required value={data.competition_id}
-              onChange={(event) => setData('competition_id', event.target.value)}>
+              onChange={(event) => setData((values) => ({ ...values, competition_id: event.target.value, module_ids: [] }))}>
               <option value="">Pilih kompetisi</option>
               {competitions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
@@ -104,12 +110,27 @@ export default function Classrooms({ classrooms, competitions, instructors }) {
           {instructors.map((user) => (
             <label key={user.id} >
               <input type="checkbox" checked={data.instructor_ids.includes(user.id)}
-                onChange={(event) => toggleInstructor(user.id, event.target.checked)} />
+                onChange={(event) => toggle('instructor_ids', user.id, event.target.checked)} />
               {user.name} ({user.email})
             </label>
           ))}
           {instructors.length === 0 && <p className="muted small">Belum ada akun instruktur. Buat di halaman Akun.</p>}
-          {error(instructorError)}
+          {error(listError('instructor_ids'))}
+        </fieldset>
+
+        <fieldset className="checks">
+          <legend>Modul yang dipelajari</legend>
+          {moduleOptions.map((module) => (
+            <label key={module.id}>
+              <input type="checkbox" checked={data.module_ids.includes(module.id)}
+                onChange={(event) => toggle('module_ids', module.id, event.target.checked)} />
+              {module.title}
+            </label>
+          ))}
+          {moduleOptions.length === 0 && (
+            <p className="muted small">{competitionId ? 'Kompetisi ini belum punya modul.' : 'Pilih kompetisi dulu.'}</p>
+          )}
+          {error(listError('module_ids'))}
         </fieldset>
 
         <div className="row-actions">

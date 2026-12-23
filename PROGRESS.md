@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 4, Tugas 4.3 selesai (23 Desember 2026); berikutnya Tugas 4.4.
+- **Fase aktif:** Fase 4, Tugas 4.4 selesai (23 Desember 2026); berikutnya Tugas 4.5.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -447,16 +447,22 @@ Keputusan pengguna: isi materi pindah ke database; modul dipilih per kelas; ting
 - **Pemeriksaan:** `php artisan test` lulus (55 tes, 324 assertion); `pint`, `build:laravel`, dan build situs statis lulus. Di browser dengan SQLite sementara: daftar modul, pratinjau (topologi, gambar), mode gelap topologi, dan simpan berjalan; tidak ada error console. Situs statis hanya diperiksa lewat build.
 - **Belum:** Tambah/hapus materi; unggah gambar. Belum di-commit.
 
+### 23 Desember 2026 - Tugas 4.4 modul per kelas
+- **Hasil:** Halaman admin kelas punya pilihan modul sesuai kompetisi; daftar kelas menampilkannya. Backend menolak modul kompetisi lain. Kompetisi kelas memang tidak bisa diganti. Kelas yang sudah ada belum punya modul.
+- **File diubah:** `app/Http/Controllers/Admin/ClassroomController.php`, `resources/js/pages/Admin/Classrooms.jsx`, `tests/Feature/AdminClassroomTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (57 tes, 334 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: tambah kelas dengan dua modul berhasil, tidak ada error console.
+- **Git:** Tugas 4.3 sudah di-commit; Tugas 4.4 belum.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 4.4: Pilih modul per kelas.**
+**Tugas 4.5: Halaman baca materi untuk siswa dan instruktur.**
 
 Agent harus:
-1. Di halaman admin kelas, tambah pilihan modul (tabel `classroom_module` sudah ada).
-2. Validasi di backend bahwa modul berasal dari kompetisi yang sama dengan kelas, termasuk saat kompetisi kelas diganti.
-3. Tulis test validasi dan otorisasi.
+1. Dari kelas, tampilkan modul kelas, daftar materi/latihan terbit, dan halaman baca memakai `MarkdownPreview`.
+2. Verifikasi di backend: keanggotaan aktif, kelas dan kompetisi aktif, modul termasuk kelas, materi terbit.
+3. Tulis test otorisasi (termasuk IDOR antar kelas).
 
-**Di luar tugas ini:** halaman baca siswa dan instruktur (Tugas 4.5).
+**Di luar tugas ini:** tandai selesai/progress, pengumpulan jawaban, penilaian.
 
 ## 9. Jangan Dikerjakan Dahulu
 

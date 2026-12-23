@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\UserRole;
 use App\Models\Classroom;
 use App\Models\Competition;
+use App\Models\Module;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -37,6 +38,7 @@ class AdminClassroomTest extends TestCase
             'name' => 'A',
             'period' => '2027',
             'instructor_ids' => [],
+            'module_ids' => [],
             'is_active' => true,
             ...$override,
         ];
@@ -118,5 +120,46 @@ class AdminClassroomTest extends TestCase
         $this->assertSame($this->competition->id, $classroom->competition_id);
         $this->assertFalse($classroom->is_active);
         $this->assertCount(0, $classroom->instructors);
+    }
+
+    private function module(Competition $competition, string $slug): Module
+    {
+        return Module::create([
+            'competition_id' => $competition->id, 'slug' => $slug, 'title' => $slug,
+            'short_title' => $slug, 'difficulty' => 'Pemula',
+        ]);
+    }
+
+    public function test_modul_kelas_dipilih_dan_bisa_dikosongkan(): void
+    {
+        $this->actingAs($this->userWith(UserRole::Admin));
+        $linux = $this->module($this->competition, 'linux');
+        $network = $this->module($this->competition, 'network');
+
+        $this->post('/admin/classrooms', $this->payload(['module_ids' => [$linux->id, $network->id]]))
+            ->assertSessionHasNoErrors();
+        $classroom = Classroom::sole();
+        $this->assertEqualsCanonicalizing([$linux->id, $network->id], $classroom->modules()->pluck('modules.id')->all());
+
+        $this->put("/admin/classrooms/{$classroom->id}", $this->payload(['module_ids' => []]))
+            ->assertSessionHasNoErrors();
+        $this->assertSame(0, $classroom->modules()->count());
+    }
+
+    public function test_modul_kompetisi_lain_ditolak(): void
+    {
+        $this->actingAs($this->userWith(UserRole::Admin));
+        $other = $this->module(Competition::create(['slug' => 'web', 'name' => 'Web']), 'html');
+        $classroom = $this->classroom();
+
+        $this->post('/admin/classrooms', $this->payload(['name' => 'B', 'module_ids' => [$other->id]]))
+            ->assertSessionHasErrors('module_ids.0');
+        // competition_id kiriman diabaikan saat mengubah kelas.
+        $this->put("/admin/classrooms/{$classroom->id}", $this->payload([
+            'competition_id' => $other->competition_id, 'module_ids' => [$other->id],
+        ]))->assertSessionHasErrors('module_ids.0');
+
+        $this->assertDatabaseCount('classrooms', 1);
+        $this->assertDatabaseCount('classroom_module', 0);
     }
 }

@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 6, Tugas 6.3 selesai (23 Desember 2026); berikutnya Tugas 6.4.
+- **Fase aktif:** Fase 6 selesai, roadmap dan tampilan baru selesai di kode (23 Desember 2026); migration dan impor roadmap ke MySQL sudah dijalankan.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -99,7 +99,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Dashboard instruktur.
 - [x] Monitoring progress per kelas/siswa.
 - [ ] Rekap nilai dan aktivitas.
-- [ ] Dashboard admin.
+- [x] Dashboard admin.
 
 ### Fase 7 — Hardening dan deployment LMS
 - [ ] Pengujian otorisasi dan keamanan.
@@ -514,16 +514,21 @@ Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanp
 - **Pemeriksaan:** `php artisan test` lulus (75 tes, 567 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: rekap tampil benar.
 - **Belum:** Rekap aktivitas dan ekspor berkas. Belum di-commit.
 
+### 23 Desember 2026 - Tugas 6.4, roadmap bidang, halaman depan, dan perapian UI
+- **Hasil:** Halaman depan untuk tamu di `/` (bidang aktif dan jumlah konten, tanpa isi materi); beranda baru per role dengan ringkasan admin; pencarian dan filter di daftar materi; roadmap per bidang di `/classrooms/{classroom}/roadmap`, diubah admin di menu Bidang.
+- **Keputusan:** Roadmap disimpan sebagai Markdown di kolom `competitions.roadmap` dengan format `src/content/roadmap.md`; `content:import` mengisinya untuk ITNSA bila kosong.
+- **File dibuat/diubah:** `database/migrations/2026_12_23_000005_add_roadmap_to_competitions.php`, `app/`, `routes/web.php`, `resources/`, `tests/Feature/` (`ExampleTest` diganti `HomeTest`, tambah `RoadmapTest`), `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (77 tes, 595 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: halaman depan (terang, gelap), beranda, roadmap (desktop, ponsel); tidak ada error console.
+- **Database:** Atas persetujuan pengguna, migration dan `content:import` dijalankan ke `lms_kompetisi`.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 6.4: Dashboard admin.**
+**Tugas 7.1: Audit otorisasi dan keamanan (Fase 7).**
 
 Agent harus:
-1. Di halaman admin, tampilkan ringkasan: jumlah akun per role, bidang aktif, kelas aktif, materi terbit dan draf, kiriman belum dinilai.
-2. Query agregat saja (tanpa memuat baris), hanya `role:admin`.
-3. Tulis test isi dan pembatasan akses.
+1. Tinjau semua rute terhadap middleware/policy, pembatasan percobaan login, dan unggahan berkas; catat temuan sebelum memperbaiki.
 
-**Di luar tugas ini:** grafik, log aktivitas, ekspor.
+**Di luar tugas ini:** deployment ke hosting.
 
 ## 9. Jangan Dikerjakan Dahulu
 

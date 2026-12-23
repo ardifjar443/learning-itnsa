@@ -99,7 +99,7 @@
     .text-link { @apply inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline; }
 
     /* Kartu, daftar, tombol */
-    .card { @apply rounded-xl border border-line bg-surface px-6 py-5 shadow-xs; }
+    .card { @apply rounded-2xl border border-line bg-surface px-4 py-4 shadow-xs sm:px-6 sm:py-5; }
     .page .card + .card { @apply mt-4; }
     .module-grid { @apply grid gap-4 sm:grid-cols-2; }
     .page .module-grid .card { @apply mt-0; }
@@ -112,6 +112,70 @@
     .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-55; }
     .btn.primary { @apply bg-accent text-accent-ink hover:opacity-90; }
     .btn.secondary { @apply border-line-strong hover:bg-subtle; }
+    .btn.large { @apply px-6 py-3 text-base; }
+
+    /* Halaman depan */
+    .hero { @apply border-b border-line bg-linear-to-b from-subtle to-bg py-14 text-center sm:py-20; }
+    .hero h1 { @apply mx-auto max-w-[18ch] text-[clamp(32px,5.5vw,54px)]; }
+    .hero p { @apply mx-auto max-w-[52ch] text-lg text-muted; }
+    .hero-actions { @apply mt-6 flex flex-wrap justify-center gap-3; }
+    .hero .stat-grid { @apply mx-auto mt-10 max-w-[640px] text-left; }
+    .section { @apply mb-8; }
+    .section h2 { @apply mb-3; }
+    .steps { @apply grid gap-4 sm:grid-cols-3; }
+    .page .steps .card { @apply mt-0; }
+
+    /* Ringkasan */
+    .stat-grid { @apply mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3; }
+    .stat { @apply flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3; }
+    .stat strong { @apply block text-2xl leading-tight font-semibold tabular-nums; }
+    .stat small { @apply text-xs text-muted; }
+    .stat-icon { @apply inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent; }
+    .menu-card { @apply flex items-center gap-4 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md; }
+    .menu-card-text { @apply flex flex-1 flex-col; }
+    .menu-card-text small { @apply text-[13px] text-muted; }
+    .menu-card-arrow { @apply text-muted; }
+    .chip { @apply mb-2 inline-block w-fit rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent; }
+    .class-card { @apply flex flex-col gap-4; }
+    .card-actions { @apply mt-auto; }
+    .progress-label { @apply mb-1.5 flex justify-between text-sm; }
+    .progress { @apply mb-1.5 h-2 overflow-hidden rounded-full bg-accent-soft; }
+    .progress span { @apply block h-full rounded-full bg-accent; }
+    .score-list li { @apply flex items-center justify-between gap-3 border-t border-line py-2 text-sm; }
+    .score-list a { @apply hover:underline; }
+    .notice { @apply rounded-lg bg-accent-soft px-3 py-2 text-sm font-semibold text-accent; }
+    .empty { @apply flex flex-col items-center gap-2 py-10 text-center text-muted; }
+
+    /* Daftar materi */
+    .toolbar { @apply mb-4 flex flex-wrap gap-2; }
+    .search { @apply flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-line-strong px-3 text-muted; }
+    .search input { @apply w-full bg-transparent py-2 text-ink outline-none; }
+    .search:focus-within { @apply border-accent; }
+    .toolbar select { @apply rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm; }
+    details.card > summary { @apply cursor-pointer select-none; }
+
+    /* Peta jalur belajar */
+    .rm { @apply flex flex-col gap-6; }
+    .rm-root { @apply mx-auto inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink; }
+    .rm-row { --level: #2f855a; @apply mb-6 grid gap-3 lg:grid-cols-[1fr_minmax(260px,320px)_1fr] lg:items-start; }
+    .rm-row.is-intermediate { --level: #c77700; }
+    .rm-row.is-advanced { --level: #c0392b; }
+    .rm-center { @apply order-first lg:order-none; }
+    .rm-node { border-color: var(--level); @apply flex flex-col items-center gap-1 rounded-2xl border-2 bg-surface px-4 py-3 text-center shadow-sm; }
+    .rm-node.is-current { @apply bg-accent-soft ring-4 ring-accent/30; }
+    .rm-node small { @apply text-xs text-muted; }
+    .rm-pill { background: var(--level); @apply rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white; }
+    .rm-detail { @apply mt-2 rounded-xl border border-line bg-surface px-3 py-2 text-[13px]; }
+    .rm-detail summary { @apply cursor-pointer text-center font-semibold text-accent; }
+    .rm-detail h4 { @apply mt-2 font-semibold; }
+    .rm-detail ul { @apply list-disc pl-4; }
+    .rm-left, .rm-right { @apply flex flex-col gap-3; }
+    .rm-track { border-left-color: var(--level); @apply rounded-xl border border-l-4 border-line bg-surface px-4 py-3; }
+    .rm-track h3 { @apply text-sm; }
+    .rm-track ul { @apply list-disc pl-4 text-[13px] text-muted; }
+    .rm-track a { @apply font-medium text-ink underline underline-offset-2 hover:text-accent; }
+    .rm-goal { @apply mx-auto flex w-fit items-center gap-3 rounded-2xl border-2 border-accent bg-accent-soft px-6 py-3 text-accent; }
+    .rm-goal small { @apply block text-xs; }
 
     /* Formulir */
     .form-stack { @apply flex flex-col gap-3.5; }

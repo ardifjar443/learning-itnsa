@@ -13,13 +13,24 @@ export default function Competitions({ competitions }) {
     setEditing(competition);
     form.clearErrors();
     setData(competition
-      ? { name: competition.name, description: competition.description ?? '', is_active: competition.is_active }
+      ? {
+        name: competition.name,
+        description: competition.description ?? '',
+        roadmap: competition.roadmap ?? '',
+        is_active: competition.is_active,
+      }
       : emptyForm);
   }
 
   function submit(event) {
     event.preventDefault();
     const options = { preserveScroll: true, onSuccess: () => edit(null) };
+    // Roadmap kosong yang memang belum pernah diisi tidak dikirim.
+    form.transform((values) => {
+      if (values.roadmap || editing?.roadmap) return values;
+      const { roadmap, ...rest } = values;
+      return rest;
+    });
 
     if (editing) {
       form.put(`/admin/competitions/${editing.id}`, options);
@@ -73,6 +84,10 @@ export default function Competitions({ competitions }) {
         {!editing && field('slug', 'Slug (huruf kecil, angka, tanda -)', (props) => <input {...props} required maxLength={50} />)}
         {field('name', 'Nama', (props) => <input {...props} required maxLength={255} />)}
         {field('description', 'Deskripsi (opsional)', (props) => <textarea {...props} rows={3} maxLength={2000} />)}
+        {editing && field('roadmap', 'Roadmap (Markdown)', (props) => (
+          <textarea {...props} rows={14} spellCheck={false} className="font-mono"
+            placeholder={'## 2027-01 | Judul bulan\n### Tingkat\nKabupaten\n### Level\nPemula\n### Nama modul\n- Topik\n### Praktik\n- Tugas'} />
+        ))}
         <div className="row-actions">
           <button type="submit" disabled={processing} className="btn primary">Simpan</button>
           {editing && <button type="button" className="btn secondary" onClick={() => edit(null)}>Batal</button>}

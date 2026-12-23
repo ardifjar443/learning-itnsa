@@ -30,7 +30,7 @@ export default function AppLayout({ children }) {
     <div className="app-shell">
       <header className="topbar">
         <div className="shell nav">
-          <Link className="brand" href={auth.user ? '/dashboard' : '/login'}>
+          <Link className="brand" href={auth.user ? '/dashboard' : '/'}>
             <span className="brand-mark" aria-hidden="true"><img src={logo} alt="" /></span>
             <span className="brand-text">
               <strong>SMKN 1 Garut</strong>
@@ -54,6 +54,7 @@ export default function AppLayout({ children }) {
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               <span className="theme-label">{theme === 'dark' ? 'Terang' : 'Gelap'}</span>
             </button>
+            {!auth.user && url !== '/login' && <Link className="btn primary" href="/login">Masuk</Link>}
             {auth.user && (
               <>
                 <button type="button" className="theme-btn" onClick={() => router.post('/logout')}>Keluar</button>

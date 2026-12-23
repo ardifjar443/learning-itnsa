@@ -14,13 +14,14 @@ class CompetitionController extends Controller
     private const RULES = [
         'name' => ['required', 'string', 'max:255'],
         'description' => ['nullable', 'string', 'max:2000'],
+        'roadmap' => ['sometimes', 'nullable', 'string', 'max:100000'],
     ];
 
     public function index(): Response
     {
         // shortcut: tanpa pagination, tambahkan jika kompetisi sudah puluhan.
         return Inertia::render('Admin/Competitions', [
-            'competitions' => Competition::orderBy('name')->get(['id', 'slug', 'name', 'description', 'is_active']),
+            'competitions' => Competition::orderBy('name')->get(),
         ]);
     }
 

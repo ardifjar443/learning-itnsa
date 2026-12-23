@@ -31,6 +31,11 @@ class ImportContent extends Command
     {
         $this->callSilent('db:seed', ['--class' => CompetitionSeeder::class, '--force' => true]);
         $competition = Competition::where('slug', 'itnsa')->firstOrFail();
+        // Roadmap hanya diisi bila masih kosong.
+        if (blank($competition->roadmap)) {
+            $competition->update(['roadmap' => File::get(base_path('src/content/roadmap.md'))]);
+        }
+
         $modules = [];
         $newModules = $newItems = 0;
 

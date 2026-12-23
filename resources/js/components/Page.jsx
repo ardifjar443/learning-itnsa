@@ -1,8 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
 
-export function Page({ title, eyebrow, lead, back, children }) {
+export function Page({ title, eyebrow, lead, back, wide, children }) {
   return (
-    <div className="shell page page-narrow">
+    <div className={`shell page ${wide ? '' : 'page-narrow'}`}>
       <Head title={title} />
       {back && <nav className="breadcrumbs"><Link href={back[0]}>{back[1]}</Link></nav>}
       <header className="page-header">

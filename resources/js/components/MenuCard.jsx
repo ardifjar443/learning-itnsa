@@ -1,11 +1,16 @@
 import { Link } from '@inertiajs/react';
+import { ArrowRight } from 'lucide-react';
 
-export function MenuCard({ href, title, text }) {
+// Seluruh kartu bisa diklik.
+export function MenuCard({ href, title, text, icon: Icon }) {
   return (
-    <div className="card module-card">
-      <h3>{title}</h3>
-      <p className="muted">{text}</p>
-      <div className="module-card-foot"><Link className="text-link" href={href}>Buka &rarr;</Link></div>
-    </div>
+    <Link className="card menu-card" href={href}>
+      {Icon && <span className="stat-icon" aria-hidden="true"><Icon size={18} /></span>}
+      <span className="menu-card-text">
+        <strong>{title}</strong>
+        <small>{text}</small>
+      </span>
+      <ArrowRight size={18} className="menu-card-arrow" aria-hidden="true" />
+    </Link>
   );
 }

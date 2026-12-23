@@ -10,12 +10,14 @@ use App\Http\Controllers\ClassroomMaterialController;
 use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GradingController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RoadmapController;
 use App\Http\Controllers\StudentClassroomController;
 use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::redirect('/', '/dashboard');
+Route::get('/', HomeController::class);
 
 // Halaman uji integrasi Inertia React (Tugas 1.2).
 Route::get('/uji-inertia', function () {
@@ -42,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/classrooms/{classroom}/students/{user}', [ClassroomStudentController::class, 'update']);
 
     // Baca materi: ClassroomPolicy::view (admin, instruktur kelas, siswa aktif).
+    Route::get('/classrooms/{classroom}/roadmap', RoadmapController::class);
     Route::get('/classrooms/{classroom}/materials', [ClassroomMaterialController::class, 'index']);
     Route::get('/classrooms/{classroom}/materials/{item}', [ClassroomMaterialController::class, 'show']);
     Route::post('/classrooms/{classroom}/materials/{item}/submission', [SubmissionController::class, 'store']);

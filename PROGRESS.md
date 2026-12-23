@@ -4,9 +4,9 @@
 
 ## 1. Status Saat Ini
 
-- **Status:** Audit repository selesai; MySQL Laragon berjalan di port 3306 setelah folder `dtks` dipindahkan dari datadir aktif ke karantina.
-- **Fase aktif:** Fase 0 — Tugas 0.3, merancang strategi mempertahankan konten Markdown dan diagram topologi.
-- **Implementasi LMS:** Repository saat ini belum memiliki backend Laravel atau integrasi database.
+- **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database kosong `lms_kompetisi` di MySQL Laragon (port 3306).
+- **Fase aktif:** Fase 1 — Tugas 1.4 selesai (23 Desember 2026), Fase 1 tuntas; berikutnya Tugas 2.1.
+- **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; autentikasi dan schema LMS belum dibuat.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
 - **Prioritas:** Bangun LMS inti terlebih dahulu.
@@ -38,7 +38,7 @@ Tujuan produk adalah mengubah website statis menjadi LMS yang mendukung:
 | Build | Vite + npm |
 | Bahasa frontend | JavaScript JSX, bukan TypeScript |
 | Package manager | npm, bukan Yarn |
-| Development lokal | PHP 8.3.30 dan MySQL Laragon 8.4.3; akun default menunggu uji koneksi |
+| Development lokal | PHP 8.3.30 dan MySQL Laragon 8.4.3; `root@localhost` telah terverifikasi |
 | Hosting | Hostinger shared hosting (detail paket dan dukungan environment harus diverifikasi) |
 | Authentication | Laravel session authentication |
 | Authorization | Middleware + Policies + validasi backend |
@@ -53,16 +53,17 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Audit struktur repository, branch, dan perubahan lokal.
 - [x] Audit package/dependency dan cara build/deploy saat ini.
 - [x] Petakan halaman, route, komponen, konten, dan penyimpanan progress yang sudah ada.
-- [ ] Identifikasi strategi mempertahankan konten Markdown dan diagram topology.
-- [ ] Buat rancangan arsitektur dan data model awal.
+- [x] Identifikasi strategi mempertahankan konten Markdown dan diagram topology.
+- [x] Buat rancangan arsitektur dan data model awal.
 - [ ] Verifikasi kebutuhan hosting Hostinger.
 
 ### Fase 1 — Fondasi aplikasi
-- [ ] Tentukan strategi integrasi Laravel dengan proyek React/Vite yang sudah ada.
-- [ ] Siapkan Laravel dan Inertia secara bertahap.
-- [ ] Pastikan satu halaman React dapat dirender melalui Inertia.
-- [ ] Siapkan konfigurasi database MySQL lokal.
-- [ ] Dokumentasikan cara development dan build.
+- [x] Tentukan strategi integrasi Laravel dengan proyek React/Vite yang sudah ada.
+- [x] Siapkan skeleton Laravel 13 tanpa menimpa aplikasi statis.
+- [x] Siapkan Inertia dan integrasikan React secara bertahap.
+- [x] Pastikan satu halaman React dapat dirender melalui Inertia.
+- [x] Siapkan konfigurasi database MySQL lokal.
+- [x] Dokumentasikan cara development dan build.
 
 ### Fase 2 — Autentikasi dan role
 - [ ] Rancang user dan role.
@@ -151,8 +152,25 @@ Aturan penting:
 - Progress, checklist, tema, dan aktivitas masih disimpan per browser melalui LocalStorage; belum ada sinkronisasi akun/server. Key utama yang ditemukan mencakup `itnsa-done-lessons`, `itnsa-done-labs`, `itsna-training-progress-v1`, `itnsa-recent-activity`, dan `itnsa-theme`.
 - Deployment saat ini ditujukan ke GitHub Pages: `vite.config.js` memakai `base: '/learning-itnsa/'` dan script `deploy` menjalankan `gh-pages -d dist`. Tidak ditemukan workflow GitHub Actions. README masih menyebut nama repository `itsna-training-hub`, berbeda dari remote aktual.
 - `package.json` menyediakan `dev`, `build`, `preview`, dan `deploy`; tidak menyediakan script test/lint. Versi package dalam manifest banyak memakai `latest`, sedangkan `package-lock.json` mengunci versi yang terpasang.
-- Runtime lokal terverifikasi: Node.js 24.14.1, npm 11.11.0, PHP 8.3.30, Composer 2.9.5, MySQL client 8.4.3. Ekstensi PHP `PDO`, `pdo_mysql`, dan `mysqli` tersedia. Query baca-saja berhasil pada salinan kerja di port 3307 (`8.4.3`, `root@localhost`); MySQL Laragon asli masih gagal membuka port 3306.
-- Tidak ditemukan `composer.json`, `artisan`, file PHP, atau direktori Laravel pada repository. Versi Laravel dan integrasi Inertia belum ada.
+- Runtime lokal terverifikasi: Node.js 24.14.1, npm 11.11.0, PHP 8.3.30, Composer 2.9.5, MySQL client 8.4.3. Ekstensi PHP `PDO`, `pdo_mysql`, dan `mysqli` tersedia. Query baca-saja berhasil ke MySQL Laragon asli di port 3306 (`8.4.3`, `root@localhost`).
+- Pemetaan konten untuk Tugas 0.3: ada 92 file Markdown di `src/content/` (Linux 36, Network 26, Troubleshooting 2, DevOps 7, Labs 18, root 3); 67 materi dan 17 latihan setelah file `_modul.md`/template dikecualikan. Ada 64 file konten yang memuat fenced block `topology` atau `topologi`. Dua referensi gambar Markdown—di Network dan Lab 02—menunjuk ke aset yang sama, `public/images/topologi-dasar.svg`.
+- Strategi konten: pertahankan `src/content/` sebagai sumber berversi dan format Markdown selama fondasi LMS dibangun; jangan memindah atau mengonversi seluruh konten ke database sekaligus. Integrasi dilakukan per jenis konten dan dapat diverifikasi. Pertahankan `track` + `slug` materi dan `slug` latihan sebagai identitas stabil; perubahan rute atau penyimpanan hanya setelah kompatibilitas lama diuji.
+- Strategi diagram/aset: simpan fenced block `topology`/`topologi` apa adanya dan gunakan kembali renderer `TopologyDiagram`; jangan rasterisasi atau mengganti diagram dengan gambar. Pertahankan `topologi-dasar.svg` dan pastikan URL tetap menunjuk ke aset publik `/images/topologi-dasar.svg` saat base path Vite/GitHub Pages tidak lagi berlaku. Inventaris saat ini tidak menemukan referensi gambar Markdown lain.
+- Strategi progress: jangan mengganti slug atau key LocalStorage yang sudah ada saat transisi awal. Sebelum menonaktifkan penyimpanan browser, tentukan pemetaan serta mekanisme pemindahan progress ke akun server yang dapat diuji.
+- Rancangan integrasi Tugas 0.4: Laravel menjadi aplikasi utama untuk routing, session, validasi, dan akses database; React JSX dirender melalui Inertia, bukan frontend SPA terpisah yang berkomunikasi lewat REST API. File yang ada di `src/pages/` dan `src/components/` dapat diadopsi bertahap; `HashRouter` tidak dijadikan router untuk halaman Inertia.
+- Transisi build: pertahankan build statis dan deploy GitHub Pages yang ada sebagai fallback selama migrasi. Build Laravel/Inertia perlu memakai entry Vite sendiri agar `base: '/learning-itnsa/'` dari website statis tidak merusak URL aset Laravel. Satukan/hapus jalur legacy hanya setelah halaman inti dan tautan lama diuji.
+- Batas implementasi awal yang disepakati: siapkan skeleton Laravel 13 pada root repository dengan cara yang tidak menimpa `package.json`, `vite.config.js`, `index.html`, `src/`, atau `public/`; belum memasang fitur LMS, mengubah konten, menambah schema/migration, maupun memakai database bisnis yang sudah ada. Konfigurasi koneksi lokal nantinya memakai `.env` yang tidak dilacak Git dan `.env.example` tanpa kredensial.
+- Kompatibilitas rute: rute legacy `/#/...` tetap dilayani oleh build statis selama transisi. Halaman Inertia memakai route Laravel path-based; pemetaan atau pengalihan tautan legacy ke route baru perlu ditangani eksplisit sebelum cutover.
+- Model data konseptual Tugas 0.5 (belum berupa schema): satu `Competition` memiliki banyak `Module` dan `Class`; `Module` menyimpan slug modul stabil (sekarang `linux`, `network`, `troubleshooting`, `devops`) dan memiliki banyak `LearningItem` bertipe `lesson` atau `exercise`. `Class` wajib terkait ke satu `Competition`; daftar modul yang dipakai kelas melalui relasi kelas-modul, instruktur ditugaskan melalui relasi kelas-instruktur, dan siswa bergabung melalui `ClassMembership`.
+- Pemetaan konten: kompetisi pertama adalah ITNSA; `track` pada file latihan saat ini menunjuk ke slug modul, bukan slug kompetisi. Karena itu nilai `linux`, `network`, atau `devops` harus dipetakan ke `Module` milik ITNSA, bukan dijadikan kompetisi. Setiap `LearningItem` mempertahankan slug dan referensi sumber Markdown; materi dikenali dengan pasangan modul + slug, sedangkan slug latihan juga dipertahankan untuk rute lama.
+- Ketersediaan tugas: latihan menjadi `LearningItem` bertipe `exercise`; relasi penugasan kelas menyimpan status publikasi dan tenggat kelas tanpa mengubah file Markdown asal. Submission dan progress server belum dirancang pada tugas ini dan tidak termasuk schema awal.
+- Otorisasi konseptual: peran akun (`admin`, `instructor`, `student`) tidak menggantikan pemeriksaan relasi kelas. Admin dapat memiliki lingkup global; instructor hanya mengelola kelas yang ditugaskan; student hanya mengakses kelas yang memiliki keanggotaan aktif. Kompetisi, kelas, modul, dan item konten tetap memiliki relasi eksplisit agar tidak mengunci aplikasi pada ITNSA.
+- Asumsi yang perlu dikonfirmasi sebelum migration: satu akun memiliki satu peran utama; instruktur boleh ditugaskan ke beberapa kelas; siswa boleh terdaftar pada beberapa kelas; satu latihan dapat ditugaskan ke beberapa kelas. Struktur relasi mendukung pengulangan kelas lintas kompetisi, tetapi belum ada pendaftaran kompetisi di luar kelas.
+- Skeleton Laravel 13.48.0 tersedia di root (`artisan`, `app/`, `bootstrap/`, `config/`, `routes/`, `resources/`, `database/`, `storage/`, `tests/`, `composer.json`/lock). Framework constraint `^13.17`; Inertia belum dipasang. `public/index.php` dan aturan Apache berada di `laravel-public/`, sementara `public/` lama tetap khusus aset statis karena Vite menyalin seluruh isi folder itu ke build.
+- `bootstrap/app.php` mengarahkan Laravel ke `laravel-public/`; Hostinger harus mendukung document root tersebut atau strategi public path perlu diselaraskan sebelum deployment. `public/` lama, entry Vite, `package.json`, dan semua konten tetap dipertahankan.
+- `.env.example` tidak berisi kredensial dan memakai session/cache file serta queue sync agar skeleton bisa diuji tanpa database. `.env` lokal dibuat dan diabaikan Git; tidak ada file SQLite dibuat atau koneksi MySQL dijalankan. Migration default Laravel ada sebagai template, tetapi tidak dieksekusi. Script Composer bawaan yang memicu migration otomatis (`setup`/`post-create-project-cmd`) dihapus dari konfigurasi proyek.
+- Composer autoloader optimization dinonaktifkan untuk instalasi lokal Windows karena proses classmap teroptimasi tidak selesai dalam batas waktu; jalankan instalasi production dengan optimasi autoloader setelah target hosting diverifikasi. Composer 2.9.5 juga memberi peringatan bahwa versinya perlu diperbarui; belum diubah pada tugas ini.
+- README mendapat petunjuk menjalankan Laravel lokal tanpa mengubah perintah static Vite/GitHub Pages.
 - `npm run build` berhasil pada 21 Desember 2026, tetapi Vite memperingatkan chunk `ProgressIndicator` berukuran 648.27 kB setelah minifikasi.
 - Pengguna menetapkan development saat ini memakai PHP laptop dan MySQL Laragon default. Laravel 13.x dipilih sebagai target awal: release notes mensyaratkan PHP 8.3; database docs mendukung MySQL 5.7+; skeleton 13.x meminta `php:^8.3` dan `laravel/framework:^13.17`.
 - MySQL Laragon 8.4.3 awalnya gagal startup karena ID tablespace InnoDB duplikat (100, 103, 108) pada file lama `dtks` dan tabel `medicore`. Atas izin pengguna, folder `dtks` dipindahkan dari datadir aktif ke `C:\laragon\backup\mysql-8.4-original-dtks-quarantine-20261222` (25 file, hash cocok), bukan dihapus permanen. Backup penuh sebelum perbaikan tetap ada di `C:\laragon\backup\mysql-8.4-before-recovery-20261222`.
@@ -211,18 +229,77 @@ Aturan penting:
 - **Sisa:** Pesan `component_reference_cache.dll` masih muncul, tetapi server menerima koneksi; registry komponen kosong. Tidak ada schema LMS atau migration dibuat.
 - **Konfigurasi aplikasi:** Tidak ada file aplikasi atau `.env` yang diubah. MySQL dijalankan dengan konfigurasi Laragon.
 
+### 22 Desember 2026 — Tugas 0.3 strategi konten dan diagram
+- **Jenis pekerjaan:** Audit dan perancangan, tanpa perubahan kode aplikasi atau database.
+- **Hasil:** Memetakan 92 file Markdown, 67 materi, 17 latihan, 64 file dengan fenced block topology, serta dua referensi gambar ke satu aset `public/images/topologi-dasar.svg`.
+- **Keputusan:** Pertahankan Markdown dan slug sebagai sumber/identitas selama integrasi; gunakan ulang `TopologyDiagram`; tangani konten bertahap dan pertahankan rute/key LocalStorage sampai pengganti progress server diuji. Rincian ada pada bagian 6.
+- **File aplikasi yang diubah:** Tidak ada. `PROGRESS.md` diperbarui untuk hasil audit dan langkah berikutnya.
+- **Pemeriksaan:** Pemeriksaan struktur melalui `glob`/`rg` dan pembacaan parser, renderer, rute, serta halaman konten. Tidak menjalankan build karena tidak ada kode aplikasi yang diubah.
+- **Langkah berikutnya:** Tugas 0.4, merancang integrasi Laravel + Inertia dengan aplikasi saat ini sebelum implementasi.
+
+### 22 Desember 2026 — Tugas 0.4 rancangan integrasi Laravel + Inertia
+- **Jenis pekerjaan:** Perancangan integrasi, tanpa perubahan kode aplikasi atau database.
+- **Hasil:** Menetapkan Laravel sebagai runtime/router/session/database utama dan Inertia sebagai jembatan React JSX, tanpa REST API terpisah. Build statis GitHub Pages dipertahankan sementara sebagai fallback; Laravel/Inertia memakai build entry terpisah agar base path statis tidak mencemari asset URL.
+- **Keputusan:** Jangan menimpa file React/Vite yang ada saat menyiapkan Laravel; pertahankan sumber Markdown, aset, track/slug dan LocalStorage sampai migrasi masing-masing diuji. Path-based Laravel routes diperkenalkan bertahap, dengan perhatian khusus pada URL lama berbasis HashRouter.
+- **Batas tahap pertama:** Siapkan skeleton Laravel 13 di root repository tanpa fitur LMS, schema, migration, atau perubahan database.
+- **File aplikasi yang diubah:** Tidak ada. `PROGRESS.md` diperbarui sebagai catatan desain.
+- **Pemeriksaan:** Membaca status Git dan konfigurasi package/Vite/entry React; tidak menjalankan build karena tidak ada kode aplikasi yang diubah.
+- **Langkah berikutnya:** Tugas 0.5, merancang model data konseptual LMS inti sebelum schema/migration.
+
+### 22 Desember 2026 — Tugas 0.5 model data konseptual
+- **Jenis pekerjaan:** Perancangan model konseptual, tanpa perubahan kode aplikasi atau database.
+- **Hasil:** Memetakan kompetisi → modul → item konten; kelas terkait satu kompetisi dan menggunakan modul; akses instructor/student dibatasi melalui penugasan kelas dan keanggotaan siswa; latihan dapat ditugaskan ke kelas.
+- **Keputusan konten:** `track` yang ada adalah slug modul (`linux`, `network`, `devops`), bukan slug kompetisi. Slug dan referensi Markdown tetap menjadi identitas untuk migrasi konten.
+- **Asumsi terbuka:** Akun punya satu peran utama; instruktur dapat menangani banyak kelas; siswa dapat mengikuti banyak kelas; latihan dapat ditugaskan di banyak kelas. Validasi asumsi ini sebelum migration. Submission/progress server belum masuk rancangan rinci.
+- **File aplikasi yang diubah:** Tidak ada. `PROGRESS.md` diperbarui sebagai catatan desain.
+- **Pemeriksaan:** Meninjau daftar nilai `track` pada file latihan, metadata modul, roadmap, dan status Git. Tidak menjalankan build/SQL karena perubahan dokumentasi saja.
+- **Langkah berikutnya:** Tugas 1.1, menyiapkan skeleton Laravel 13 di root repository tanpa menimpa jalur statis.
+
+### 22 Desember 2026 — Tugas 1.1 skeleton Laravel
+- **Jenis pekerjaan:** Menyiapkan backend framework tanpa fitur LMS dan tanpa operasi database.
+- **Hasil:** Laravel Framework 13.48.0 berjalan dengan PHP 8.3.30; composer constraint `^13.17`. File aplikasi statis dan deployment GitHub Pages dipertahankan. Laravel memakai `laravel-public/` agar front controller PHP tidak masuk ke Vite `dist/`.
+- **Keputusan keamanan/transisi:** Tidak menyalin `.env` temporer; `.env` lokal dibuat dari `.env.example`, diabaikan Git, dan APP_KEY lokal dihasilkan. Session/cache memakai file, queue sync. Script Composer yang otomatis menjalankan migration dihapus. Migration framework hanya berupa file template dan tidak pernah dijalankan.
+- **File dibuat/diubah:** Skeleton Laravel (`artisan`, `app/`, `bootstrap/`, `config/`, `database/`, `resources/`, `routes/`, `storage/`, `tests/`, `laravel-public/`, `composer.json`, `composer.lock`, `phpunit.xml`, `.editorconfig`, `.gitattributes`, `.env.example`); `.gitignore`, `README.md`, dan `PROGRESS.md` diperbarui. `package.json`, `vite.config.js`, `index.html`, `src/`, dan aset `public/` tidak diubah.
+- **Pemeriksaan:** `composer validate --strict --no-check-publish` lulus; Pint `--test bootstrap/app.php` lulus; `php artisan test` lulus (2 tes, 2 assertion); `php artisan --version` menunjukkan Laravel Framework 13.48.0; `route:list` menunjukkan route root; server lokal menjawab HTTP 200 pada `/` dan `/up`; `npm run build` lulus dengan peringatan chunk lama `ProgressIndicator` 648.27 kB. Build `dist/` tetap memuat SVG/PDF dan tidak memuat `index.php`/`.htaccess` Laravel.
+- **Database:** Tidak ada koneksi MySQL, query, SQLite file, atau migration yang dijalankan. `composer install` berhasil; tidak ada advisory kerentanan pada pemeriksaan lock yang dilaporkan Composer.
+- **Risiko/masalah:** Composer 2.9.5 memberi peringatan versi usang; document root `laravel-public/` belum divalidasi terhadap paket Hostinger; autoloader lokal tidak dioptimasi.
+- **Langkah berikutnya:** Tugas 1.2, memasang integrasi Inertia React dan merender satu halaman uji melalui Laravel tanpa schema/migration, sambil menjaga build statis tetap lulus.
+
+### 22 Desember 2026 - Tugas 1.2 integrasi Inertia React
+- **Hasil:** `inertiajs/inertia-laravel` 3.8.0, `@inertiajs/react` 3.12.0, dan `laravel-vite-plugin` 3.2.1 terpasang. Route `/uji-inertia` merender halaman `InertiaCheck`.
+- **Keputusan:** Build Laravel memakai `vite.laravel.config.js` (output `laravel-public/build`), terpisah dari `vite.config.js`. Halaman Inertia berada di `resources/js/pages/` (huruf kecil, sesuai default adapter). Script baru: `npm run dev:laravel` dan `npm run build:laravel`.
+- **File dibuat/diubah:** `composer.json`, `composer.lock`, `package.json`, `package-lock.json`, `bootstrap/app.php`, `routes/web.php`, `app/Http/Middleware/HandleInertiaRequests.php`, `resources/views/app.blade.php`, `resources/js/inertia.jsx`, `resources/js/pages/InertiaCheck.jsx`, `vite.laravel.config.js`, `tests/Feature/InertiaPageTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (3 tes, 12 assertion); `npm run build:laravel` lulus; server PHP lokal menjawab 200 untuk `/uji-inertia` dan aset JS hasil build; `npm run build` statis lulus (peringatan chunk lama 648.27 kB tetap ada).
+- **Belum diverifikasi:** Render dan interaksi di browser; mode `dev:laravel` (HMR).
+- **Database:** Tidak ada koneksi, query, atau migration yang dijalankan.
+- **Git:** Belum di-commit.
+
+### 22 Desember 2026 - Tugas 1.3 konfigurasi database MySQL lokal
+- **Hasil:** Database kosong `lms_kompetisi` (utf8mb4_unicode_ci) dibuat. `.env` lokal dan `.env.example` (tanpa kredensial) memakai `DB_CONNECTION=mysql`. `php artisan db:show` tersambung ke MySQL 8.4.3; tidak ada tabel di `lms_kompetisi`. Database lain tidak diubah.
+- **Perbaikan regresi Tugas 1.2:** Setelah `build:laravel`, route `/` membalas 500 karena `resources/css/app.css` tidak ada di manifest. `vite.laravel.config.js` kini menyertakan `app.css`, `app.js`, dan `inertia.jsx` dengan plugin Tailwind. Impor `./bootstrap` (butuh `axios`, tidak terpasang) dilepas dari `resources/js/app.js`.
+- **File diubah:** `.env` (tidak dilacak Git), `.env.example`, `vite.laravel.config.js`, `resources/js/app.js`, `PROGRESS.md`.
+- **Pemeriksaan:** `npm run build:laravel` lulus; setelah itu `php artisan test` lulus (3 tes, 12 assertion). Test memakai SQLite in-memory sesuai `phpunit.xml`, jadi tidak menyentuh MySQL.
+- **Catatan:** Jalankan test setelah build agar manifest ikut teruji. Tidak ada migration yang dijalankan. Belum di-commit.
+
+### 23 Desember 2026 - Tugas 1.4 dokumentasi development dan build
+- **Hasil:** `README.md` ditulis ulang: jalur statis dan Laravel + Inertia, persiapan, database, development, build, test, deploy, struktur project. Nama repository dan `base` lama yang salah diperbaiki.
+- **File diubah:** `README.md`, `PROGRESS.md`. Kode aplikasi dan database tidak diubah.
+- **Pemeriksaan:** `dev`, `preview`, `php artisan serve`, dan modul dari `dev:laravel` menjawab 200; `build` dan `build:laravel` lulus; `php artisan test` lulus (3 tes, 12 assertion).
+- **Kendala pengujian:** Start pertama `dev:laravel` sekitar 12 detik. Dalam beberapa percobaan berikutnya `php artisan serve` dari skrip uji tidak merespons, dan satu kali `php artisan test` melewati 30 detik lalu lulus saat diulang; penyebab belum diketahui.
+- **Belum diverifikasi:** Persiapan dari clone baru, tampilan di browser, HMR, halaman Inertia saat `dev:laravel` aktif, `npm run deploy`.
+- **Git:** Belum di-commit.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 0.3: Rancang strategi migrasi konten dan topologi.**
+**Tugas 2.1: Rancang user dan role (desain saja).**
 
 Agent harus:
-1. Audit `src/content/`, parser `src/lib/content.js`, route, dan aset topologi yang digunakan.
-2. Tentukan strategi mempertahankan Markdown, slug, tautan, gambar, dan diagram saat integrasi Laravel + Inertia.
-3. Jangan mengubah file aplikasi dalam tugas audit ini.
-4. Jangan membuat schema atau menjalankan migration.
-5. Catat temuan dan satu tugas berikutnya di `PROGRESS.md`.
+1. Periksa migration `users` bawaan Laravel.
+2. Usulkan kolom dan penyimpanan role `admin`, `instructor`, `student`.
+3. Konfirmasi ke pengguna asumsi: satu akun memiliki satu peran utama, dan cara akun dibuat (didaftarkan admin atau daftar sendiri).
+4. Jangan membuat atau menjalankan migration sebelum desain disetujui.
 
-**Output tugas:** pemetaan sumber konten/aset dan strategi migrasi terdokumentasi tanpa perubahan kode.
+**Output tugas:** desain tabel user/role tercatat di `PROGRESS.md` dan disetujui pengguna.
 
 ## 9. Jangan Dikerjakan Dahulu
 

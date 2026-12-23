@@ -15,6 +15,8 @@ Dokumen ini dipakai oleh AI agent atau kontributor saat menambah atau mengubah m
 
 Jangan menambahkan konten langsung ke komponen React saat konten dapat dikelola sebagai Markdown.
 
+**LMS (Laravel), sejak 23 Desember 2026:** isi materi dan latihan LMS disimpan di database. File di `src/content/` tetap menjadi sumber situs statis dan bahan impor awal (`php artisan content:import`, tidak menimpa baris yang sudah ada). Perubahan file sesudah impor tidak otomatis masuk ke LMS, dan suntingan di LMS tidak kembali ke file.
+
 ## Pemetaan Nama Modul (Slug Tetap)
 
 | Slug Folder | Nama Tampil (`title`) | Short Title | Tahap |

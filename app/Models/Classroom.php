@@ -36,4 +36,10 @@ class Classroom extends Model
         // status pivot: active | inactive
         return $this->belongsToMany(User::class, 'classroom_student')->withPivot('status')->withTimestamps();
     }
+
+    /** @return BelongsToMany<Module, $this> */
+    public function modules(): BelongsToMany
+    {
+        return $this->belongsToMany(Module::class);
+    }
 }

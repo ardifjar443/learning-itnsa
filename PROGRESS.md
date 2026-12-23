@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 3, Tugas 3.9 selesai (23 Desember 2026) dan gaya LMS memakai Tailwind; berikutnya Tugas 4.1.
+- **Fase aktif:** Fase 4, Tugas 4.2 selesai termasuk migration dan impor MySQL (23 Desember 2026); berikutnya Tugas 4.3.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -79,8 +79,8 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Implementasikan pengelolaan kompetisi dan kelas secara bertahap.
 
 ### Fase 4 — Materi dan pembelajaran
-- [ ] Audit format konten Markdown yang sudah ada.
-- [ ] Tentukan strategi migrasi atau pembacaan konten.
+- [x] Audit format konten Markdown yang sudah ada.
+- [x] Tentukan strategi migrasi atau pembacaan konten.
 - [ ] Implementasikan katalog kompetisi/modul/materi.
 - [ ] Pertahankan slug, tautan, diagram, aset, dan konten lama.
 - [ ] Implementasikan status progress materi.
@@ -219,6 +219,22 @@ Keputusan pengguna (23 Desember 2026): admin dan instruktur mengelola siswa; kea
 - Mengeluarkan siswa hanya mengubah status; menambahkan lagi mengaktifkan baris yang sama.
 - Siswa hanya melihat kelas jika keanggotaan, kelas, dan kompetisinya aktif.
 - Kelas tidak dihapus, hanya dinonaktifkan.
+
+### Desain modul dan materi (Tugas 4.1, disetujui 23 Desember 2026)
+
+Hasil audit (23 Desember 2026): 67 materi dan 17 latihan, total sekitar 614 kB; semua punya `month`. Frontmatter materi: `title`, `month`, `order`, `difficulty`, `duration`, `prerequisites`, `summary`; latihan memakai `track` dan `tools`. Satu aset gambar: `images/topologi-dasar.svg`.
+
+Keputusan pengguna: isi materi pindah ke database; modul dipilih per kelas; tingkat diturunkan dari bulan.
+
+- `modules`: `id`, `competition_id` (FK, restrict), `slug`, `title`, `short_title`, `difficulty`, `summary`, `syllabus` (text), `sort_order`, timestamps; unique (`competition_id`, `slug`).
+- `learning_items`: `id`, `module_id` (FK, restrict), `type` (`lesson`/`exercise`), `slug`, `title`, `month` (string 7), `sort_order`, `difficulty`, `duration`, `prerequisites` (nullable), `tools` (nullable), `summary`, `body` (mediumText), `is_published` (default true), timestamps; unique (`module_id`, `type`, `slug`).
+- `classroom_module`: `classroom_id`, `module_id`; primary key keduanya. Modul harus dari kompetisi yang sama dengan kelas (dicek di backend).
+- Tingkat tidak disimpan: dihitung dari `month` (>= `2027-06` Provinsi, lainnya Kabupaten).
+- Impor lewat `php artisan content:import` dari `src/content/` ke kompetisi ITNSA; aman diulang dan tidak menimpa baris yang sudah ada (perubahan file sesudah impor tidak ikut masuk).
+- Hanya admin yang mengedit materi (asumsi). Isi disimpan sebagai Markdown, dirender dengan `MarkdownRenderer`/`TopologyDiagram` yang ada (HTML mentah tidak dirender).
+- Siswa hanya membaca materi terbit dari modul kelas aktifnya.
+- **Dampak:** untuk LMS, database menjadi sumber isi; situs statis tetap membaca file, sehingga keduanya bisa berbeda setelah materi diedit di LMS. Ini mengubah strategi lama di bagian 6 dan aturan "Sumber Kebenaran Konten" di `AGENTS.md`.
+- Urutan tugas: 4.2 tabel, model, dan impor; 4.3 halaman admin edit materi; 4.4 pilih modul per kelas; 4.5 baca materi untuk siswa dan instruktur.
 
 ## 7. Riwayat Pengerjaan
 
@@ -412,14 +428,28 @@ Keputusan pengguna (23 Desember 2026): admin dan instruktur mengelola siswa; kea
 - **Pemeriksaan:** `php artisan test` lulus (49 tes, 266 assertion); `pint --test app database tests routes` dan `build:laravel` lulus. Di browser dengan SQLite sementara: tampilan terang, gelap, lebar ponsel, dan menu ponsel benar; tidak ada error console.
 - **Git:** Tugas 3.5 sampai 3.8 sudah di-commit; perubahan sesi ini belum.
 
+### 23 Desember 2026 - Tugas 4.1 desain materi
+- **Hasil:** Desain tercatat di bagian 6. Desain disetujui pengguna.
+- **File diubah:** `PROGRESS.md`. Tidak ada kode, migration, atau database yang diubah; test tidak dijalankan.
+- **Git:** Tailwind dan Tugas 3.9 sudah di-commit.
+
+### 23 Desember 2026 - Tugas 4.2 tabel dan impor materi (kode)
+- **Hasil:** Tabel `modules`, `learning_items`, `classroom_module`; model `Module`, `LearningItem`; `Classroom::modules()`; perintah `php artisan content:import`.
+- **File dibuat/diubah:** `database/migrations/2026_12_23_000003_create_content_tables.php`, `app/Models/`, `app/Console/Commands/ImportContent.php`, `tests/Feature/ImportContentTest.php`, `AGENTS.md`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (51 tes, 279 assertion); `pint --test app database tests routes` lulus. Impor percobaan ke SQLite sementara: 4 modul, 67 materi, 17 latihan.
+- **Database:** Atas persetujuan pengguna, migration dan `content:import` dijalankan ke `lms_kompetisi`: 4 modul, 67 materi, 17 latihan (linux 43, network 33, troubleshooting 1, devops 7). Belum di-commit.
+- **Catatan:** Aset `images/topologi-dasar.svg` ditangani saat halaman baca dibuat.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 4.1: Audit konten Markdown dan rancang tabel modul/materi (desain saja).**
+**Tugas 4.3: Halaman admin edit materi.**
 
 Agent harus:
-1. Tinjau frontmatter materi, `_modul.md`, dan `src/lib/content.js`.
-2. Usulkan cara LMS membaca konten (tetap dari Markdown atau diimpor ke database) serta tabel `modules`, `classroom_module`, dan tingkat per materi.
-3. Konfirmasi desain ke pengguna dan catat di `PROGRESS.md`. Jangan membuat migration sebelum disetujui.
+1. Pakai tabel dan data yang sudah ada di `lms_kompetisi`.
+2. Di bawah `role:admin`: daftar modul, daftar materi/latihan per modul (pagination), ubah judul, ringkasan, isi Markdown, dan status terbit, dengan pratinjau memakai `MarkdownRenderer`.
+3. Tulis test otorisasi dan validasi.
+
+**Di luar tugas ini:** tambah/hapus materi, pilihan modul per kelas, halaman baca siswa.
 
 ## 9. Jangan Dikerjakan Dahulu
 

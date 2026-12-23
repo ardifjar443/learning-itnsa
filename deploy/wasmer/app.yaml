@@ -1,0 +1,27 @@
+kind: wasmer.io/App.v0
+name: lms-lks-tjk
+owner: GANTI_DENGAN_USERNAME_WASMER
+package: .
+locality:
+  regions:
+    - fr-roub1
+capabilities:
+  database:
+    engine: mysql
+volumes:
+  - name: berkas
+    mount: /app/storage/app
+scaling:
+  mode: single_concurrency
+env:
+  APP_NAME: "LMS LKS TJK"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: "https://lms-lks-tjk.wasmer.app"
+  APP_LOCALE: id
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: mysql
+  DB_SSL: "true"
+  SESSION_DRIVER: database
+  SESSION_SECURE_COOKIE: "true"
+  CACHE_STORE: database

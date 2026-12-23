@@ -160,3 +160,91 @@ tar -czf berkas-$(date +%F).tar.gz -C lms/storage/app private   # lampiran siswa
 ```
 
 Simpan juga salinan `lms/.env` di tempat aman.
+
+---
+
+# Uji coba di Wasmer (wasmer.app)
+
+Status: **belum pernah dicoba di server**. Disusun dari dokumentasi Wasmer pada 23 Desember 2026.
+
+**Pakai data percobaan saja**, bukan data siswa asli: paket gratis (Hobby) untuk proyek pribadi/non-komersial, database hanya 100 MB di Prancis.
+
+## 1. Pasang CLI dan masuk
+
+Buat akun di https://wasmer.io, lalu di PowerShell:
+
+```powershell
+iwr https://win.wasmer.io -useb | iex
+```
+
+```powershell
+wasmer login
+```
+
+## 2. Susun folder unggahan
+
+Commit dulu; skrip mengambil isi commit terakhir.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy/wasmer/siapkan.ps1
+```
+
+Buka `.wasmer-dist/app.yaml`: isi `owner` dengan username Wasmer. Kalau `name` sudah dipakai orang, ganti `name` dan `APP_URL`.
+
+## 3. Kunci aplikasi dan unggah
+
+```powershell
+cd .wasmer-dist
+```
+
+```powershell
+php artisan key:generate --show
+```
+
+```powershell
+wasmer deploy
+```
+
+```powershell
+wasmer app secrets create APP_KEY "tempel-hasil-key-generate"
+```
+
+Kalau secret belum terbaca, jalankan `wasmer deploy` sekali lagi.
+
+## 4. Isi database (dari komputer lokal)
+
+Ambil host, port, nama, pengguna, dan password database:
+
+```powershell
+wasmer app database list --with-password
+```
+
+Di jendela PowerShell **baru** (agar variabel ini hilang saat ditutup), dari folder `.wasmer-dist`:
+
+```powershell
+$env:DB_HOST="..."; $env:DB_PORT="..."; $env:DB_DATABASE="..."; $env:DB_USERNAME="..."; $env:DB_PASSWORD="..."; $env:DB_SSL="true"
+```
+
+```powershell
+php artisan migrate --force
+```
+
+```powershell
+php artisan content:import
+```
+
+```powershell
+php artisan app:create-admin
+```
+
+Masuk ke situs, buka menu **Bidang**, lalu **Aktifkan**.
+
+## 5. Yang perlu diperiksa
+
+- [ ] Halaman depan tampil lengkap dengan gayanya (bila polos, aset diminta lewat `http://`).
+- [ ] Login bertahan sesudah pindah halaman.
+- [ ] Gambar di materi tampil; unggah jawaban berupa berkas, lalu unduh.
+- [ ] Sesudah `wasmer deploy` ulang, berkas itu masih ada.
+
+Memperbarui: commit, jalankan `siapkan.ps1`, lalu `wasmer deploy` dari `.wasmer-dist` (dan `migrate` bila ada migration baru). Mengubah nama `volumes` di `app.yaml` menghapus isinya.
+

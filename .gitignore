@@ -15,3 +15,5 @@ dist
 /.phpunit.cache
 /.phpunit.result.cache
 /auth.json
+
+/.wasmer-dist

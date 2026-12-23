@@ -222,7 +222,7 @@ wasmer app database list --with-password
 Di jendela PowerShell **baru** (agar variabel ini hilang saat ditutup), dari folder `.wasmer-dist`:
 
 ```powershell
-$env:DB_HOST="..."; $env:DB_PORT="..."; $env:DB_DATABASE="..."; $env:DB_USERNAME="..."; $env:DB_PASSWORD="..."; $env:DB_SSL="true"
+$env:DB_CONNECTION="mysql"; $env:DB_HOST="..."; $env:DB_PORT="..."; $env:DB_DATABASE="..."; $env:DB_USERNAME="..."; $env:DB_PASSWORD="..."; $env:DB_SSL="true"
 ```
 
 ```powershell

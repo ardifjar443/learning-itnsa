@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClassroomMaterialController;
 use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\StudentClassroomController;
+use App\Http\Controllers\SubmissionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -44,6 +45,8 @@ Route::middleware('auth')->group(function () {
     // Baca materi: ClassroomPolicy::view (admin, instruktur kelas, siswa aktif).
     Route::get('/classrooms/{classroom}/materials', [ClassroomMaterialController::class, 'index']);
     Route::get('/classrooms/{classroom}/materials/{item}', [ClassroomMaterialController::class, 'show']);
+    Route::post('/classrooms/{classroom}/materials/{item}/submission', [SubmissionController::class, 'store']);
+    Route::get('/submissions/{submission}/file', [SubmissionController::class, 'download']);
 
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('/', fn () => Inertia::render('Admin'))->name('admin');

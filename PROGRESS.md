@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 4 selesai (Tugas 4.5, 23 Desember 2026); berikutnya Fase 5, Tugas 5.1.
+- **Fase aktif:** Fase 5, Tugas 5.2 selesai termasuk migration MySQL (23 Desember 2026). Berikutnya Tugas 5.3.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -236,6 +236,18 @@ Keputusan pengguna: isi materi pindah ke database; modul dipilih per kelas; ting
 - **Dampak:** untuk LMS, database menjadi sumber isi; situs statis tetap membaca file, sehingga keduanya bisa berbeda setelah materi diedit di LMS. Ini mengubah strategi lama di bagian 6 dan aturan "Sumber Kebenaran Konten" di `AGENTS.md`.
 - Urutan tugas: 4.2 tabel, model, dan impor; 4.3 halaman admin edit materi; 4.4 pilih modul per kelas; 4.5 baca materi untuk siswa dan instruktur.
 
+### Desain pengumpulan jawaban (Tugas 5.1, disetujui 23 Desember 2026)
+
+Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanpa tenggat; boleh kirim ulang sampai dinilai (instruktur dapat membuka lagi); semua latihan terbit dari modul kelas bisa dikumpulkan, tanpa tabel penugasan.
+
+- Tabel `submissions`: `id`, `classroom_id` (FK, restrict), `learning_item_id` (FK, restrict), `user_id` (FK, restrict), `answer` (text, nullable), `file_path`, `file_name` (nullable), `file_size` (unsigned int, nullable), `submitted_at`, `score` (0-100, nullable), `feedback` (text, nullable), `graded_by` (FK users, nullable), `graded_at` (nullable), timestamps; unique (`classroom_id`, `learning_item_id`, `user_id`).
+- Status diturunkan: `graded_at` kosong = terkirim (bisa diubah), terisi = dinilai (terkunci). Membuka lagi = mengosongkan `graded_at`.
+- Minimal salah satu dari teks atau berkas harus ada.
+- Akses: siswa anggota aktif (kelas dan kompetisi aktif) hanya melihat dan mengirim miliknya, hanya untuk latihan terbit dari modul kelas; instruktur kelas dan admin melihat serta menilai.
+- Berkas disimpan di disk privat (`storage/app/private`), bukan folder publik; diunduh lewat rute yang memeriksa akses; nama simpan acak.
+- Disetujui: maksimal 10 MB; jenis `pkt, pka, zip, pdf, png, jpg, txt, conf, cfg`; nilai 0-100. Batas unggah Hostinger **belum diverifikasi**.
+- Urutan tugas: 5.2 tabel dan pengiriman siswa; 5.3 daftar kiriman dan penilaian manual instruktur. Penilaian otomatis tidak dibuat.
+
 ## 7. Riwayat Pengerjaan
 
 ### 21 Desember 2026 — Penyusunan rencana LMS
@@ -459,14 +471,27 @@ Keputusan pengguna: isi materi pindah ke database; modul dipilih per kelas; ting
 - **Pemeriksaan:** `php artisan test` lulus (61 tes, 368 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: daftar materi, halaman baca, dan lebar ponsel benar; tidak ada error console.
 - **Git:** Tugas 4.4 sudah di-commit; Tugas 4.5 belum.
 
+### 23 Desember 2026 - Tugas 5.1 desain pengumpulan jawaban
+- **Hasil:** Desain tercatat di bagian 6. Belum ada kode atau migration; test tidak dijalankan. Tugas 4.5 sudah di-commit.
+
+### 23 Desember 2026 - Tugas 5.2 pengiriman jawaban siswa
+- **Hasil:** Tabel `submissions`; form jawaban (teks dan satu berkas) di halaman latihan untuk siswa; kirim ulang sampai dinilai; unduhan lewat `/submissions/{submission}/file`. Berkas di `storage/app/private/submissions`.
+- **File dibuat/diubah:** `database/migrations/2026_12_23_000004_create_submissions_table.php`, `app/Models/`, `app/Http/Controllers/`, `app/Policies/ClassroomPolicy.php`, `routes/web.php`, `resources/js/pages/Classroom/`, `tests/Feature/SubmissionTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (66 tes, 413 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: kirim teks dan berkas, unduh ulang berhasil, tidak ada error console.
+- **Database:** Atas persetujuan pengguna, migration dijalankan ke `lms_kompetisi`.
+- **Belum:** Batas unggah Hostinger belum diverifikasi.
+- **Saat deployment:** `upload_max_filesize` dan `post_max_size` PHP harus di atas 10 MB, dan `storage/app/private` ikut dicadangkan.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 5.1: Rancang tugas/latihan dan pengumpulan jawaban (desain saja).**
+**Tugas 5.3: Daftar kiriman dan penilaian manual oleh instruktur.**
 
 Agent harus:
-1. Tentukan bersama pengguna: bentuk jawaban (teks, berkas, atau keduanya), tenggat, batas pengumpulan ulang, dan batas ukuran berkas di shared hosting.
-2. Rancang tabel (penugasan latihan ke kelas, submission, nilai) dan aturan aksesnya.
-3. Catat di `PROGRESS.md`. Jangan membuat migration sebelum disetujui.
+1. Pakai tabel `submissions` yang sudah ada.
+2. Untuk instruktur kelas dan admin: daftar kiriman per kelas (pagination), lihat jawaban, unduh berkas, isi nilai 0-100 dan catatan, buka lagi (kosongkan `graded_at`).
+3. Tulis test otorisasi dan validasi.
+
+**Di luar tugas ini:** auto-grading, riwayat percobaan, dashboard progress.
 
 ## 9. Jangan Dikerjakan Dahulu
 

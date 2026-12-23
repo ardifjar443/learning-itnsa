@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Classroom;
 use App\Models\LearningItem;
+use App\Models\Submission;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -28,16 +30,23 @@ class ClassroomMaterialController extends Controller
         ]);
     }
 
-    public function show(Classroom $classroom, LearningItem $item): Response
+    public function show(Request $request, Classroom $classroom, LearningItem $item): Response
     {
         Gate::authorize('view', $classroom);
         // 404, bukan 403: materi di luar kelas tidak perlu diketahui keberadaannya.
-        abort_unless($item->is_published && $classroom->modules()->whereKey($item->module_id)->exists(), 404);
+        abort_unless($classroom->offers($item), 404);
+
+        $canSubmit = $item->type === LearningItem::EXERCISE && Gate::allows('submit', $classroom);
 
         return Inertia::render('Classroom/Material', [
             'classroom' => $classroom->only('id', 'name'),
             'item' => $item->append('level')
                 ->only('id', 'type', 'title', 'summary', 'duration', 'prerequisites', 'tools', 'level', 'body'),
+            'canSubmit' => $canSubmit,
+            'submission' => $canSubmit ? Submission::where('classroom_id', $classroom->id)
+                ->where('learning_item_id', $item->id)->where('user_id', $request->user()->id)
+                ->first(['id', 'answer', 'file_name', 'submitted_at', 'score', 'feedback', 'graded_at']) : null,
+            'limits' => ['max_kb' => Submission::MAX_FILE_KB, 'extensions' => Submission::EXTENSIONS],
         ]);
     }
 }

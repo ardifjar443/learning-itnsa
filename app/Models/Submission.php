@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Fillable(['classroom_id', 'learning_item_id', 'user_id', 'answer', 'file_path', 'file_name', 'file_size', 'submitted_at', 'score', 'feedback', 'graded_by', 'graded_at'])]
+class Submission extends Model
+{
+    // Batas unggah dalam KB; sama dengan pemeriksaan di halaman materi.
+    public const MAX_FILE_KB = 10240;
+
+    public const EXTENSIONS = ['pkt', 'pka', 'zip', 'pdf', 'png', 'jpg', 'txt', 'conf', 'cfg'];
+
+    protected function casts(): array
+    {
+        return ['submitted_at' => 'datetime', 'graded_at' => 'datetime', 'score' => 'integer'];
+    }
+
+    /** @return BelongsTo<Classroom, $this> */
+    public function classroom(): BelongsTo
+    {
+        return $this->belongsTo(Classroom::class);
+    }
+}

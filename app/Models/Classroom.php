@@ -42,4 +42,10 @@ class Classroom extends Model
     {
         return $this->belongsToMany(Module::class);
     }
+
+    // Materi terbit dari salah satu modul kelas.
+    public function offers(LearningItem $item): bool
+    {
+        return $item->is_published && $this->modules()->whereKey($item->module_id)->exists();
+    }
 }

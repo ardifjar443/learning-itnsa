@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react';
 import { Page } from '../../components/Page';
+import SubmissionForm from './SubmissionForm';
 
 const MarkdownPreview = lazy(() => import('../../components/MarkdownPreview'));
 
-export default function Material({ classroom, item }) {
+export default function Material({ classroom, item, canSubmit, submission, limits }) {
   const kind = item.type === 'exercise' ? 'Latihan' : 'Materi';
 
   return (
@@ -16,6 +17,10 @@ export default function Material({ classroom, item }) {
           <MarkdownPreview content={item.body} />
         </Suspense>
       </div>
+      {canSubmit && (
+        <SubmissionForm key={item.id} limits={limits} submission={submission}
+          url={`/classrooms/${classroom.id}/materials/${item.id}/submission`} />
+      )}
     </Page>
   );
 }

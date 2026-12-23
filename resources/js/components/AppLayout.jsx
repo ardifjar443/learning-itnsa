@@ -1,5 +1,5 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { KeyRound, Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import logo from '../../images/logo.png';
 
@@ -57,6 +57,9 @@ export default function AppLayout({ children }) {
             {!auth.user && url !== '/login' && <Link className="btn primary" href="/login">Masuk</Link>}
             {auth.user && (
               <>
+                <Link className="theme-btn" href="/password" aria-label="Ganti password" title="Ganti password">
+                  <KeyRound size={16} aria-hidden="true" />
+                </Link>
                 <button type="button" className="theme-btn" onClick={() => router.post('/logout')}>Keluar</button>
                 <button type="button" className="menu-btn" onClick={() => setOpen(!open)}
                   aria-label={open ? 'Tutup menu' : 'Buka menu'} aria-expanded={open}>

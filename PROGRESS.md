@@ -573,6 +573,11 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
   3. Halaman siswa kelas belum memakai menu kelas dan jejak halaman. Disamakan.
 - **Pemeriksaan:** `php artisan test` lulus (82 tes, 685 assertion); `pint` dan `build:laravel` lulus. Peringatan bidang nonaktif (temuan 2) belum dicek di browser.
 
+### 23 Desember 2026 - Ganti password sendiri
+- **Hasil:** Semua peran bisa mengganti password di `/password` (ikon kunci di header); wajib password lama, dibatasi 6 percobaan per menit, perangkat lain keluar.
+- **File:** `app/Http/Controllers/PasswordController.php`, `routes/web.php`, `resources/`, `tests/Feature/PasswordTest.php`, `PROGRESS.md`. Tanpa migration.
+- **Pemeriksaan:** `php artisan test` lulus (84 tes, 706 assertion); `pint` dan `build:laravel` lulus; dicek di browser (desktop, ponsel).
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

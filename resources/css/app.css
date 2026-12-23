@@ -68,18 +68,18 @@
     .main-content { @apply flex-1; }
     .shell { @apply mx-auto w-[min(1160px,calc(100%-28px))] sm:w-[min(1160px,calc(100%-40px))]; }
     .topbar { @apply sticky top-0 z-30 border-b border-line bg-surface; }
-    .nav { @apply flex h-15 items-center justify-between gap-4; }
+    .nav { @apply flex h-15 items-center justify-between gap-2 sm:gap-4; }
     .brand { @apply inline-flex items-center gap-2; }
     .brand-mark { @apply size-[42px] shrink-0; }
-    .brand-text { @apply flex flex-col leading-tight; }
+    .brand-text { @apply flex flex-col leading-tight whitespace-nowrap; }
     .brand-text strong { @apply text-base font-semibold tracking-tight; }
     .brand-text small { @apply text-xs font-medium text-muted; }
-    .nav-right { @apply flex items-center gap-2; }
+    .nav-right { @apply flex items-center gap-1.5 sm:gap-2; }
     .nav-links { @apply hidden sm:flex sm:items-center sm:gap-0.5; }
     .nav-links.open { @apply absolute inset-x-0 top-15 flex flex-col border-b border-line bg-surface px-4 pt-2.5 pb-3.5 sm:static sm:flex-row sm:border-0 sm:p-0; }
     .nav-links a { @apply rounded-md px-3 py-1.5 text-sm font-medium text-muted hover:bg-subtle hover:text-ink; }
     .nav-links a.active { @apply bg-accent-soft font-semibold text-accent; }
-    .theme-btn, .menu-btn { @apply items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm font-medium hover:border-line-strong hover:bg-subtle; }
+    .theme-btn, .menu-btn { @apply items-center gap-2 rounded-md border border-line px-2.5 py-1.5 sm:px-3 text-sm font-medium hover:border-line-strong hover:bg-subtle; }
     .theme-btn { @apply inline-flex; }
     .theme-label { @apply hidden sm:inline; }
     .menu-btn { @apply inline-flex sm:hidden; }

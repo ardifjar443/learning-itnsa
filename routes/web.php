@@ -12,6 +12,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GradingController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LessonProgressController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\RoadmapController;
 use App\Http\Controllers\StudentClassroomController;
 use App\Http\Controllers\SubmissionController;
@@ -36,6 +37,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/password', [PasswordController::class, 'edit']);
+    Route::put('/password', [PasswordController::class, 'update'])->middleware('throttle:6,1');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
     Route::get('/my-classes', StudentClassroomController::class)->middleware('role:student');

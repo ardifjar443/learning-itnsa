@@ -15,6 +15,7 @@ use App\Http\Controllers\LessonProgressController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\RoadmapController;
 use App\Http\Controllers\StudentClassroomController;
+use App\Http\Controllers\StudentImportController;
 use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -47,6 +48,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/classrooms', [ClassroomStudentController::class, 'classrooms'])->middleware('role:instructor');
     Route::get('/classrooms/{classroom}', [ClassroomStudentController::class, 'index']);
     Route::post('/classrooms/{classroom}/students', [ClassroomStudentController::class, 'store']);
+    Route::post('/classrooms/{classroom}/students/import', StudentImportController::class);
     Route::patch('/classrooms/{classroom}/students/{user}', [ClassroomStudentController::class, 'update']);
 
     // Baca materi: ClassroomPolicy::view (admin, instruktur kelas, siswa aktif).

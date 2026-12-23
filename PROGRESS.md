@@ -578,6 +578,12 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **File:** `app/Http/Controllers/PasswordController.php`, `routes/web.php`, `resources/`, `tests/Feature/PasswordTest.php`, `PROGRESS.md`. Tanpa migration.
 - **Pemeriksaan:** `php artisan test` lulus (84 tes, 706 assertion); `pint` dan `build:laravel` lulus; dicek di browser (desktop, ponsel).
 
+### 23 Desember 2026 - Impor siswa sekaligus
+- **Hasil:** Di halaman Siswa kelas, tempel satu siswa per baris (`Nama, email`; koma, titik koma, atau tab; maksimal 100). Semua baris diproses atau tidak sama sekali.
+- **Keputusan:** Hanya admin yang membuat akun baru (satu password awal untuk semuanya); instruktur hanya mendaftarkan akun siswa yang sudah ada. Akun lama tidak diubah.
+- **File:** `app/Http/Controllers/StudentImportController.php`, `routes/web.php`, `resources/`, `tests/Feature/StudentImportTest.php`, `PROGRESS.md`. Tanpa migration.
+- **Pemeriksaan:** `php artisan test` lulus (85 tes, 726 assertion); `pint` dan `build:laravel` lulus; dicek di browser sebagai admin.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

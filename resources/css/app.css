@@ -300,5 +300,6 @@
     .checks { @apply text-sm; }
     .checks legend { @apply mb-1 font-medium; }
     .checks label { @apply mr-4 inline-flex items-center gap-1.5; }
-    .form-error { @apply text-[13px] font-medium text-danger; }
+    .form-error { @apply text-[13px] font-medium whitespace-pre-line text-danger; }
+    .import-form { @apply mt-3; }
 }

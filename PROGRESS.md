@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 3, Tugas 3.1 (desain kompetisi) selesai (23 Desember 2026); berikutnya Tugas 3.2.
+- **Fase aktif:** Fase 3, Tugas 3.2 selesai termasuk migration dan seeder MySQL (23 Desember 2026); berikutnya Tugas 3.3.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -347,17 +347,23 @@ Keputusan pengguna (23 Desember 2026): satu modul hanya milik satu kompetisi; ti
 - **Hasil:** Desain tercatat di bagian 6. Desain disetujui pengguna.
 - **File diubah:** `PROGRESS.md`. Tidak ada kode, migration, atau database yang diubah; test tidak dijalankan.
 
+### 23 Desember 2026 - Tugas 3.2 kompetisi (kode)
+- **Hasil:** Migration `competitions`, model `Competition`, `CompetitionSeeder` (ITNSA, aman diulang).
+- **File dibuat/diubah:** `database/migrations/2026_12_23_000001_create_competitions_table.php`, `app/Models/Competition.php`, `database/seeders/CompetitionSeeder.php`, `tests/Feature/CompetitionTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (21 tes, 84 assertion, SQLite in-memory); `pint --test app database tests` lulus.
+- **Database:** Atas persetujuan pengguna, migration dan `CompetitionSeeder` dijalankan ke `lms_kompetisi`; ITNSA ada dengan status nonaktif. Belum di-commit.
+- **Git:** Tugas 2.1 sampai 3.1 sudah di-commit ke `main` (belum di-push). Atas permintaan pengguna, commit tidak mencantumkan Claude sebagai co-author.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 3.2: Migration, model, dan seeder kompetisi.**
+**Tugas 3.3: Halaman admin kelola kompetisi.**
 
 Agent harus:
-1. Buat migration `competitions` dan model `Competition` sesuai desain di bagian 6.
-2. Buat seeder khusus ITNSA yang aman diulang (tidak menimpa perubahan admin).
-3. Tulis test: slug unik, default nonaktif, seeder dijalankan dua kali tetap satu baris.
-4. Tanyakan dulu sebelum `php artisan migrate` dan menjalankan seeder ke `lms_kompetisi`.
+1. Pakai tabel `competitions` yang sudah dimigrasi dan diisi ITNSA.
+2. Buat daftar, tambah, ubah, dan aktif/nonaktifkan kompetisi di bawah `role:admin` (tanpa hapus), dengan validasi backend.
+3. Tulis test otorisasi dan validasi.
 
-**Di luar tugas ini:** tabel modul dan kelas, halaman kelola kompetisi.
+**Di luar tugas ini:** modul, kelas, tampilan siswa.
 
 ## 9. Jangan Dikerjakan Dahulu
 

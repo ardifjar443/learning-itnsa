@@ -1,8 +1,7 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 import AppLayout from './components/AppLayout';
-import '../../src/styles.css';
-import '../css/lms.css';
+import '../css/app.css';
 
 createInertiaApp({
   resolve: (name) => {

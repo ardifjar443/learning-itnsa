@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CompetitionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClassroomStudentController;
+use App\Http\Controllers\StudentClassroomController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -28,6 +29,8 @@ Route::middleware('auth')->group(function () {
         'name' => $request->user()->name,
     ]))->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/my-classes', StudentClassroomController::class)->middleware('role:student');
 
     // Akses per kelas diperiksa ClassroomPolicy::manageStudents di controller.
     Route::get('/classrooms', [ClassroomStudentController::class, 'classrooms'])->middleware('role:instructor');

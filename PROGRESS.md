@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 3, Tugas 3.8 (kelas instruktur) selesai dan tampilan LMS disamakan dengan situs statis (23 Desember 2026); berikutnya Tugas 3.9.
+- **Fase aktif:** Fase 3, Tugas 3.9 selesai (23 Desember 2026) dan gaya LMS memakai Tailwind; berikutnya Tugas 4.1.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -405,15 +405,21 @@ Keputusan pengguna (23 Desember 2026): admin dan instruktur mengelola siswa; kea
 - **Pemeriksaan:** `php artisan test` lulus (47 tes, 252 assertion); `pint --test app database tests routes`, `build:laravel`, dan `build` lulus. Di browser dengan SQLite sementara: tambah siswa, mode gelap, dan lebar ponsel tampil benar; tidak ada error console.
 - **Git:** Tugas 3.5 sampai 3.8 belum di-commit.
 
+### 23 Desember 2026 - Gaya Tailwind untuk LMS dan Tugas 3.9
+- **Keputusan:** Atas permintaan pengguna, LMS tidak lagi memakai `src/styles.css`; semua gaya ada di `resources/css/app.css` (Tailwind, hanya memindai `resources/js` dan `resources/views`). Situs statis tidak berubah. Perubahan warna harus disalin ke kedua tempat.
+- **Hasil:** CSS build LMS dari sekitar 125 kB (dua berkas) menjadi 16,7 kB; logo LMS dari 387 kB menjadi 12 kB. `/my-classes` menampilkan kelas aktif milik siswa. `welcome.blade.php`, `resources/js/app.js`, dan `resources/css/lms.css` dihapus karena tidak dipakai.
+- **File dibuat/diubah:** `resources/css/app.css`, `resources/images/logo.png`, `resources/js/`, `vite.laravel.config.js`, `app/Http/Controllers/StudentClassroomController.php`, `app/Http/Middleware/HandleInertiaRequests.php`, `routes/web.php`, `tests/Feature/StudentClassroomTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (49 tes, 266 assertion); `pint --test app database tests routes` dan `build:laravel` lulus. Di browser dengan SQLite sementara: tampilan terang, gelap, lebar ponsel, dan menu ponsel benar; tidak ada error console.
+- **Git:** Tugas 3.5 sampai 3.8 sudah di-commit; perubahan sesi ini belum.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 3.9: Daftar kelas untuk siswa.**
+**Tugas 4.1: Audit konten Markdown dan rancang tabel modul/materi (desain saja).**
 
 Agent harus:
-1. Halaman `/my-classes` (role `student`): hanya kelas dengan keanggotaan, kelas, dan kompetisi aktif; tautan dari beranda.
-2. Tulis test visibilitas.
-
-**Di luar tugas ini:** modul dan materi (Fase 4).
+1. Tinjau frontmatter materi, `_modul.md`, dan `src/lib/content.js`.
+2. Usulkan cara LMS membaca konten (tetap dari Markdown atau diimpor ke database) serta tabel `modules`, `classroom_module`, dan tingkat per materi.
+3. Konfirmasi desain ke pengguna dan catat di `PROGRESS.md`. Jangan membuat migration sebelum disetujui.
 
 ## 9. Jangan Dikerjakan Dahulu
 

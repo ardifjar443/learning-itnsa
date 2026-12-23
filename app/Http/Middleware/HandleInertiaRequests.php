@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => fn () => ['user' => $request->user() ? [
                 'isAdmin' => $request->user()->hasRole(UserRole::Admin),
                 'isInstructor' => $request->user()->hasRole(UserRole::Instructor),
+                'isStudent' => $request->user()->hasRole(UserRole::Student),
             ] : null],
         ];
     }

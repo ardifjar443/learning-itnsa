@@ -1,9 +1,9 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import logo from '../../../public/images/smk1logo.png';
+import logo from '../../images/logo.png';
 
-// Padanan src/components/TopNavigation.jsx + AppLayout.jsx milik situs statis, memakai kelas CSS yang sama.
+// Padanan TopNavigation + AppLayout situs statis; gayanya di resources/css/app.css (Tailwind).
 export default function AppLayout({ children }) {
   const { props: { auth }, url } = usePage();
   const [open, setOpen] = useState(false);
@@ -18,6 +18,7 @@ export default function AppLayout({ children }) {
 
   const links = auth.user ? [
     ['/dashboard', 'Beranda', true],
+    auth.user.isStudent && ['/my-classes', 'Kelas Diikuti'],
     auth.user.isInstructor && ['/classrooms', 'Kelas Saya'],
     auth.user.isAdmin && ['/admin/competitions', 'Kompetisi'],
     auth.user.isAdmin && ['/admin/classrooms', 'Kelas'],

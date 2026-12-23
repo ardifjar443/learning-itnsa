@@ -1,12 +1,124 @@
-@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* source(none): hanya pindai file LMS, bukan seluruh repo (situs statis dan materi). */
+@import 'tailwindcss' source(none);
+@source '../js';
+@source '../views';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-@source '../**/*.jsx';
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Warna mengikuti situs statis (src/styles.css). */
+:root {
+    color-scheme: light;
+    --bg: #fffdf0;
+    --surface: #fffdf0;
+    --subtle: color-mix(in srgb, #ffdc5f 14%, #fffdf0);
+    --ink: #001840;
+    --muted: color-mix(in srgb, #102a71 70%, #fffdf0);
+    --line: color-mix(in srgb, #102a71 14%, #fffdf0);
+    --line-strong: color-mix(in srgb, #102a71 28%, #fffdf0);
+    --accent: #102a71;
+    --accent-ink: #fffdf0;
+    --accent-soft: color-mix(in srgb, #102a71 10%, #fffdf0);
+    --danger: #b42318;
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #05080f;
+    --surface: #0b1424;
+    --subtle: #111c2e;
+    --ink: #f5f3ea;
+    --muted: #929cab;
+    --line: rgb(222 229 240 / 0.1);
+    --line-strong: rgb(222 229 240 / 0.18);
+    --accent: #e6d58f;
+    --accent-ink: #05080f;
+    --accent-soft: rgb(230 213 143 / 0.12);
+    --danger: #fda29b;
+}
+
+@theme inline {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-subtle: var(--subtle);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-accent: var(--accent);
+    --color-accent-ink: var(--accent-ink);
+    --color-accent-soft: var(--accent-soft);
+    --color-danger: var(--danger);
+}
+
+@layer base {
+    body { @apply bg-bg font-sans text-base leading-relaxed text-ink antialiased; }
+    h1 { @apply mb-2 text-[clamp(26px,3.6vw,34px)] leading-tight font-semibold tracking-tight; }
+    h2 { @apply mb-1.5 text-xl font-semibold tracking-tight; }
+    h3 { @apply mb-1.5 text-base font-semibold; }
+    button:not(:disabled) { @apply cursor-pointer; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+    /* Kerangka */
+    .app-shell { @apply flex min-h-screen flex-col; }
+    .main-content { @apply flex-1; }
+    .shell { @apply mx-auto w-[min(1160px,calc(100%-28px))] sm:w-[min(1160px,calc(100%-40px))]; }
+    .topbar { @apply sticky top-0 z-30 border-b border-line bg-surface; }
+    .nav { @apply flex h-15 items-center justify-between gap-4; }
+    .brand { @apply inline-flex items-center gap-2; }
+    .brand-mark { @apply size-[42px] shrink-0; }
+    .brand-text { @apply flex flex-col leading-tight; }
+    .brand-text strong { @apply text-base font-semibold tracking-tight; }
+    .brand-text small { @apply text-xs font-medium text-muted; }
+    .nav-right { @apply flex items-center gap-2; }
+    .nav-links { @apply hidden sm:flex sm:items-center sm:gap-0.5; }
+    .nav-links.open { @apply absolute inset-x-0 top-15 flex flex-col border-b border-line bg-surface px-4 pt-2.5 pb-3.5 sm:static sm:flex-row sm:border-0 sm:p-0; }
+    .nav-links a { @apply rounded-md px-3 py-1.5 text-sm font-medium text-muted hover:bg-subtle hover:text-ink; }
+    .nav-links a.active { @apply bg-accent-soft font-semibold text-accent; }
+    .theme-btn, .menu-btn { @apply items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm font-medium hover:border-line-strong hover:bg-subtle; }
+    .theme-btn { @apply inline-flex; }
+    .theme-label { @apply hidden sm:inline; }
+    .menu-btn { @apply inline-flex sm:hidden; }
+    .footer { @apply border-t border-line bg-surface py-4 text-[13px] text-muted; }
+    .footer strong { @apply text-ink; }
+
+    /* Halaman */
+    .page { @apply pt-8 pb-16; }
+    .page-narrow { @apply max-w-[760px]; }
+    .auth-card { @apply mx-auto max-w-[420px]; }
+    .page-header { @apply mb-6; }
+    .eyebrow { @apply mb-2 inline-block font-mono text-xs font-medium text-accent; }
+    .lead { @apply text-accent dark:text-ink/80; }
+    .muted { @apply text-muted; }
+    .small { @apply text-[13px]; }
+    .breadcrumbs { @apply mb-4 text-sm text-muted hover:underline; }
+    .text-link { @apply inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline; }
+
+    /* Kartu, daftar, tombol */
+    .card { @apply rounded-xl border border-line bg-surface px-6 py-5 shadow-xs; }
+    .page .card + .card { @apply mt-4; }
+    .module-grid { @apply grid gap-4 sm:grid-cols-2; }
+    .page .module-grid .card { @apply mt-0; }
+    .module-card { @apply flex flex-col gap-3; }
+    .module-card p { @apply text-sm; }
+    .module-card-foot { @apply mt-auto pt-2; }
+    .list-rows li { @apply flex flex-wrap items-center justify-between gap-3 border-line py-3 not-first:border-t; }
+    .row-actions { @apply flex flex-wrap items-center gap-2; }
+    .pager { @apply mt-3 flex items-center gap-4 text-sm; }
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-55; }
+    .btn.primary { @apply bg-accent text-accent-ink hover:opacity-90; }
+    .btn.secondary { @apply border-line-strong hover:bg-subtle; }
+
+    /* Formulir */
+    .form-stack { @apply flex flex-col gap-3.5; }
+    .field { @apply flex flex-col gap-1 text-sm font-medium; }
+    .field input, .field select, .field textarea { @apply w-full rounded-lg border border-line-strong bg-surface px-3 py-2 font-normal; }
+    .checks { @apply text-sm; }
+    .checks legend { @apply mb-1 font-medium; }
+    .checks label { @apply mr-4 inline-flex items-center gap-1.5; }
+    .form-error { @apply text-[13px] font-medium text-danger; }
 }

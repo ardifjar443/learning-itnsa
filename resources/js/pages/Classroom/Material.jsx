@@ -1,5 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight, FileText, FlaskConical, List, Map } from 'lucide-react';
+import { Head, Link, router } from '@inertiajs/react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileText, FlaskConical, List, Map } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Breadcrumbs } from '../../components/Page';
 import { useClassCrumbs } from '../../lib/classroom';
@@ -8,7 +8,7 @@ import SubmissionForm from './SubmissionForm';
 
 const MarkdownPreview = lazy(() => import('../../components/MarkdownPreview'));
 
-export default function Material({ classroom, module, siblings, item, canSubmit, submission, limits, canManage }) {
+export default function Material({ classroom, module, siblings, item, canSubmit, submission, limits, canManage, done, canMark }) {
   const crumbs = useClassCrumbs(classroom, canManage);
   const [headings, setHeadings] = useState([]);
   const [open, setOpen] = useState(false);
@@ -19,6 +19,18 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
   const previous = siblings[index - 1];
   const next = siblings[index + 1];
   const kind = item.type === 'exercise' ? 'Latihan' : 'Materi';
+  const finished = done.includes(item.id);
+  const [saving, setSaving] = useState(false);
+
+  function toggle() {
+    router.visit(`${base}/materials/${item.id}/done`, {
+      method: finished ? 'delete' : 'post',
+      preserveScroll: true,
+      preserveState: true,
+      onStart: () => setSaving(true),
+      onFinish: () => setSaving(false),
+    });
+  }
 
   useEffect(() => {
     setHeadings([]);
@@ -41,7 +53,8 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
             <ArrowLeft size={14} aria-hidden="true" /> {module.title}
           </Link>
           {siblings.map((entry, position) => {
-            const Icon = entry.type === 'exercise' ? FlaskConical : FileText;
+            const read = done.includes(entry.id);
+            const Icon = read ? CheckCircle2 : entry.type === 'exercise' ? FlaskConical : FileText;
 
             return (
               <div key={entry.id}>
@@ -51,7 +64,7 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
                 <Link href={`${base}/materials/${entry.id}`} ref={entry.id === item.id ? current : undefined}
                   className={`reader-link ${entry.id === item.id ? 'active' : ''}`}
                   aria-current={entry.id === item.id ? 'page' : undefined}>
-                  <Icon size={14} aria-hidden="true" /> <span>{entry.title}</span>
+                  <Icon size={14} aria-label={read ? 'Selesai' : undefined} aria-hidden={!read} /> <span>{entry.title}</span>
                 </Link>
               </div>
             );
@@ -79,6 +92,15 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
             <MarkdownPreview key={item.id} content={item.body} onHeadings={onHeadings} />
           </Suspense>
         </div>
+
+        {canMark && (
+          <div className="done-bar">
+            <p>{finished ? 'Materi ini sudah Anda selesaikan.' : 'Sudah paham materi ini?'}</p>
+            <button type="button" className={`btn ${finished ? 'secondary' : 'primary'}`} onClick={toggle} disabled={saving}>
+              <Check size={16} aria-hidden="true" /> {finished ? 'Batalkan tanda' : 'Tandai selesai'}
+            </button>
+          </div>
+        )}
 
         {canSubmit && (
           <SubmissionForm key={item.id} limits={limits} submission={submission}

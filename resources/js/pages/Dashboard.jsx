@@ -34,6 +34,7 @@ function StudentClass({ classroom }) {
           <span className="chip">{classroom.competition}</span>
           <h3>{classroom.name} · {classroom.period}</h3>
           <p className="study-facts">
+            <span><BookOpen size={14} aria-hidden="true" /> {classroom.read} dari {classroom.lessons} materi selesai</span>
             <span><Send size={14} aria-hidden="true" /> {classroom.submitted} dari {classroom.exercises} dikirim</span>
             <span><CheckCircle2 size={14} aria-hidden="true" /> {classroom.graded} dinilai</span>
             {classroom.average !== null && <span><Award size={14} aria-hidden="true" /> Rata-rata {classroom.average}</span>}
@@ -56,6 +57,21 @@ function StudentClass({ classroom }) {
             </Link>
           </article>
         )}
+
+        <article className="card">
+          <h3><BookOpen size={18} aria-hidden="true" /> Lanjutkan membaca</h3>
+          {classroom.next_lessons.length === 0 && <p className="muted small">Semua materi sudah selesai.</p>}
+          <ul className="feed">
+            {classroom.next_lessons.map((item) => (
+              <li key={item.id}>
+                <Link href={`${base}/materials/${item.id}`}>
+                  <span><strong>{item.title}</strong><small>{item.month ? monthName(item.month) : 'Tanpa jadwal'}</small></span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </article>
 
         <article className="card">
           <h3><FlaskConical size={18} aria-hidden="true" /> Latihan berikutnya</h3>

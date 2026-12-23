@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FileText, FlaskConical, Trophy, X } from 'lucide-react';
+import { BookOpen, CheckCircle2, FileText, FlaskConical, Trophy, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ClassTabs } from '../../components/ClassTabs';
 import { Page } from '../../components/Page';
@@ -38,7 +38,7 @@ function Track({ classroom, track, month, modules, color }) {
   );
 }
 
-function MonthDialog({ classroom, month, modules, onClose }) {
+function MonthDialog({ classroom, month, modules, done, onClose }) {
   const ref = useRef(null);
   const items = modules.flatMap((module) => module.learning_items
     .filter((item) => item.month === month.id)
@@ -66,13 +66,14 @@ function MonthDialog({ classroom, month, modules, onClose }) {
       {items.length === 0 && <p className="muted small">Belum ada materi terbit untuk bulan ini.</p>}
       <ul className="rm-items">
         {items.map((item) => {
-          const Icon = item.type === 'exercise' ? FlaskConical : FileText;
+          const read = done.includes(item.id);
+          const Icon = read ? CheckCircle2 : item.type === 'exercise' ? FlaskConical : FileText;
 
           return (
             <li key={item.id}>
               <Link href={`/classrooms/${classroom.id}/materials/${item.id}`}>
                 <Icon size={16} aria-hidden="true" />
-                <span><strong>{item.title}</strong><small>{item.module}</small></span>
+                <span><strong>{item.title}</strong><small>{item.module}{read && ' · Selesai'}</small></span>
               </Link>
             </li>
           );
@@ -95,7 +96,10 @@ function MonthDialog({ classroom, month, modules, onClose }) {
   );
 }
 
-function Row({ classroom, month, index, modules, colors, current, onOpen }) {
+function Row({ classroom, month, index, modules, colors, current, done, onOpen }) {
+  const lessons = modules.flatMap((module) => module.learning_items
+    .filter((item) => item.month === month.id && item.type === 'lesson'));
+  const read = lessons.filter((item) => done.includes(item.id)).length;
   const [first, ...others] = month.tracks;
   const track = (entry) => (
     <Track key={entry.name} classroom={classroom} track={entry} month={month.id} modules={modules}
@@ -112,7 +116,7 @@ function Row({ classroom, month, index, modules, colors, current, onOpen }) {
           aria-label={`Buka rincian ${monthName(month.id)}: ${month.title}`}>
           <small>Bulan {index + 1} · {monthName(month.id)}</small>
           <strong>{month.title}</strong>
-          <span>{current ? 'Bulan ini · ' : ''}Lihat materi</span>
+          <span>{current ? 'Bulan ini · ' : ''}{read > 0 ? `${read}/${lessons.length} selesai` : 'Lihat materi'}</span>
         </button>
       </div>
 
@@ -121,7 +125,7 @@ function Row({ classroom, month, index, modules, colors, current, onOpen }) {
   );
 }
 
-export default function Roadmap({ classroom, competition, roadmap, modules, canManage }) {
+export default function Roadmap({ classroom, competition, roadmap, modules, done, canManage }) {
   const months = parseRoadmap(roadmap ?? '');
   const colors = [...new Set(months.flatMap((month) => month.tracks.map((track) => track.name)))];
   const crumbs = useClassCrumbs(classroom, canManage);
@@ -162,7 +166,7 @@ export default function Roadmap({ classroom, competition, roadmap, modules, canM
                 <div key={month.id} className="rm-step">
                   {before && before.tingkat !== month.tingkat && <div className="rm-transition">Lanjut ke tahap {month.tingkat}</div>}
                   <Row classroom={classroom} month={month} index={index} modules={modules} colors={colors}
-                    current={month.id === today} onOpen={() => setSelected(month)} />
+                    current={month.id === today} done={done} onOpen={() => setSelected(month)} />
                   {last && (
                     <div className="rm-goal">
                       <Trophy size={20} aria-hidden="true" />
@@ -180,7 +184,7 @@ export default function Roadmap({ classroom, competition, roadmap, modules, canM
         </div>
       )}
 
-      {selected && <MonthDialog classroom={classroom} month={selected} modules={modules} onClose={() => setSelected(null)} />}
+      {selected && <MonthDialog classroom={classroom} month={selected} modules={modules} done={done} onClose={() => setSelected(null)} />}
     </Page>
   );
 }

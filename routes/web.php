@@ -11,6 +11,7 @@ use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GradingController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LessonProgressController;
 use App\Http\Controllers\RoadmapController;
 use App\Http\Controllers\StudentClassroomController;
 use App\Http\Controllers\SubmissionController;
@@ -50,6 +51,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/classrooms/{classroom}/materials', [ClassroomMaterialController::class, 'index']);
     Route::get('/classrooms/{classroom}/materials/{item}', [ClassroomMaterialController::class, 'show']);
     Route::post('/classrooms/{classroom}/materials/{item}/submission', [SubmissionController::class, 'store']);
+    Route::post('/classrooms/{classroom}/materials/{item}/done', [LessonProgressController::class, 'store']);
+    Route::delete('/classrooms/{classroom}/materials/{item}/done', [LessonProgressController::class, 'destroy']);
     Route::get('/submissions/{submission}/file', [SubmissionController::class, 'download']);
 
     Route::get('/classrooms/{classroom}/grades', [GradingController::class, 'recap']);

@@ -65,20 +65,23 @@ class DashboardController extends Controller
             ->orderByDesc('period')->orderBy('name')->get(['id', 'name', 'period', 'is_active']);
     }
 
-    // Tiga query tetap, berapa pun jumlah kelasnya.
+    // Jumlah query tetap, berapa pun jumlah kelasnya.
     private function studentSummary(User $user): array
     {
         $classrooms = Classroom::activeForStudent($user)->with(['modules:id', 'competition'])
             ->orderByDesc('period')->orderBy('name')->get();
-        $exercises = LearningItem::where('type', LearningItem::EXERCISE)->where('is_published', true)
+        $items = LearningItem::where('is_published', true)
             ->whereIn('module_id', $classrooms->pluck('modules.*.id')->flatten()->unique())
             ->orderByRaw('month is null')->orderBy('month')->orderBy('sort_order')->orderBy('id')
-            ->get(['id', 'module_id', 'title', 'month']);
+            ->get(['id', 'module_id', 'type', 'title', 'month']);
+        $done = $user->completedLessons()->pluck('learning_items.id');
         $submissions = Submission::where('user_id', $user->id)->whereIn('classroom_id', $classrooms->modelKeys())
             ->get(['classroom_id', 'learning_item_id', 'score', 'graded_at']);
 
-        return $classrooms->map(function (Classroom $classroom) use ($exercises, $submissions) {
-            $offered = $exercises->whereIn('module_id', $classroom->modules->modelKeys())->keyBy('id');
+        return $classrooms->map(function (Classroom $classroom) use ($items, $done, $submissions) {
+            $available = $items->whereIn('module_id', $classroom->modules->modelKeys());
+            $offered = $available->where('type', LearningItem::EXERCISE)->keyBy('id');
+            $lessons = $available->where('type', LearningItem::LESSON);
             // Kiriman untuk latihan yang sudah tidak ditawarkan tidak ikut dihitung.
             $sent = $submissions->where('classroom_id', $classroom->id)
                 ->filter(fn (Submission $submission) => $offered->has($submission->learning_item_id));
@@ -93,6 +96,9 @@ class DashboardController extends Controller
                 'next' => $offered->except($sent->pluck('learning_item_id')->all())->take(3)->values()
                     ->map->only('id', 'title', 'month'),
                 'exercises' => $offered->count(),
+                'lessons' => $lessons->count(),
+                'read' => $lessons->whereIn('id', $done)->count(),
+                'next_lessons' => $lessons->whereNotIn('id', $done)->take(3)->values()->map->only('id', 'title', 'month'),
                 'submitted' => $sent->count(),
                 'graded' => $graded->count(),
                 'recent' => $graded->sortByDesc('graded_at')->take(3)->map(fn (Submission $submission) => [

@@ -84,7 +84,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Tentukan strategi migrasi atau pembacaan konten.
 - [ ] Implementasikan katalog kompetisi/modul/materi.
 - [ ] Pertahankan slug, tautan, diagram, aset, dan konten lama.
-- [ ] Implementasikan status progress materi.
+- [x] Implementasikan status progress materi.
 
 ### Fase 5 — Tugas, submission, dan penilaian
 - [x] Rancang tipe tugas dan format submission.
@@ -553,6 +553,12 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Hasil:** `DEPLOYMENT.md` (Hostinger shared hosting, lewat SSH). Belum pernah dicoba di server.
 - **Pemeriksaan:** `php artisan route:cache` berhasil (lalu dibersihkan).
 - **Belum diverifikasi:** paket hosting, SSH, versi PHP, domain, kemampuan symlink `public_html`, CDN/proxy.
+
+### 23 Desember 2026 - Progres materi siswa (dipilih pengguna)
+- **Hasil:** Siswa aktif menandai materi selesai (bisa dibatalkan). Progres tampil di beranda, daftar materi, halaman baca, dan roadmap.
+- **Keputusan:** Tabel `lesson_progress` (unik per `user_id` + `learning_item_id`), berlaku lintas kelas. Latihan tetap diukur dari kiriman.
+- **Pemeriksaan:** `php artisan test` lulus (82 tes, 668 assertion); `pint` dan `build:laravel` lulus; dicek di browser dengan SQLite sementara.
+- **Database:** Atas persetujuan pengguna, migration `2026_12_23_000006` dijalankan ke `lms_kompetisi`.
 
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 

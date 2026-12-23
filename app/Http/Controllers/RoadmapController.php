@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Classroom;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class RoadmapController extends Controller
 {
-    public function __invoke(Classroom $classroom): Response
+    public function __invoke(Request $request, Classroom $classroom): Response
     {
         Gate::authorize('view', $classroom);
 
@@ -25,6 +26,7 @@ class RoadmapController extends Controller
             'competition' => $classroom->competition->name,
             'roadmap' => $classroom->competition->roadmap,
             'modules' => $modules,
+            'done' => $request->user()->completedLessons()->pluck('learning_items.id'),
             'canManage' => Gate::allows('manageStudents', $classroom),
         ]);
     }

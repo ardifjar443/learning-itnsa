@@ -31,6 +31,7 @@ class ClassroomMaterialController extends Controller
             'statuses' => (object) Submission::where('classroom_id', $classroom->id)->where('user_id', $request->user()->id)
                 ->get(['learning_item_id', 'score', 'graded_at'])->keyBy('learning_item_id')->all(),
             'roadmap' => $classroom->competition->roadmap,
+            'done' => $request->user()->completedLessons()->pluck('learning_items.id'),
             'canManage' => Gate::allows('manageStudents', $classroom),
         ]);
     }
@@ -53,6 +54,8 @@ class ClassroomMaterialController extends Controller
             'item' => $item->append('level')
                 ->only('id', 'type', 'title', 'month', 'summary', 'duration', 'prerequisites', 'tools', 'level', 'body'),
             'canSubmit' => $canSubmit,
+            'done' => $request->user()->completedLessons()->pluck('learning_items.id'),
+            'canMark' => $item->type === LearningItem::LESSON && Gate::allows('submit', $classroom),
             'submission' => $canSubmit ? Submission::where('classroom_id', $classroom->id)
                 ->where('learning_item_id', $item->id)->where('user_id', $request->user()->id)
                 ->first(['id', 'answer', 'file_name', 'submitted_at', 'score', 'feedback', 'graded_at']) : null,

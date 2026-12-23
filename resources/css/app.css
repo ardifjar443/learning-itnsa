@@ -201,6 +201,8 @@
     .reader-toc nav { @apply sticky top-20 flex flex-col gap-1 border-l border-line pl-3 text-[13px]; }
     .reader-toc p { @apply font-semibold; }
     .reader-toc a { @apply py-0.5 text-muted hover:text-accent; }
+    .done-bar { @apply mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-accent-soft px-4 py-3; }
+    .done-bar p { @apply text-sm font-semibold; }
     .reader-pager { @apply mt-6 grid gap-3 sm:grid-cols-2; }
     .reader-pager a { @apply flex flex-col gap-1 rounded-xl border border-line px-4 py-3 hover:border-accent hover:bg-subtle; }
     .reader-pager a.next { @apply items-end text-right; }
@@ -271,7 +273,7 @@
     .study-info { @apply min-w-[220px] flex-1; }
     .study-facts { @apply mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted; }
     .study-facts span { @apply inline-flex items-center gap-1.5; }
-    .study-grid { @apply grid gap-4 md:grid-cols-2 lg:grid-cols-3; }
+    .study-grid { @apply grid gap-4 md:grid-cols-2 xl:grid-cols-4; }
     .study-grid h3, .page section > .card > h3 { @apply flex items-center gap-2; }
     .focus-card { @apply flex flex-col items-start gap-2 bg-accent-soft; }
     .focus-card p { @apply line-clamp-3 text-[13px] text-muted; }

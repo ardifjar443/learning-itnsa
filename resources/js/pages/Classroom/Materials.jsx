@@ -13,7 +13,7 @@ function byMonth(items) {
   return [...groups];
 }
 
-function Item({ classroom, item, status }) {
+function Item({ classroom, item, status, done }) {
   const exercise = item.type === 'exercise';
   const Icon = exercise ? FlaskConical : FileText;
 
@@ -27,6 +27,7 @@ function Item({ classroom, item, status }) {
           <span>{exercise ? 'Latihan' : 'Materi'}</span>
           <span>{item.level}</span>
           <span><Clock size={12} aria-hidden="true" /> {item.duration}</span>
+          {done && <span className="tag done"><CheckCircle2 size={12} aria-hidden="true" /> Selesai</span>}
           {status && (status.graded_at
             ? <span className="tag done"><CheckCircle2 size={12} aria-hidden="true" /> Nilai {status.score}</span>
             : <span className="tag"><Send size={12} aria-hidden="true" /> Terkirim</span>)}
@@ -37,7 +38,7 @@ function Item({ classroom, item, status }) {
   );
 }
 
-export default function Materials({ classroom, modules, statuses, roadmap, canManage }) {
+export default function Materials({ classroom, modules, statuses, done, roadmap, canManage }) {
   // Modul terpilih dan kata cari disimpan di alamat agar bertahan saat kembali.
   const params = new URLSearchParams(window.location.search);
   const [moduleId, setModuleId] = useState(Number(params.get('modul')) || modules[0]?.id);
@@ -71,7 +72,10 @@ export default function Materials({ classroom, modules, statuses, roadmap, canMa
           <button key={entry.id} type="button" onClick={() => choose(entry.id)}
             className={!searching && entry.id === module?.id ? 'active' : undefined}>
             <strong>{entry.title}</strong>
-            <small>{entry.learning_items.length} materi dan latihan</small>
+            <small>
+              {entry.learning_items.length} materi dan latihan
+              {done.length > 0 && ` · ${entry.learning_items.filter((item) => done.includes(item.id)).length} selesai`}
+            </small>
           </button>
         ))}
       </div>
@@ -109,7 +113,8 @@ export default function Materials({ classroom, modules, statuses, roadmap, canMa
               </div>
               <div className="lesson-grid">
                 {items.map((item) => (
-                  <Item key={item.id} classroom={classroom} item={item} status={statuses[item.id]} />
+                  <Item key={item.id} classroom={classroom} item={item} status={statuses[item.id]}
+                    done={done.includes(item.id)} />
                 ))}
               </div>
             </div>

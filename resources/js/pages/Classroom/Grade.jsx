@@ -1,7 +1,9 @@
 import { router, useForm } from '@inertiajs/react';
 import { FieldError, Page } from '../../components/Page';
 
-export default function Grade({ classroom, submission }) {
+const actions = { graded: 'Dinilai', reopened: 'Dibuka lagi', auto: 'Kuis diperiksa otomatis' };
+
+export default function Grade({ classroom, submission, history }) {
   const url = `/classrooms/${classroom.id}/submissions/${submission.id}`;
   const form = useForm({ score: submission.score ?? '', feedback: submission.feedback ?? '' });
   const { data, setData, errors, processing, recentlySuccessful } = form;
@@ -57,6 +59,25 @@ export default function Grade({ classroom, submission }) {
           <span className="muted small" role="status">{recentlySuccessful ? 'Tersimpan.' : ''}</span>
         </div>
       </form>
+
+      {history.length > 0 && (
+        <div className="card">
+          <h2>Riwayat nilai</h2>
+          <ul className="list-rows">
+            {history.map((entry) => (
+              <li key={entry.id}>
+                <div>
+                  <h3>{actions[entry.action]}{entry.action !== 'reopened' && ` · nilai ${entry.score}`}</h3>
+                  <p className="muted small">
+                    {entry.actor ?? 'Akun terhapus'} · {new Date(entry.at).toLocaleString('id-ID')}
+                  </p>
+                  {entry.action === 'graded' && entry.feedback && <p className="small">{entry.feedback}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Page>
   );
 }

@@ -1,5 +1,6 @@
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
+import { DeleteButton, DeleteError } from '../../components/DeleteButton';
 import { FieldError, Page } from '../../components/Page';
 
 const emptyForm = { competition_id: '', title: '', short_title: '', difficulty: 'Pemula', summary: '' };
@@ -41,6 +42,7 @@ export default function Modules({ modules, competitions }) {
     <Page title="Materi" eyebrow={isAdmin ? 'Admin' : 'Instruktur'}
       lead={isAdmin ? 'Modul tiap bidang beserta materi dan latihannya.' : 'Modul dari kelas yang Anda ajar.'}
       back={isAdmin ? ['/admin', 'Kembali ke admin'] : ['/dashboard', 'Kembali ke beranda']}>
+      <DeleteError />
       <div className="card">
         {modules.length === 0 && <p className="muted">Belum ada modul.</p>}
         <ul className="list-rows">
@@ -53,6 +55,7 @@ export default function Modules({ modules, competitions }) {
               <div className="row-actions">
                 {isAdmin && <button type="button" className="btn secondary" onClick={() => edit(module)}>Ubah</button>}
                 <Link className="btn secondary" href={`/admin/modules/${module.id}`}>Buka</Link>
+                {isAdmin && <DeleteButton url={`/admin/modules/${module.id}`} name={module.title} />}
               </div>
             </li>
           ))}

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['classroom_id', 'learning_item_id', 'user_id', 'answer', 'file_path', 'file_name', 'file_size', 'submitted_at', 'score', 'feedback', 'graded_by', 'graded_at'])]
 class Submission extends Model
@@ -35,5 +36,22 @@ class Submission extends Model
     public function item(): BelongsTo
     {
         return $this->belongsTo(LearningItem::class, 'learning_item_id');
+    }
+
+    /** @return HasMany<GradeHistory, $this> */
+    public function histories(): HasMany
+    {
+        return $this->hasMany(GradeHistory::class);
+    }
+
+    // Aksi: graded (instruktur), reopened (buka lagi), auto (kuis).
+    public function logGrade(string $action, int $userId): void
+    {
+        $this->histories()->create([
+            'user_id' => $userId,
+            'action' => $action,
+            'score' => $this->score,
+            'feedback' => $this->feedback,
+        ]);
     }
 }

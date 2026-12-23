@@ -156,7 +156,7 @@ Dua hal yang tidak ada di Git: database dan berkas jawaban siswa. Jalankan berka
 ```bash
 cd ~/domains/DOMAIN
 mysqldump --no-tablespaces -u NAMA_PENGGUNA -p NAMA_DATABASE | gzip > db-$(date +%F).sql.gz
-tar -czf berkas-$(date +%F).tar.gz -C lms/storage/app private
+tar -czf berkas-$(date +%F).tar.gz -C lms/storage/app private   # lampiran siswa dan gambar materi
 ```
 
 Simpan juga salinan `lms/.env` di tempat aman.

@@ -1,5 +1,6 @@
 import { Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { DeleteButton, DeleteError } from '../../components/DeleteButton';
 import { Page, Pager } from '../../components/Page';
 
 const emptyForm = { competition_id: '', name: '', period: '', instructor_ids: [], module_ids: [] };
@@ -58,6 +59,7 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
 
   return (
     <Page title="Kelas" eyebrow="Admin" lead="Kelas per bidang dan periode." back={['/admin', 'Kembali ke admin']}>
+      <DeleteError />
       <div className="card">
         <ul className="list-rows">
           {classrooms.data.map((classroom) => (
@@ -88,6 +90,7 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
                     { ...payload(classroom), is_active: !classroom.is_active }, { preserveScroll: true })}>
                   {classroom.is_active ? 'Nonaktifkan' : 'Aktifkan'}
                 </button>
+                <DeleteButton url={`/admin/classrooms/${classroom.id}`} name={classroom.name} />
               </div>
             </li>
           ))}

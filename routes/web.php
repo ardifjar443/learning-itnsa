@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ClassroomController;
 use App\Http\Controllers\Admin\CompetitionController;
+use App\Http\Controllers\Admin\DeletionController;
 use App\Http\Controllers\Admin\LearningItemController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\UserController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GradingController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LessonProgressController;
+use App\Http\Controllers\MaterialImageController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\RoadmapController;
 use App\Http\Controllers\StudentClassroomController;
@@ -55,10 +57,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/classrooms/{classroom}/roadmap', RoadmapController::class);
     Route::get('/classrooms/{classroom}/materials', [ClassroomMaterialController::class, 'index']);
     Route::get('/classrooms/{classroom}/materials/{item}', [ClassroomMaterialController::class, 'show']);
-    Route::post('/classrooms/{classroom}/materials/{item}/submission', [SubmissionController::class, 'store']);
+    Route::post('/classrooms/{classroom}/materials/{item}/submission', [SubmissionController::class, 'store'])->middleware('throttle:30,1');
     Route::post('/classrooms/{classroom}/materials/{item}/done', [LessonProgressController::class, 'store']);
     Route::delete('/classrooms/{classroom}/materials/{item}/done', [LessonProgressController::class, 'destroy']);
     Route::get('/submissions/{submission}/file', [SubmissionController::class, 'download']);
+    Route::get('/media/{name}', [MaterialImageController::class, 'show'])->where('name', '[A-Za-z0-9]+\.(png|jpe?g|gif|webp)');
 
     Route::get('/classrooms/{classroom}/grades', [GradingController::class, 'recap']);
     Route::get('/classrooms/{classroom}/students/{user}/activity', [GradingController::class, 'activity']);
@@ -73,6 +76,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('users', UserController::class)->only(['index', 'store', 'update']);
         Route::resource('classrooms', ClassroomController::class)->only(['index', 'store', 'update']);
         Route::resource('modules', ModuleController::class)->only(['store', 'update']);
+        Route::delete('users/{user}', [DeletionController::class, 'user']);
+        Route::delete('classrooms/{classroom}', [DeletionController::class, 'classroom']);
+        Route::delete('modules/{module}', [DeletionController::class, 'module']);
+        Route::delete('items/{item}', [DeletionController::class, 'item']);
     });
 
     // Materi juga dikelola instruktur; batas per modul ada di ModulePolicy.
@@ -80,5 +87,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('modules', ModuleController::class)->only(['index', 'show']);
         Route::post('modules/{module}/items', [LearningItemController::class, 'store']);
         Route::resource('items', LearningItemController::class)->only(['edit', 'update']);
+        Route::post('items/{item}/images', [MaterialImageController::class, 'store'])->middleware('throttle:30,1');
     });
 });

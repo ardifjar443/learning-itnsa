@@ -109,6 +109,12 @@ class GradingController extends Controller
             'classroom' => $classroom->only('id', 'name'),
             'submission' => $submission->load(['student:id,name', 'item:id,title'])
                 ->only('id', 'student', 'item', 'answer', 'file_name', 'file_size', 'submitted_at', 'score', 'feedback', 'graded_at'),
+            'history' => $submission->histories()->with('actor:id,name')->latest('id')->limit(20)->get()
+                ->map(fn ($entry) => [
+                    ...$entry->only('id', 'action', 'score', 'feedback'),
+                    'actor' => $entry->actor?->name,
+                    'at' => $this->iso($entry->created_at),
+                ]),
         ]);
     }
 
@@ -138,16 +144,23 @@ class GradingController extends Controller
                 'graded_by' => $request->user()->id,
                 'graded_at' => now(),
             ]);
+            $current->logGrade('graded', $request->user()->id);
         });
 
         return back();
     }
 
     // Buka lagi: siswa boleh mengirim ulang.
-    public function destroy(Classroom $classroom, Submission $submission): RedirectResponse
+    public function destroy(Request $request, Classroom $classroom, Submission $submission): RedirectResponse
     {
         $this->check($classroom, $submission);
-        $submission->update(['graded_at' => null, 'graded_by' => null]);
+
+        if ($submission->graded_at) {
+            DB::transaction(function () use ($request, $submission) {
+                $submission->update(['graded_at' => null, 'graded_by' => null]);
+                $submission->logGrade('reopened', $request->user()->id);
+            });
+        }
 
         return back();
     }

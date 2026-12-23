@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { DeleteButton, DeleteError } from '../../components/DeleteButton';
 import { Page, Pager } from '../../components/Page';
 
 const emptyForm = { name: '', email: '', password: '', password_confirmation: '', roles: ['student'] };
@@ -41,6 +42,7 @@ export default function Users({ users, roles }) {
 
   return (
     <Page title="Akun" eyebrow="Admin" lead="Akun admin, instruktur, dan siswa." back={['/admin', 'Kembali ke admin']}>
+      <DeleteError />
       <div className="card">
         <ul className="list-rows">
           {users.data.map((user) => (
@@ -49,7 +51,10 @@ export default function Users({ users, roles }) {
                 <h3>{user.name}</h3>
                 <p className="muted small">{user.email} · {user.roles.join(', ')}</p>
               </div>
-              <button type="button" className="btn secondary" onClick={() => edit(user)}>Ubah</button>
+              <div className="row-actions">
+                <button type="button" className="btn secondary" onClick={() => edit(user)}>Ubah</button>
+                <DeleteButton url={`/admin/users/${user.id}`} name={user.name} />
+              </div>
             </li>
           ))}
         </ul>

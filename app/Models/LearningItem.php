@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['module_id', 'type', 'slug', 'title', 'month', 'sort_order', 'difficulty', 'duration', 'prerequisites', 'tools', 'summary', 'body', 'is_published'])]
+#[Fillable(['module_id', 'type', 'slug', 'title', 'month', 'sort_order', 'difficulty', 'duration', 'prerequisites', 'tools', 'summary', 'body', 'quiz', 'is_published'])]
 class LearningItem extends Model
 {
     use HasUniqueSlug;
@@ -21,6 +21,9 @@ class LearningItem extends Model
     private const PROVINCE_FROM = '2027-06';
 
     protected $attributes = ['is_published' => true];
+
+    // Berisi kunci jawaban: jangan ikut terkirim kecuali diminta lewat only() di halaman ubah.
+    protected $hidden = ['quiz'];
 
     protected function casts(): array
     {

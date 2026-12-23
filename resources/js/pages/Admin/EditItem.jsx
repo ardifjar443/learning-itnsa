@@ -1,11 +1,13 @@
-import { useForm } from '@inertiajs/react';
+import { useForm, useHttp, usePage } from '@inertiajs/react';
 import { lazy, Suspense, useState } from 'react';
 import { ItemMetaFields } from '../../components/ItemMetaFields';
+import { DeleteButton, DeleteError } from '../../components/DeleteButton';
 import { FieldError, Page } from '../../components/Page';
 
 const MarkdownPreview = lazy(() => import('../../components/MarkdownPreview'));
 
 export default function EditItem({ item }) {
+  const isAdmin = usePage().props.auth.user.isAdmin;
   const [preview, setPreview] = useState(false);
   const { data, setData, put, processing, errors, isDirty, recentlySuccessful, setDefaults } = useForm({
     title: item.title,
@@ -14,12 +16,27 @@ export default function EditItem({ item }) {
     duration: item.duration,
     summary: item.summary ?? '',
     body: item.body,
+    ...(item.type === 'exercise' && { quiz: item.quiz ?? '' }),
     is_published: item.is_published,
   });
 
   function submit(event) {
     event.preventDefault();
     put(`/admin/items/${item.id}`, { preserveScroll: true, onSuccess: () => setDefaults() });
+  }
+
+  const image = useHttp({ image: null });
+  const [imageRound, setImageRound] = useState(0);
+
+  // Gambar diunggah lebih dulu, lalu tautannya ditambahkan di akhir isi.
+  function addImage(file) {
+    if (!file) return;
+
+    image.transform(() => ({ image: file }));
+    image.post(`/admin/items/${item.id}/images`)
+      .then(({ url }) => setData((values) => ({ ...values, body: `${values.body.trimEnd()}\n\n![Keterangan gambar](${url})\n` })))
+      .catch(() => {})
+      .finally(() => setImageRound((value) => value + 1));
   }
 
   const bind = (name) => ({ value: data[name], onChange: (event) => setData(name, event.target.value) });
@@ -38,6 +55,25 @@ export default function EditItem({ item }) {
           <textarea rows={20} required spellCheck={false} className="font-mono" {...bind('body')} />
           <FieldError message={errors.body} />
         </label>
+        <label className="field">
+          Sisipkan gambar (png, jpg, gif, webp; maks. 2 MB)
+          <input key={imageRound} type="file" accept=".png,.jpg,.jpeg,.gif,.webp" disabled={image.processing}
+            onChange={(event) => addImage(event.target.files[0])} />
+          <span className="muted small">Tautannya ditambahkan di akhir isi. Pindahkan bila perlu, lalu Simpan.</span>
+          <FieldError message={image.errors.image} />
+        </label>
+        {item.type === 'exercise' && (
+          <label className="field">
+            Kuis otomatis (opsional)
+            <textarea rows={10} spellCheck={false} className="font-mono" {...bind('quiz')}
+              placeholder={'? Port bawaan DNS?\n- 80\n* 53\n- 22\n\n? Perintah melihat alamat IP di Debian?\n= ip a\n= ip addr'} />
+            <span className="muted small">
+              ? soal, - pilihan, * pilihan benar, = jawaban isian yang diterima. Jika diisi, siswa menjawab kuis ini
+              (bukan teks atau berkas) dan nilainya keluar otomatis.
+            </span>
+            <FieldError message={errors.quiz} />
+          </label>
+        )}
         <div className="checks">
           <label>
             <input type="checkbox" checked={data.is_published}
@@ -55,6 +91,16 @@ export default function EditItem({ item }) {
           </span>
         </div>
       </form>
+
+      {isAdmin && (
+        <div className="card form-stack">
+          <h2>Hapus</h2>
+          <DeleteError />
+          <div className="row-actions">
+            <DeleteButton url={`/admin/items/${item.id}`} name={item.title} />
+          </div>
+        </div>
+      )}
 
       {preview && (
         <div className="card">

@@ -4,11 +4,12 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Breadcrumbs } from '../../components/Page';
 import { useClassCrumbs } from '../../lib/classroom';
 import { monthName } from '../../lib/roadmap';
+import QuizForm from './QuizForm';
 import SubmissionForm from './SubmissionForm';
 
 const MarkdownPreview = lazy(() => import('../../components/MarkdownPreview'));
 
-export default function Material({ classroom, module, siblings, item, canSubmit, submission, limits, canManage, done, canMark }) {
+export default function Material({ classroom, module, siblings, item, canSubmit, submission, limits, canManage, done, canMark, quiz }) {
   const crumbs = useClassCrumbs(classroom, canManage);
   const [headings, setHeadings] = useState([]);
   const [open, setOpen] = useState(false);
@@ -102,7 +103,10 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
           </div>
         )}
 
-        {canSubmit && (
+        {canSubmit && quiz && (
+          <QuizForm key={item.id} quiz={quiz} submission={submission} url={`${base}/materials/${item.id}/submission`} />
+        )}
+        {canSubmit && !quiz && (
           <SubmissionForm key={item.id} limits={limits} submission={submission}
             url={`${base}/materials/${item.id}/submission`} />
         )}

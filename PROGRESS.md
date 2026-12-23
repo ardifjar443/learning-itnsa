@@ -91,8 +91,8 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Implementasikan satu alur tugas sederhana terlebih dahulu.
 - [x] Implementasikan pengumpulan jawaban.
 - [x] Implementasikan penilaian manual oleh instruktur.
-- [ ] Tambahkan auto-grading hanya untuk tipe soal yang dapat diverifikasi.
-- [ ] Catat feedback, nilai, status, dan riwayat perubahan secara aman.
+- [x] Tambahkan auto-grading hanya untuk tipe soal yang dapat diverifikasi.
+- [x] Catat feedback, nilai, status, dan riwayat perubahan secara aman.
 
 ### Fase 6 — Dashboard dan monitoring
 - [x] Dashboard siswa.
@@ -595,6 +595,14 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Penjaga:** `tests/Feature/QueryCountTest.php` (`SHOW_QUERIES=1` untuk melihat angkanya).
 - **Checklist:** enam butir yang sudah dikerjakan dicentang. Belum: verifikasi hosting, auto-grading, riwayat perubahan nilai, deployment dan pemulihan.
 - **Pemeriksaan:** `php artisan test` lulus (87 tes, 788 assertion); `pint` lulus.
+
+### 23 Desember 2026 - Hapus data, riwayat nilai, gambar materi, kuis otomatis
+- **Hapus (admin):** akun, kelas, modul, materi. Ditolak bila sudah ada kiriman/nilai; akun sendiri tidak bisa; modul harus kosong dan tidak dipakai kelas.
+- **Riwayat nilai:** tabel `grade_histories` (dinilai, dibuka lagi, kuis); nilai lama di-backfill oleh migration. Terlihat di halaman nilai.
+- **Gambar materi:** png/jpg/gif/webp maks. 2 MB, disimpan di `storage/app/private/materials`, disajikan lewat `/media/...` hanya untuk yang sudah masuk. Tanpa SVG. Gambar tidak ikut terhapus saat materinya dihapus.
+- **Kuis:** kolom `learning_items.quiz` (teks: `?` soal, `-` pilihan, `*` benar, `=` isian). Boleh mengulang; disimpan percobaan terakhir; kunci tidak dikirim ke siswa. Nilai manual instruktur tertimpa bila siswa mengulang (tercatat di riwayat).
+- **Migration:** `000007`, `000008`. Sudah dijalankan di `lms_kompetisi` (23 Des 2026).
+- **Pemeriksaan:** `php artisan test` lulus (91 tes, 853 assertion); `pint` dan `build:laravel` lulus; dicek di browser (hapus, unggah gambar, kuis, riwayat).
 
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 

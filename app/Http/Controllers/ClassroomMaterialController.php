@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Classroom;
 use App\Models\LearningItem;
 use App\Models\Submission;
+use App\Support\Quiz;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
@@ -44,6 +45,15 @@ class ClassroomMaterialController extends Controller
 
         $canSubmit = $item->type === LearningItem::EXERCISE && Gate::allows('submit', $classroom);
 
+        $quiz = $canSubmit && $item->quiz ? Quiz::forStudent($item->quiz) : null;
+        $submission = $canSubmit ? Submission::where('classroom_id', $classroom->id)
+            ->where('learning_item_id', $item->id)->where('user_id', $request->user()->id)
+            ->first(['id', 'answer', 'file_name', 'submitted_at', 'score', 'feedback', 'graded_at']) : null;
+        // Rincian benar/salah kuis hanya untuk instruktur.
+        if ($quiz) {
+            $submission?->makeHidden('answer');
+        }
+
         return Inertia::render('Classroom/Material', [
             'classroom' => $classroom->only('id', 'name'),
             'module' => $item->module->only('id', 'title'),
@@ -56,9 +66,8 @@ class ClassroomMaterialController extends Controller
             'canSubmit' => $canSubmit,
             'done' => $request->user()->completedLessons()->pluck('learning_items.id'),
             'canMark' => $item->type === LearningItem::LESSON && Gate::allows('submit', $classroom),
-            'submission' => $canSubmit ? Submission::where('classroom_id', $classroom->id)
-                ->where('learning_item_id', $item->id)->where('user_id', $request->user()->id)
-                ->first(['id', 'answer', 'file_name', 'submitted_at', 'score', 'feedback', 'graded_at']) : null,
+            'quiz' => $quiz,
+            'submission' => $submission,
             'limits' => ['max_kb' => Submission::MAX_FILE_KB, 'extensions' => Submission::EXTENSIONS],
         ]);
     }

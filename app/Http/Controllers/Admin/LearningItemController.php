@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\LearningItem;
 use App\Models\Module;
+use App\Support\Quiz;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -43,7 +44,7 @@ class LearningItemController extends Controller
         Gate::authorize('manage', $item->module);
 
         return Inertia::render('Admin/EditItem', [
-            'item' => $item->only('id', 'module_id', 'title', 'month', 'difficulty', 'duration', 'summary', 'body', 'is_published'),
+            'item' => $item->only('id', 'module_id', 'type', 'quiz', 'title', 'month', 'difficulty', 'duration', 'summary', 'body', 'is_published'),
         ]);
     }
 
@@ -51,13 +52,21 @@ class LearningItemController extends Controller
     {
         Gate::authorize('manage', $item->module);
 
-        $item->update($request->validate([
+        $data = $request->validate([
             ...$this->metaRules('sometimes'),
             'summary' => ['nullable', 'string', 'max:2000'],
             // Batas karakter jauh di bawah kapasitas MEDIUMTEXT.
             'body' => ['required', 'string', 'max:200000'],
             'is_published' => ['required', 'boolean'],
-        ]));
+            'quiz' => ['nullable', 'string', 'max:20000', Rule::prohibitedIf($item->type !== LearningItem::EXERCISE)],
+        ]);
+
+        if ($data['quiz'] ?? null) {
+            // Melempar galat per baris bila formatnya salah.
+            Quiz::parse($data['quiz']);
+        }
+
+        $item->update($data);
 
         return back();
     }

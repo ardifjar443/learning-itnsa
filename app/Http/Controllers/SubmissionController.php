@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Classroom;
 use App\Models\LearningItem;
 use App\Models\Submission;
+use App\Support\Quiz;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +21,10 @@ class SubmissionController extends Controller
     {
         Gate::authorize('submit', $classroom);
         abort_unless($classroom->offers($item) && $item->type === LearningItem::EXERCISE, 404);
+
+        if ($item->quiz) {
+            return $this->storeQuiz($request, $classroom, $item);
+        }
 
         $data = $request->validate([
             'answer' => ['nullable', 'string', 'max:20000'],
@@ -75,6 +80,36 @@ class SubmissionController extends Controller
         if ($oldPath) {
             Storage::disk('local')->delete($oldPath);
         }
+
+        return back();
+    }
+
+    // Kuis diperiksa otomatis dan boleh diulang; yang disimpan percobaan terakhir.
+    private function storeQuiz(Request $request, Classroom $classroom, LearningItem $item): RedirectResponse
+    {
+        $data = $request->validate([
+            'answers' => ['required', 'array', 'max:50'],
+            'answers.*' => ['nullable', 'string', 'max:500'],
+        ]);
+        $result = Quiz::grade($item->quiz, $data['answers']);
+        $userId = $request->user()->id;
+
+        DB::transaction(function () use ($classroom, $item, $result, $userId) {
+            $submission = Submission::lockForUpdate()->firstOrNew([
+                'classroom_id' => $classroom->id,
+                'learning_item_id' => $item->id,
+                'user_id' => $userId,
+            ]);
+            $submission->fill([
+                'answer' => mb_strcut($result['summary'], 0, 60000),
+                'score' => $result['score'],
+                'feedback' => "{$result['correct']} dari {$result['total']} benar.",
+                'submitted_at' => now(),
+                'graded_at' => now(),
+                'graded_by' => null,
+            ])->save();
+            $submission->logGrade('auto', $userId);
+        });
 
         return back();
     }

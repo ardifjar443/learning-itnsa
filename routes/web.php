@@ -8,10 +8,10 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClassroomMaterialController;
 use App\Http\Controllers\ClassroomStudentController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GradingController;
 use App\Http\Controllers\StudentClassroomController;
 use App\Http\Controllers\SubmissionController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -30,9 +30,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', fn (Request $request) => Inertia::render('Dashboard', [
-        'name' => $request->user()->name,
-    ]))->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
     Route::get('/my-classes', StudentClassroomController::class)->middleware('role:student');

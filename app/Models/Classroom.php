@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -41,6 +43,16 @@ class Classroom extends Model
     public function modules(): BelongsToMany
     {
         return $this->belongsToMany(Module::class);
+    }
+
+    // Syaratnya sama dengan ClassroomPolicy::submit.
+    #[Scope]
+    protected function activeForStudent(Builder $query, User $user): void
+    {
+        $query->where('is_active', true)
+            ->whereRelation('competition', 'is_active', true)
+            ->whereHas('students', fn (Builder $students) => $students->whereKey($user->id)
+                ->where('classroom_student.status', 'active'));
     }
 
     // Materi terbit dari salah satu modul kelas.

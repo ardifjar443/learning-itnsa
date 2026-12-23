@@ -13,10 +13,7 @@ class StudentClassroomController extends Controller
     public function __invoke(Request $request): Response
     {
         return Inertia::render('Student/Classrooms', [
-            'classrooms' => Classroom::where('is_active', true)
-                ->whereRelation('competition', 'is_active', true)
-                ->whereHas('students', fn ($query) => $query->whereKey($request->user()->id)
-                    ->where('classroom_student.status', 'active'))
+            'classrooms' => Classroom::activeForStudent($request->user())
                 ->with(['competition:id,name', 'instructors:id,name'])
                 ->orderByDesc('period')->orderBy('name')->get(),
         ]);

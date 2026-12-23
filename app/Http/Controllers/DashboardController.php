@@ -70,7 +70,6 @@ class DashboardController extends Controller
             'modules' => Module::count(),
             'published' => LearningItem::where('is_published', true)->count(),
             'drafts' => LearningItem::where('is_published', false)->count(),
-            'ungraded' => Submission::whereNull('graded_at')->count(),
         ];
     }
 

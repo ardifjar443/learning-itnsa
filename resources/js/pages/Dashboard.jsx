@@ -184,7 +184,8 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin, 
   const hour = now.getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
   const today = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const waiting = teaching.reduce((total, classroom) => total + classroom.ungraded_count, 0);
+  // Sumbernya sama dengan daftar "Progres latihan per kelas": kelas aktif.
+  const waiting = overview?.classes.reduce((total, classroom) => total + classroom.ungraded, 0) ?? 0;
   const todo = classrooms.reduce((total, classroom) => total + classroom.exercises - classroom.submitted, 0);
   const message = waiting ? `${waiting} kiriman menunggu penilaian Anda.`
     : todo ? `Masih ada ${todo} latihan yang bisa Anda kerjakan.` : 'Tidak ada tugas yang menunggu.';
@@ -219,7 +220,7 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin, 
           <Kpi icon={Users} label="Siswa" value={admin.students} note={`${admin.instructors} instruktur`} href="/admin/users" />
           <Kpi icon={Layers} label="Kelas aktif" value={admin.classrooms} note={`${admin.competitions} bidang aktif`} href="/admin/classrooms" />
           <Kpi icon={FileText} label="Materi terbit" value={admin.published} note={`${admin.drafts} draf, ${admin.modules} modul`} href="/admin/modules" />
-          <Kpi icon={ClipboardCheck} label="Belum dinilai" value={admin.ungraded} note="semua kelas" />
+          <Kpi icon={ClipboardCheck} label="Belum dinilai" value={waiting} note="kelas aktif" />
         </div>
       )}
       {!admin && isInstructor && overview && (

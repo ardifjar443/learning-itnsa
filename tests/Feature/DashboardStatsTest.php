@@ -57,9 +57,17 @@ class DashboardStatsTest extends TestCase
             ->has('overview.activity', 14)
             ->where('overview.activity.13.total', 1));
 
+        // Kiriman belum dinilai tetap terhitung walau latihannya ditarik dari terbit.
+        $second->update(['is_published' => false]);
+        Classroom::where('name', 'Milik')->firstOrFail()->submissions()->create([
+            'learning_item_id' => $second->id, 'user_id' => $student->id, 'answer' => 'x', 'submitted_at' => now(),
+        ]);
+        $this->actingAs($instructor)->get('/dashboard')
+            ->assertInertia(fn (Assert $page) => $page->where('overview.classes.0.ungraded', 1));
+
         $this->actingAs($student)->get('/dashboard')->assertInertia(fn (Assert $page) => $page
             ->where('overview', null)
             ->has('activity', 14)
-            ->where('activity.13.total', 2));
+            ->where('activity.13.total', 3));
     }
 }

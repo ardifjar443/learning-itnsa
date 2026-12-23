@@ -1,13 +1,25 @@
 import { useForm } from '@inertiajs/react';
 import { FieldError } from '../../components/Page';
 
-export default function QuizForm({ url, quiz, submission }) {
+export default function QuizForm({ url, quiz, submission, locked }) {
   const { data, setData, post, processing, errors } = useForm({ answers: quiz.map(() => '') });
   const answer = (index, value) => setData('answers', data.answers.map((old, at) => (at === index ? value : old)));
 
   function submit(event) {
     event.preventDefault();
     post(url, { preserveScroll: true });
+  }
+
+  if (locked) {
+    return (
+      <div className="card form-stack">
+        <h2>Kuis</h2>
+        <p className="notice">
+          <strong>Nilai dari instruktur: {submission.score}</strong>
+          {submission.feedback && ` · ${submission.feedback}`} Kuis tidak bisa diulang.
+        </p>
+      </div>
+    );
   }
 
   return (

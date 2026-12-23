@@ -48,11 +48,14 @@ class ClassroomMaterialController extends Controller
         $quiz = $canSubmit && $item->quiz ? Quiz::forStudent($item->quiz) : null;
         $submission = $canSubmit ? Submission::where('classroom_id', $classroom->id)
             ->where('learning_item_id', $item->id)->where('user_id', $request->user()->id)
-            ->first(['id', 'answer', 'file_name', 'submitted_at', 'score', 'feedback', 'graded_at']) : null;
+            ->first(['id', 'answer', 'file_name', 'submitted_at', 'score', 'feedback', 'graded_at', 'graded_by']) : null;
         // Rincian benar/salah kuis hanya untuk instruktur.
         if ($quiz) {
             $submission?->makeHidden('answer');
         }
+        // Siswa cukup tahu bahwa nilainya dari instruktur, bukan siapa orangnya.
+        $locked = $quiz && $submission?->graded_at && $submission->graded_by;
+        $submission?->makeHidden('graded_by');
 
         return Inertia::render('Classroom/Material', [
             'classroom' => $classroom->only('id', 'name'),
@@ -67,6 +70,7 @@ class ClassroomMaterialController extends Controller
             'done' => $request->user()->completedLessons()->pluck('learning_items.id'),
             'canMark' => $item->type === LearningItem::LESSON && Gate::allows('submit', $classroom),
             'quiz' => $quiz,
+            'quizLocked' => (bool) $locked,
             'submission' => $submission,
             'limits' => ['max_kb' => Submission::MAX_FILE_KB, 'extensions' => Submission::EXTENSIONS],
         ]);

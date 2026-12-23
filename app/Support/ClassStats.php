@@ -46,12 +46,14 @@ class ClassStats
             ->where('classroom_student.status', 'active')->where('learning_items.is_published', true)
             ->groupBy('submissions.classroom_id')
             ->selectRaw('submissions.classroom_id as id, count(*) as total, '
-                .'sum(case when submissions.graded_at is null then 1 else 0 end) as ungraded, '
                 .'avg(case when submissions.graded_at is not null then submissions.score end) as average')
             ->get()->keyBy('id');
+        // Antrean menghitung semua kiriman kelas, sama dengan halaman Kiriman.
+        $ungraded = Submission::whereIn('classroom_id', $ids)->whereNull('graded_at')
+            ->groupBy('classroom_id')->selectRaw('classroom_id as id, count(*) as total')->pluck('total', 'id');
 
         return [
-            'classes' => $list->map(function (Classroom $classroom) use ($exercises, $sent) {
+            'classes' => $list->map(function (Classroom $classroom) use ($exercises, $sent, $ungraded) {
                 $row = $sent->get($classroom->id);
                 $expected = $classroom->students_count * (int) ($exercises[$classroom->id] ?? 0);
 
@@ -61,7 +63,7 @@ class ClassStats
                     'progress' => $expected ? (int) round(($row->total ?? 0) * 100 / $expected) : 0,
                     'sent' => (int) ($row->total ?? 0),
                     'expected' => $expected,
-                    'ungraded' => (int) ($row->ungraded ?? 0),
+                    'ungraded' => (int) ($ungraded[$classroom->id] ?? 0),
                     'average' => isset($row->average) ? (int) round($row->average) : null,
                 ];
             })->values(),

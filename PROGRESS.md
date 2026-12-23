@@ -622,6 +622,12 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Hitungan progres siswa dipindah ke `app/Support/StudentProgress.php`, dipakai juga oleh beranda.
 - **Pemeriksaan:** `php artisan test` lulus (92 tes, 890 assertion); `pint` dan `build:laravel` lulus; dicek di browser desktop dan HP. Tanpa migration.
 
+### 23 Desember 2026 - Perbaikan dari audit
+- Kuis yang sudah dinilai instruktur terkunci; "Buka lagi" membukanya kembali.
+- "Belum dinilai" di beranda memakai satu aturan: semua kiriman di kelas aktif.
+- **Temuan audit yang belum dikerjakan:** password awal impor sama dan tidak wajib diganti; dua pengubah materi saling menimpa; editor tidak memperingatkan perubahan belum tersimpan; `/admin` lama dan `/uji-inertia` tidak terpakai; `roadmap` ikut terkirim ke halaman Kelas diikuti; gambar materi tidak pernah dihapus; versi paket `latest`.
+- **Pemeriksaan:** `php artisan test`, `pint`, dan `build:laravel` lulus. Tanpa migration.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

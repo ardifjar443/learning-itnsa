@@ -160,5 +160,14 @@ class DeleteHistoryImageQuizTest extends TestCase
                 ->missing('quiz.1.accepted')
                 ->missing('item.quiz')
                 ->missing('submission.answer'));
+
+        // Nilai dari instruktur tidak bisa ditimpa dengan mengulang kuis.
+        $submission->update(['score' => 40, 'graded_by' => $this->admin->id]);
+        $this->post($this->answerUrl(), ['answers' => ['1', 'IP Addr']])->assertForbidden();
+        $this->assertSame(40, $submission->fresh()->score);
+        $this->get("/classrooms/{$this->classroom->id}/materials/{$this->item->id}")
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('quizLocked', true)
+                ->missing('submission.graded_by'));
     }
 }

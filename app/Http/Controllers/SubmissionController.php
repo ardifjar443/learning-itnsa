@@ -84,7 +84,7 @@ class SubmissionController extends Controller
         return back()->with('success', 'Jawaban terkirim.');
     }
 
-    // Kuis diperiksa otomatis dan boleh diulang; yang disimpan percobaan terakhir.
+    // Kuis diperiksa otomatis dan boleh diulang sampai instruktur menilainya; yang disimpan percobaan terakhir.
     private function storeQuiz(Request $request, Classroom $classroom, LearningItem $item): RedirectResponse
     {
         $data = $request->validate([
@@ -100,6 +100,8 @@ class SubmissionController extends Controller
                 'learning_item_id' => $item->id,
                 'user_id' => $userId,
             ]);
+            // Nilai dari manusia tidak boleh tertimpa; instruktur bisa "Buka lagi".
+            abort_if($submission->graded_at && $submission->graded_by, 403, 'Kuis ini sudah dinilai instruktur.');
             $submission->fill([
                 'answer' => mb_strcut($result['summary'], 0, 60000),
                 'score' => $result['score'],

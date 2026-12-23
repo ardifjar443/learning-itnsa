@@ -9,7 +9,7 @@ import SubmissionForm from './SubmissionForm';
 
 const MarkdownPreview = lazy(() => import('../../components/MarkdownPreview'));
 
-export default function Material({ classroom, module, siblings, item, canSubmit, submission, limits, canManage, done, canMark, quiz }) {
+export default function Material({ classroom, module, siblings, item, canSubmit, submission, limits, canManage, done, canMark, quiz, quizLocked }) {
   const crumbs = useClassCrumbs(classroom, canManage);
   const [headings, setHeadings] = useState([]);
   const [open, setOpen] = useState(false);
@@ -106,7 +106,7 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
         )}
 
         {canSubmit && quiz && (
-          <QuizForm key={item.id} quiz={quiz} submission={submission} url={`${base}/materials/${item.id}/submission`} />
+          <QuizForm key={item.id} quiz={quiz} locked={quizLocked} submission={submission} url={`${base}/materials/${item.id}/submission`} />
         )}
         {canSubmit && !quiz && (
           <SubmissionForm key={item.id} limits={limits} submission={submission}

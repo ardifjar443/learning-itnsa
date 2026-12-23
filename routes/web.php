@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CompetitionController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,5 +28,8 @@ Route::middleware('auth')->group(function () {
     ]))->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
-    Route::get('/admin', fn () => Inertia::render('Admin'))->middleware('role:admin')->name('admin');
+    Route::middleware('role:admin')->prefix('admin')->group(function () {
+        Route::get('/', fn () => Inertia::render('Admin'))->name('admin');
+        Route::resource('competitions', CompetitionController::class)->only(['index', 'store', 'update']);
+    });
 });

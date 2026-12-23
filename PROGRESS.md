@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 3, Tugas 3.2 selesai termasuk migration dan seeder MySQL (23 Desember 2026); berikutnya Tugas 3.3.
+- **Fase aktif:** Fase 3, Tugas 3.3 (admin kompetisi) selesai (23 Desember 2026); berikutnya Tugas 3.4.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -354,16 +354,21 @@ Keputusan pengguna (23 Desember 2026): satu modul hanya milik satu kompetisi; ti
 - **Database:** Atas persetujuan pengguna, migration dan `CompetitionSeeder` dijalankan ke `lms_kompetisi`; ITNSA ada dengan status nonaktif. Belum di-commit.
 - **Git:** Tugas 2.1 sampai 3.1 sudah di-commit ke `main` (belum di-push). Atas permintaan pengguna, commit tidak mencantumkan Claude sebagai co-author.
 
+### 23 Desember 2026 - Tugas 3.3 halaman admin kompetisi
+- **Hasil:** `/admin/competitions`: daftar, tambah, ubah, aktif/nonaktif; tanpa hapus. Slug tidak bisa diubah; kompetisi baru selalu nonaktif. Belum ada pagination.
+- **File dibuat/diubah:** `app/Http/Controllers/Admin/CompetitionController.php`, `resources/js/pages/Admin/Competitions.jsx`, `resources/js/pages/Admin.jsx`, `routes/web.php`, `tests/Feature/AdminCompetitionTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (26 tes, 120 assertion); `pint --test app database tests routes` dan `build:laravel` lulus. Di browser dengan SQLite sementara: aktifkan, tambah, dan ubah berjalan; tidak ada error console.
+- **Git:** Tugas 3.2 sudah di-commit; Tugas 3.3 belum.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 3.3: Halaman admin kelola kompetisi.**
+**Tugas 3.4: Rancang kelas dan keanggotaan (desain saja).**
 
 Agent harus:
-1. Pakai tabel `competitions` yang sudah dimigrasi dan diisi ITNSA.
-2. Buat daftar, tambah, ubah, dan aktif/nonaktifkan kompetisi di bawah `role:admin` (tanpa hapus), dengan validasi backend.
-3. Tulis test otorisasi dan validasi.
-
-**Di luar tugas ini:** modul, kelas, tampilan siswa.
+1. Tinjau desain `Classroom` di bagian 6.
+2. Usulkan kolom `classrooms` serta relasi instruktur, siswa (status keanggotaan), dan modul.
+3. Konfirmasi desain ke pengguna dan catat di `PROGRESS.md`.
+4. Jangan membuat atau menjalankan migration sebelum desain disetujui.
 
 ## 9. Jangan Dikerjakan Dahulu
 

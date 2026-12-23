@@ -86,5 +86,6 @@ class UserController extends Controller
     {
         $user->roleAssignments()->delete();
         $user->roleAssignments()->createMany(array_map(fn (string $role) => ['role' => $role], $roles));
+        $user->unsetRelation('roleAssignments');
     }
 }

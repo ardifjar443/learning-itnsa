@@ -38,9 +38,10 @@ class User extends Authenticatable
         return $this->belongsToMany(LearningItem::class, 'lesson_progress')->withTimestamps();
     }
 
+    // Dipakai middleware, policy, dan props bersama: peran dibaca sekali per instance.
     public function hasRole(UserRole $role): bool
     {
-        return $this->roleAssignments()->where('role', $role)->exists();
+        return $this->roleAssignments->contains('role', $role);
     }
 
     /**

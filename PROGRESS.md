@@ -70,20 +70,20 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Rancang user dan role.
 - [x] Implementasikan login/logout.
 - [x] Implementasikan role admin, instructor, student.
-- [ ] Implementasikan middleware/policies.
-- [ ] Uji pembatasan akses antar-role.
+- [x] Implementasikan middleware/policies.
+- [x] Uji pembatasan akses antar-role.
 
 ### Fase 3 — Fondasi multi-kompetisi dan kelas
 - [x] Rancang entitas kompetisi.
 - [x] Rancang kelas dan keanggotaan.
-- [ ] Hubungkan materi dengan kompetisi/kelas sesuai kebutuhan.
+- [x] Hubungkan materi dengan kompetisi/kelas sesuai kebutuhan.
 - [x] Implementasikan pengelolaan kompetisi dan kelas secara bertahap.
 
 ### Fase 4 — Materi dan pembelajaran
 - [x] Audit format konten Markdown yang sudah ada.
 - [x] Tentukan strategi migrasi atau pembacaan konten.
-- [ ] Implementasikan katalog kompetisi/modul/materi.
-- [ ] Pertahankan slug, tautan, diagram, aset, dan konten lama.
+- [x] Implementasikan katalog kompetisi/modul/materi.
+- [x] Pertahankan slug, tautan, diagram, aset, dan konten lama.
 - [x] Implementasikan status progress materi.
 
 ### Fase 5 — Tugas, submission, dan penilaian
@@ -104,7 +104,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 ### Fase 7 — Hardening dan deployment LMS
 - [x] Pengujian otorisasi dan keamanan.
 - [x] Pengujian alur utama end-to-end.
-- [ ] Optimasi query dan pagination.
+- [x] Optimasi query dan pagination.
 - [ ] Siapkan deployment Hostinger.
 - [ ] Verifikasi backup, environment, HTTPS, storage, queue/cron bila dibutuhkan.
 - [ ] Uji deployment dan prosedur pemulihan.
@@ -589,6 +589,12 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Keputusan:** Membuat/mengubah modul tetap khusus admin. Batas akses di `ModulePolicy`. Dua orang yang menyunting materi yang sama: simpanan terakhir yang berlaku.
 - **File:** `app/Policies/ModulePolicy.php`, `app/Models/Module.php`, `app/Http/Controllers/Admin/`, `routes/web.php`, `resources/`, `tests/Feature/`. Tanpa migration.
 - **Pemeriksaan:** `php artisan test` lulus (86 tes, 761 assertion); `pint` dan `build:laravel` lulus; dicek di browser sebagai instruktur.
+
+### 23 Desember 2026 - Optimasi query dan perapian checklist
+- **Hasil:** Peran dibaca sekali per pengguna per permintaan; query halaman turun 3-6 (misalnya beranda 24 ke 18, materi 11 ke 7). Tidak ditemukan N+1.
+- **Penjaga:** `tests/Feature/QueryCountTest.php` (`SHOW_QUERIES=1` untuk melihat angkanya).
+- **Checklist:** enam butir yang sudah dikerjakan dicentang. Belum: verifikasi hosting, auto-grading, riwayat perubahan nilai, deployment dan pemulihan.
+- **Pemeriksaan:** `php artisan test` lulus (87 tes, 788 assertion); `pint` lulus.
 
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 

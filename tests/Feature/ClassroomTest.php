@@ -85,7 +85,7 @@ class ClassroomTest extends TestCase
 
         // Penugasan tanpa peran instruktur tidak memberi akses.
         $instructor->roleAssignments()->delete();
-        $this->assertFalse($instructor->can('manageStudents', $mine));
+        $this->assertFalse($instructor->fresh()->can('manageStudents', $mine));
     }
 
     public function test_siswa_hanya_melihat_jika_semuanya_aktif(): void

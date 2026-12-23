@@ -109,6 +109,6 @@ class AdminUserTest extends TestCase
         // Dengan admin kedua, boleh mencabut perannya sendiri.
         $this->userWith(UserRole::Admin);
         $this->put("/admin/users/{$admin->id}", $payload)->assertRedirect('/dashboard');
-        $this->assertFalse($admin->hasRole(UserRole::Admin));
+        $this->assertFalse($admin->fresh()->hasRole(UserRole::Admin));
     }
 }

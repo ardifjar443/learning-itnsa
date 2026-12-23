@@ -55,7 +55,17 @@ Cek koneksi:
 php artisan db:show
 ```
 
-Belum ada schema LMS, jadi tidak perlu migration. Jangan jalankan `migrate:fresh` atau `db:wipe`.
+Buat tabel, lalu akun admin pertama (password diketik saat diminta):
+
+```powershell
+php artisan migrate
+```
+
+```powershell
+php artisan app:create-admin
+```
+
+Halaman login ada di `/login`. Jangan jalankan `migrate:fresh` atau `db:wipe`.
 
 ### Menjalankan dengan hasil build
 ```bash

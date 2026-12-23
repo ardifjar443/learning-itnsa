@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         @viteReactRefresh
-        @vite('resources/js/inertia.jsx')
+        @vite(['resources/css/app.css', 'resources/js/inertia.jsx'])
         @inertiaHead
     </head>
     <body>

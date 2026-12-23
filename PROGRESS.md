@@ -4,9 +4,9 @@
 
 ## 1. Status Saat Ini
 
-- **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database kosong `lms_kompetisi` di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 1 — Tugas 1.4 selesai (23 Desember 2026), Fase 1 tuntas; berikutnya Tugas 2.1.
-- **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; autentikasi dan schema LMS belum dibuat.
+- **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
+- **Fase aktif:** Fase 3, Tugas 3.1 (desain kompetisi) selesai (23 Desember 2026); berikutnya Tugas 3.2.
+- **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
 - **Prioritas:** Bangun LMS inti terlebih dahulu.
@@ -66,14 +66,14 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Dokumentasikan cara development dan build.
 
 ### Fase 2 — Autentikasi dan role
-- [ ] Rancang user dan role.
-- [ ] Implementasikan login/logout.
-- [ ] Implementasikan role admin, instructor, student.
+- [x] Rancang user dan role.
+- [x] Implementasikan login/logout.
+- [x] Implementasikan role admin, instructor, student.
 - [ ] Implementasikan middleware/policies.
 - [ ] Uji pembatasan akses antar-role.
 
 ### Fase 3 — Fondasi multi-kompetisi dan kelas
-- [ ] Rancang entitas kompetisi.
+- [x] Rancang entitas kompetisi.
 - [ ] Rancang kelas dan keanggotaan.
 - [ ] Hubungkan materi dengan kompetisi/kelas sesuai kebutuhan.
 - [ ] Implementasikan pengelolaan kompetisi dan kelas secara bertahap.
@@ -165,7 +165,7 @@ Aturan penting:
 - Pemetaan konten: kompetisi pertama adalah ITNSA; `track` pada file latihan saat ini menunjuk ke slug modul, bukan slug kompetisi. Karena itu nilai `linux`, `network`, atau `devops` harus dipetakan ke `Module` milik ITNSA, bukan dijadikan kompetisi. Setiap `LearningItem` mempertahankan slug dan referensi sumber Markdown; materi dikenali dengan pasangan modul + slug, sedangkan slug latihan juga dipertahankan untuk rute lama.
 - Ketersediaan tugas: latihan menjadi `LearningItem` bertipe `exercise`; relasi penugasan kelas menyimpan status publikasi dan tenggat kelas tanpa mengubah file Markdown asal. Submission dan progress server belum dirancang pada tugas ini dan tidak termasuk schema awal.
 - Otorisasi konseptual: peran akun (`admin`, `instructor`, `student`) tidak menggantikan pemeriksaan relasi kelas. Admin dapat memiliki lingkup global; instructor hanya mengelola kelas yang ditugaskan; student hanya mengakses kelas yang memiliki keanggotaan aktif. Kompetisi, kelas, modul, dan item konten tetap memiliki relasi eksplisit agar tidak mengunci aplikasi pada ITNSA.
-- Asumsi yang perlu dikonfirmasi sebelum migration: satu akun memiliki satu peran utama; instruktur boleh ditugaskan ke beberapa kelas; siswa boleh terdaftar pada beberapa kelas; satu latihan dapat ditugaskan ke beberapa kelas. Struktur relasi mendukung pengulangan kelas lintas kompetisi, tetapi belum ada pendaftaran kompetisi di luar kelas.
+- Asumsi yang perlu dikonfirmasi sebelum migration: satu akun boleh memiliki lebih dari satu peran (dikonfirmasi 23 Desember 2026); instruktur boleh ditugaskan ke beberapa kelas; siswa boleh terdaftar pada beberapa kelas; satu latihan dapat ditugaskan ke beberapa kelas. Struktur relasi mendukung pengulangan kelas lintas kompetisi, tetapi belum ada pendaftaran kompetisi di luar kelas.
 - Skeleton Laravel 13.48.0 tersedia di root (`artisan`, `app/`, `bootstrap/`, `config/`, `routes/`, `resources/`, `database/`, `storage/`, `tests/`, `composer.json`/lock). Framework constraint `^13.17`; Inertia belum dipasang. `public/index.php` dan aturan Apache berada di `laravel-public/`, sementara `public/` lama tetap khusus aset statis karena Vite menyalin seluruh isi folder itu ke build.
 - `bootstrap/app.php` mengarahkan Laravel ke `laravel-public/`; Hostinger harus mendukung document root tersebut atau strategi public path perlu diselaraskan sebelum deployment. `public/` lama, entry Vite, `package.json`, dan semua konten tetap dipertahankan.
 - `.env.example` tidak berisi kredensial dan memakai session/cache file serta queue sync agar skeleton bisa diuji tanpa database. `.env` lokal dibuat dan diabaikan Git; tidak ada file SQLite dibuat atau koneksi MySQL dijalankan. Migration default Laravel ada sebagai template, tetapi tidak dieksekusi. Script Composer bawaan yang memicu migration otomatis (`setup`/`post-create-project-cmd`) dihapus dari konfigurasi proyek.
@@ -180,6 +180,31 @@ Aturan penting:
 - Pada salinan kerja, mengarantina `dtks` (25 file, hash cocok dengan salinan dasar) mengizinkan MySQL 8.4.3 berjalan normal pada port 3307. Query baca-saja berhasil dan `medicore` menampilkan 30 tabel; dump lokalnya ada di `C:\laragon\backup\mysql-8.4-salvaged-medicore-20261222.sql` (54,269 byte, 30 pernyataan `CREATE TABLE`, 9 `INSERT`, selesai tanpa error). Dump ini memuat data sensitif; jangan dibagikan.
 - File `dtks` menggunakan `.frm` lama dan tool `ibd2sdi` MySQL 8.4 tidak dapat mengambil metadata dari tiga tabel yang diuji. Tidak ditemukan MySQL versi lama atau `mysqlfrm.exe` di `C:\laragon\bin`; salinan kerja eksperimen tetap ada di `C:\laragon\backup\mysql-8.4-salvage-working-20261222`, dengan salinan folder `dtks` terpisah di `C:\laragon\backup\mysql-8.4-salvage-quarantine-20261222`.
 - Detail paket Hostinger (versi PHP, ekstensi, SSH/Composer, MySQL, document root, dan batas resource) belum diverifikasi; untuk saat ini bukan target development aktif.
+
+### Desain user dan role (Tugas 2.1, disetujui 23 Desember 2026)
+
+Keputusan pengguna (23 Desember 2026): satu akun boleh punya beberapa peran; akun hanya dibuat admin; login memakai email.
+
+- `users`: tetap seperti migration bawaan Laravel, tanpa kolom baru.
+- Tabel baru `user_roles`: `user_id` (FK `users.id`, cascade on delete), `role` (string 20), primary key (`user_id`, `role`). Tanpa tabel `roles`, karena tiga peran bersifat tetap.
+- Nilai `role` dijaga enum PHP `App\Enums\UserRole`: `admin`, `instructor`, `student`.
+- Aturan backend: akun minimal punya satu peran; hanya admin yang membuat akun dan mengubah peran; admin terakhir tidak boleh kehilangan peran admin atau dihapus; peran tidak diisi lewat mass assignment `User`.
+- Tidak ada halaman daftar publik. Admin pertama dibuat lewat perintah Artisan dengan password diketik interaktif (tidak disimpan di repository).
+- `DatabaseSeeder` bawaan membuat `test@example.com` dengan password `password`; harus dibatasi ke environment lokal sebelum dipakai.
+- Ditunda: nonaktifkan akun (`is_active`), reset password lewat email, verifikasi email.
+
+### Desain kompetisi (Tugas 3.1, disetujui 23 Desember 2026)
+
+Keputusan pengguna (23 Desember 2026): satu modul hanya milik satu kompetisi; tingkat Kabupaten/Provinsi dicatat di tiap materi; kompetisi punya status aktif/nonaktif.
+
+- `competitions`: `id`, `slug` (string 50, unique), `name`, `description` (text, nullable), `is_active` (boolean, default false), timestamps.
+- `modules` (rancangan relasi): `competition_id` (FK, restrict on delete), `slug`, `title`, `short_title`, `summary`, `sort_order`; unique (`competition_id`, `slug`). Isi materi tetap di Markdown.
+- Kelas: tabel `classrooms` dengan model `Classroom` (`Class` kata terlarang di PHP), `competition_id` (FK, restrict on delete). Kolom lain, penugasan instruktur, dan keanggotaan siswa dirancang di tugas kelas.
+- Kelas hanya boleh memakai modul dari kompetisi yang sama (diperiksa di backend).
+- Kompetisi yang sudah dipakai dinonaktifkan, bukan dihapus. Hanya admin yang mengelola.
+- Siswa hanya melihat kompetisi aktif.
+- ITNSA diisi lewat seeder khusus yang aman untuk produksi (`DatabaseSeeder` hanya jalan di lokal).
+- Tingkat: disimpan di tabel materi nanti. Frontmatter materi belum punya field tingkat; `month` materi bisa dipetakan ke `Tingkat` di `roadmap.md` (perlu diverifikasi saat itu).
 
 ## 7. Riwayat Pengerjaan
 
@@ -289,17 +314,50 @@ Aturan penting:
 - **Belum diverifikasi:** Persiapan dari clone baru, tampilan di browser, HMR, halaman Inertia saat `dev:laravel` aktif, `npm run deploy`.
 - **Git:** Belum di-commit.
 
+### 23 Desember 2026 - Pemasangan skill ponytail (tooling agent)
+- **Hasil:** 7 skill dari `DietrichGebert/ponytail` (commit `c018488`, MIT) disalin ke `.claude/skills/`. Hook dan plugin tidak dipasang, jadi mode tidak aktif otomatis. NEXT TASK tidak berubah.
+- **File dibuat/diubah:** `.claude/skills/ponytail*/`, `PROGRESS.md`.
+- **Pemeriksaan:** `diff -r` terhadap sumber: identik. Kode aplikasi tidak diubah, sehingga build/test tidak dijalankan.
+- **Git:** Belum di-commit.
+
+### 23 Desember 2026 - Tugas 2.1 desain user dan role
+- **Hasil:** Desain tercatat di bagian 6 berdasarkan tiga jawaban pengguna. Desain disetujui pengguna.
+- **File diubah:** `PROGRESS.md`. Tidak ada migration, kode, atau database yang diubah; test tidak dijalankan.
+
+### 23 Desember 2026 - Tugas 2.2 migration dan model role
+- **Hasil:** Enum `UserRole`, tabel `user_roles`, model `RoleAssignment`, `User::roleAssignments()` dan `hasRole()`. `DatabaseSeeder` hanya jalan di environment `local`.
+- **File dibuat/diubah:** `app/Enums/UserRole.php`, `app/Models/RoleAssignment.php`, `app/Models/User.php`, `database/migrations/2026_12_23_000000_create_user_roles_table.php`, `database/seeders/DatabaseSeeder.php`, `tests/Feature/UserRoleTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (6 tes, 17 assertion, SQLite in-memory); `pint --test app database tests` lulus.
+- **Database:** `php artisan migrate` dijalankan ke `lms_kompetisi` atas persetujuan pengguna (batch 1, 4 migration). Primary key dan FK cascade `user_roles` terverifikasi. Belum ada data.
+- **Git:** Belum di-commit.
+
+### 23 Desember 2026 - Tugas 2.3 login dan logout
+- **Hasil:** `/login`, `/logout`, halaman `/dashboard` sederhana, rate limit 5 kali gagal per email + IP selama 60 detik, regenerasi session, dan perintah `php artisan app:create-admin`.
+- **File dibuat/diubah:** `app/Http/Controllers/Auth/LoginController.php`, `routes/web.php`, `routes/console.php`, `resources/js/pages/Auth/Login.jsx`, `resources/js/pages/Dashboard.jsx`, `resources/views/app.blade.php`, `resources/css/app.css`, `tests/Feature/AuthTest.php`, `README.md`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (14 tes, 65 assertion); `pint --test app database tests routes` lulus; `build:laravel` dan `build` lulus (peringatan chunk lama tetap ada). Di browser dengan database SQLite sementara: login gagal, login berhasil, logout, dan penolakan tamu berjalan; tidak ada error console.
+- **Belum:** Akun admin di `lms_kompetisi` belum dibuat (dijalankan pengguna). Belum di-commit.
+
+### 23 Desember 2026 - Tugas 2.4 middleware role
+- **Hasil:** Middleware `EnsureUserHasRole` (alias `role:`, cukup salah satu role) dan halaman contoh `/admin` khusus admin. Policies belum dibuat karena belum ada entitas yang dimiliki (kelas, submission).
+- **File dibuat/diubah:** `app/Http/Middleware/EnsureUserHasRole.php`, `bootstrap/app.php`, `routes/web.php`, `resources/js/pages/Admin.jsx`, `tests/Feature/RoleMiddlewareTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (18 tes, 80 assertion); `pint` pada file yang diubah dan `build:laravel` lulus. Halaman `/admin` belum dicek di browser.
+- **Git:** Belum di-commit.
+
+### 23 Desember 2026 - Tugas 3.1 desain kompetisi
+- **Hasil:** Desain tercatat di bagian 6. Desain disetujui pengguna.
+- **File diubah:** `PROGRESS.md`. Tidak ada kode, migration, atau database yang diubah; test tidak dijalankan.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 2.1: Rancang user dan role (desain saja).**
+**Tugas 3.2: Migration, model, dan seeder kompetisi.**
 
 Agent harus:
-1. Periksa migration `users` bawaan Laravel.
-2. Usulkan kolom dan penyimpanan role `admin`, `instructor`, `student`.
-3. Konfirmasi ke pengguna asumsi: satu akun memiliki satu peran utama, dan cara akun dibuat (didaftarkan admin atau daftar sendiri).
-4. Jangan membuat atau menjalankan migration sebelum desain disetujui.
+1. Buat migration `competitions` dan model `Competition` sesuai desain di bagian 6.
+2. Buat seeder khusus ITNSA yang aman diulang (tidak menimpa perubahan admin).
+3. Tulis test: slug unik, default nonaktif, seeder dijalankan dua kali tetap satu baris.
+4. Tanyakan dulu sebelum `php artisan migrate` dan menjalankan seeder ke `lms_kompetisi`.
 
-**Output tugas:** desain tabel user/role tercatat di `PROGRESS.md` dan disetujui pengguna.
+**Di luar tugas ini:** tabel modul dan kelas, halaman kelola kompetisi.
 
 ## 9. Jangan Dikerjakan Dahulu
 

@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 7, Tugas 7.1 selesai (23 Desember 2026); berikutnya Tugas 7.2.
+- **Fase aktif:** Fase 7, Tugas 7.2 (panduan deployment) selesai ditulis (23 Desember 2026); deployment belum dilakukan.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -549,15 +549,20 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **File:** `app/Http/Controllers/`, `resources/`, `tests/Feature/DashboardTest.php`, `PROGRESS.md`.
 - **Pemeriksaan:** `php artisan test` lulus (81 tes, 621 assertion); `pint` dan `build:laravel` lulus. Dicek di browser dengan SQLite sementara (desktop, ponsel, mode gelap); tidak ada error console.
 
+### 23 Desember 2026 - Tugas 7.2 panduan deployment
+- **Hasil:** `DEPLOYMENT.md` (Hostinger shared hosting, lewat SSH). Belum pernah dicoba di server.
+- **Pemeriksaan:** `php artisan route:cache` berhasil (lalu dibersihkan).
+- **Belum diverifikasi:** paket hosting, SSH, versi PHP, domain, kemampuan symlink `public_html`, CDN/proxy.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 7.2: Panduan deployment ke Hostinger (dokumen, belum deploy).**
+**Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**
 
 Agent harus:
-1. Tanyakan paket hosting, domain/subdomain, versi PHP, serta apakah ada akses SSH dan Composer.
-2. Tulis langkah deploy, `.env` produksi, document root `laravel-public/`, build aset, migration, impor konten, pembuatan admin, batas unggah, dan cadangan (database serta `storage/app/private`).
+1. Minta paket hosting, domain, versi PHP, dan akses SSH (password diketik pengguna sendiri).
+2. Jalankan langkah satu per satu dengan persetujuan, lalu perbaiki panduan bila berbeda dengan kenyataan.
 
-**Di luar tugas ini:** menjalankan deployment atau mengubah server.
+**Di luar tugas ini:** fitur baru.
 
 ## 9. Jangan Dikerjakan Dahulu
 

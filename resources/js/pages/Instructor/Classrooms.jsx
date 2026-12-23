@@ -18,6 +18,7 @@ export default function Classrooms({ classrooms }) {
               </div>
               <div className="row-actions">
                 <Link className="btn secondary" href={`/classrooms/${classroom.id}/materials`}>Materi</Link>
+                <Link className="btn secondary" href={`/classrooms/${classroom.id}/submissions`}>Kiriman</Link>
                 <Link className="btn secondary" href={`/classrooms/${classroom.id}`}>Kelola siswa</Link>
               </div>
             </li>

@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClassroomMaterialController;
 use App\Http\Controllers\ClassroomStudentController;
+use App\Http\Controllers\GradingController;
 use App\Http\Controllers\StudentClassroomController;
 use App\Http\Controllers\SubmissionController;
 use Illuminate\Http\Request;
@@ -47,6 +48,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/classrooms/{classroom}/materials/{item}', [ClassroomMaterialController::class, 'show']);
     Route::post('/classrooms/{classroom}/materials/{item}/submission', [SubmissionController::class, 'store']);
     Route::get('/submissions/{submission}/file', [SubmissionController::class, 'download']);
+
+    Route::get('/classrooms/{classroom}/submissions', [GradingController::class, 'index']);
+    Route::get('/classrooms/{classroom}/submissions/{submission}', [GradingController::class, 'show']);
+    Route::patch('/classrooms/{classroom}/submissions/{submission}', [GradingController::class, 'update']);
+    Route::delete('/classrooms/{classroom}/submissions/{submission}/grade', [GradingController::class, 'destroy']);
 
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('/', fn () => Inertia::render('Admin'))->name('admin');

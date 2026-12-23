@@ -5,7 +5,7 @@
 ## 1. Status Saat Ini
 
 - **Status:** Laravel 13.48.0 + Inertia React berjalan lokal berdampingan dengan build statis; Laravel terhubung ke database `lms_kompetisi` (tabel sudah dimigrasi, belum ada data) di MySQL Laragon (port 3306).
-- **Fase aktif:** Fase 5, Tugas 5.2 selesai termasuk migration MySQL (23 Desember 2026). Berikutnya Tugas 5.3.
+- **Fase aktif:** Fase 5, Tugas 5.3 selesai (23 Desember 2026); berikutnya Fase 6, Tugas 6.1.
 - **Implementasi LMS:** Laravel dan Inertia tersedia dengan satu halaman uji `/uji-inertia`; tabel user/role sudah ada; login/logout tersedia di `/login`; middleware `role:` melindungi `/admin`; policies belum ada.
 - **Development lokal:** PHP 8.3.30 dan MySQL Laragon 8.4.3 aktif pada port 3306; koneksi baca-saja berhasil dengan `root@localhost` melalui MySQL client dan PHP PDO. Folder `dtks` tidak aktif, tetapi tetap dicadangkan.
 - **Hosting target:** Hostinger shared hosting tetap menjadi target deployment berikutnya; spesifikasi paket belum diverifikasi.
@@ -86,10 +86,10 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [ ] Implementasikan status progress materi.
 
 ### Fase 5 — Tugas, submission, dan penilaian
-- [ ] Rancang tipe tugas dan format submission.
-- [ ] Implementasikan satu alur tugas sederhana terlebih dahulu.
-- [ ] Implementasikan pengumpulan jawaban.
-- [ ] Implementasikan penilaian manual oleh instruktur.
+- [x] Rancang tipe tugas dan format submission.
+- [x] Implementasikan satu alur tugas sederhana terlebih dahulu.
+- [x] Implementasikan pengumpulan jawaban.
+- [x] Implementasikan penilaian manual oleh instruktur.
 - [ ] Tambahkan auto-grading hanya untuk tipe soal yang dapat diverifikasi.
 - [ ] Catat feedback, nilai, status, dan riwayat perubahan secara aman.
 
@@ -482,16 +482,22 @@ Keputusan pengguna (23 Desember 2026): jawaban berupa teks dan satu berkas; tanp
 - **Belum:** Batas unggah Hostinger belum diverifikasi.
 - **Saat deployment:** `upload_max_filesize` dan `post_max_size` PHP harus di atas 10 MB, dan `storage/app/private` ikut dicadangkan.
 
+### 23 Desember 2026 - Tugas 5.3 penilaian manual
+- **Hasil:** `/classrooms/{classroom}/submissions` (belum dinilai di atas, 20 per halaman) dan halaman nilai untuk instruktur kelas dan admin: nilai 0-100, catatan, buka lagi. Penilaian ditolak bila siswa mengirim ulang sesudah halaman dibuka.
+- **File dibuat/diubah:** `app/Http/Controllers/GradingController.php`, `app/Models/Submission.php`, `routes/web.php`, `resources/js/pages/`, `tests/Feature/GradingTest.php`, `PROGRESS.md`.
+- **Pemeriksaan:** `php artisan test` lulus (70 tes, 466 assertion); `pint` dan `build:laravel` lulus. Di browser dengan SQLite sementara: daftar kiriman dan simpan nilai berhasil, tidak ada error console.
+- **Belum:** Riwayat perubahan nilai tidak disimpan; auto-grading tidak dibuat. Belum di-commit.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
-**Tugas 5.3: Daftar kiriman dan penilaian manual oleh instruktur.**
+**Tugas 6.1: Dashboard siswa.**
 
 Agent harus:
-1. Pakai tabel `submissions` yang sudah ada.
-2. Untuk instruktur kelas dan admin: daftar kiriman per kelas (pagination), lihat jawaban, unduh berkas, isi nilai 0-100 dan catatan, buka lagi (kosongkan `graded_at`).
-3. Tulis test otorisasi dan validasi.
+1. Di beranda siswa, tampilkan per kelas aktif: jumlah latihan, yang sudah dikirim, yang sudah dinilai, dan nilai terbaru beserta tautannya.
+2. Hanya data milik siswa yang login; hindari query N+1.
+3. Tulis test isi dan pembatasan akses.
 
-**Di luar tugas ini:** auto-grading, riwayat percobaan, dashboard progress.
+**Di luar tugas ini:** tandai materi selesai (perlu tabel baru, bahas dulu), dashboard instruktur dan admin.
 
 ## 9. Jangan Dikerjakan Dahulu
 

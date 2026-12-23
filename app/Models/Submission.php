@@ -24,4 +24,16 @@ class Submission extends Model
     {
         return $this->belongsTo(Classroom::class);
     }
+
+    /** @return BelongsTo<User, $this> */
+    public function student(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /** @return BelongsTo<LearningItem, $this> */
+    public function item(): BelongsTo
+    {
+        return $this->belongsTo(LearningItem::class, 'learning_item_id');
+    }
 }

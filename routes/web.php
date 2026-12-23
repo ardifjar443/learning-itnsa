@@ -56,6 +56,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/submissions/{submission}/file', [SubmissionController::class, 'download']);
 
     Route::get('/classrooms/{classroom}/grades', [GradingController::class, 'recap']);
+    Route::get('/classrooms/{classroom}/students/{user}/activity', [GradingController::class, 'activity']);
     Route::get('/classrooms/{classroom}/submissions', [GradingController::class, 'index']);
     Route::get('/classrooms/{classroom}/submissions/{submission}', [GradingController::class, 'show']);
     Route::patch('/classrooms/{classroom}/submissions/{submission}', [GradingController::class, 'update']);

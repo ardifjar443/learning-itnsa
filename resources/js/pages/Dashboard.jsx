@@ -122,7 +122,7 @@ function TeachingClass({ classroom }) {
       </p>
       <div className="row-actions card-actions">
         <Link className="btn primary" href={`${base}/submissions`}>Kiriman</Link>
-        <Link className="btn secondary" href={`${base}/grades`}>Rekap nilai</Link>
+        <Link className="btn secondary" href={`${base}/grades`}>Rekap</Link>
         <Link className="btn secondary" href={base}>Siswa</Link>
         <Link className="btn secondary" href={`${base}/materials`}>Materi</Link>
         <Link className="btn secondary" href={`${base}/roadmap`}>Roadmap</Link>

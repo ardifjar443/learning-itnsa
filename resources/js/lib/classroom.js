@@ -1,5 +1,8 @@
 import { usePage } from '@inertiajs/react';
 
+export const formatDate = (value) => new Date(value)
+  .toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
 // Awal jejak navigasi halaman kelas, sesuai peran.
 export function useClassCrumbs(classroom, canManage) {
   const { auth } = usePage().props;

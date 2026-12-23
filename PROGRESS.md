@@ -98,7 +98,7 @@ Laravel 13 mendukung PHP 8.3 dan MySQL 5.7+; versi lokal yang diperiksa kompatib
 - [x] Dashboard siswa.
 - [x] Dashboard instruktur.
 - [x] Monitoring progress per kelas/siswa.
-- [ ] Rekap nilai dan aktivitas.
+- [x] Rekap nilai dan aktivitas.
 - [x] Dashboard admin.
 
 ### Fase 7 — Hardening dan deployment LMS
@@ -559,6 +559,11 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Keputusan:** Tabel `lesson_progress` (unik per `user_id` + `learning_item_id`), berlaku lintas kelas. Latihan tetap diukur dari kiriman.
 - **Pemeriksaan:** `php artisan test` lulus (82 tes, 668 assertion); `pint` dan `build:laravel` lulus; dicek di browser dengan SQLite sementara.
 - **Database:** Atas persetujuan pengguna, migration `2026_12_23_000006` dijalankan ke `lms_kompetisi`.
+
+### 23 Desember 2026 - Rekap aktivitas siswa
+- **Hasil:** Halaman Rekap menampilkan materi selesai dan aktivitas terakhir tiap siswa; halaman rincian per siswa di `/classrooms/{classroom}/students/{user}/activity`. Hanya instruktur kelas dan admin, hanya isi kelas tersebut.
+- **File:** `app/Http/Controllers/GradingController.php`, `routes/web.php`, `resources/`, `tests/Feature/RecapTest.php`, `PROGRESS.md`. Tanpa migration.
+- **Pemeriksaan:** `php artisan test` lulus (82 tes, 685 assertion); `pint` dan `build:laravel` lulus; dicek di browser (desktop, ponsel).
 
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 

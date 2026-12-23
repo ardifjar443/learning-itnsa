@@ -47,6 +47,13 @@ class RecapTest extends TestCase
         $classroom->students()->attach([$ani->id, $budi->id]);
         $classroom->students()->attach($this->userWith(UserRole::Student, 'Keluar'), ['status' => 'inactive']);
 
+        $lesson = $module->learningItems()->create([
+            'type' => LearningItem::LESSON, 'slug' => 'm', 'title' => 'm', 'difficulty' => 'Pemula',
+            'duration' => '25 menit', 'body' => '## Isi',
+        ]);
+        $this->travelTo(now()->startOfSecond());
+        $ani->completedLessons()->attach($lesson);
+
         $submit = fn (Classroom $room, LearningItem $item, ?int $score) => $room->submissions()->create([
             'learning_item_id' => $item->id, 'user_id' => $ani->id, 'answer' => 'x',
             'submitted_at' => now(), 'score' => $score, 'graded_at' => $score === null ? null : now(),
@@ -69,14 +76,26 @@ class RecapTest extends TestCase
             ->component('Classroom/Recap')
             ->where('exercises', 3)
             ->has('students.data', 2)
+            ->where('lessons', 1)
             ->where('students.data.0', [
-                'id' => $ani->id, 'name' => 'Ani', 'submitted_count' => 3, 'graded_count' => 2, 'average_score' => 77.5,
+                'id' => $ani->id, 'name' => 'Ani', 'read_count' => 1, 'submitted_count' => 3, 'graded_count' => 2,
+                'last_activity' => now()->toIso8601String(), 'average_score' => 77.5,
             ])
+            ->where('students.data.1.last_activity', null)
             ->where('students.data.1.average_score', null));
 
         $this->get("/classrooms/{$classroom->id}/submissions?student={$budi->id}")
             ->assertInertia(fn (Assert $page) => $page->has('submissions.data', 0));
         $this->get("/classrooms/{$classroom->id}/submissions?student={$ani->id}")
             ->assertInertia(fn (Assert $page) => $page->has('submissions.data', 4));
+
+        $activity = fn (User $student) => "/classrooms/{$classroom->id}/students/{$student->id}/activity";
+        $this->get($activity($ani))->assertInertia(fn (Assert $page) => $page
+            ->component('Classroom/Activity')
+            ->where('modules', [['title' => 'Linux', 'lessons' => 1, 'read' => 1]])
+            // Satu materi selesai dan tiga kiriman; draf dan kelas lain tidak ikut.
+            ->has('events', 4));
+        $this->get($activity($this->userWith(UserRole::Student)))->assertNotFound();
+        $this->actingAs($ani)->get($activity($ani))->assertForbidden();
     }
 }

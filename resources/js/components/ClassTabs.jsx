@@ -8,7 +8,7 @@ export function ClassTabs({ classroom, active, canManage }) {
     ['materials', `${base}/materials`, 'Materi', BookOpen],
     ['roadmap', `${base}/roadmap`, 'Roadmap', Map],
     canManage && ['submissions', `${base}/submissions`, 'Kiriman', Inbox],
-    canManage && ['grades', `${base}/grades`, 'Rekap nilai', BarChart3],
+    canManage && ['grades', `${base}/grades`, 'Rekap', BarChart3],
     canManage && ['students', base, 'Siswa', Users],
   ].filter(Boolean);
 

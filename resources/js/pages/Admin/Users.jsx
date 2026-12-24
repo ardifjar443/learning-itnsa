@@ -1,5 +1,5 @@
-import { useForm, usePage } from '@inertiajs/react';
-import { Pencil } from 'lucide-react';
+import { router, useForm, usePage } from '@inertiajs/react';
+import { Pencil, Send } from 'lucide-react';
 import { useState } from 'react';
 import { DeleteButton } from '../../components/DeleteButton';
 import { Dialog, DialogActions } from '../../components/Dialog';
@@ -67,7 +67,14 @@ export default function Users({ users, roles, filters }) {
                 <p>{user.email}</p>
               </div>
               {user.roles.map((role) => <span key={role} className="badge">{roleNames[role]}</span>)}
+              {user.pending && <span className="badge warn">Belum aktivasi</span>}
               <div className="row-actions">
+                {user.pending && (
+                  <button type="button" className="btn secondary"
+                    onClick={() => router.post(`/admin/users/${user.id}/invite`, {}, { preserveScroll: true })}>
+                    <Send size={15} aria-hidden="true" /> Kirim ulang
+                  </button>
+                )}
                 <button type="button" className="btn secondary" onClick={() => show(user)}>
                   <Pencil size={15} aria-hidden="true" /> Ubah
                 </button>
@@ -81,8 +88,9 @@ export default function Users({ users, roles, filters }) {
 
       <Dialog open={open} title={editing ? 'Ubah akun' : 'Tambah akun'} hint={editing?.email} onClose={() => setOpen(false)}>
         <form onSubmit={submit} className="form-stack">
-          {input('name', 'Nama', { required: true, maxLength: 255 })}
           {input('email', 'Email', { required: true, type: 'email', autoComplete: 'off' })}
+          {input('name', editing ? 'Nama' : 'Nama (opsional)', { required: Boolean(editing), maxLength: 255 },
+            editing ? undefined : 'Pemilik akun bisa mengisinya sendiri saat aktivasi.')}
           <fieldset className="checks stacked">
             <legend>Peran</legend>
             {roles.map((role) => (
@@ -94,12 +102,16 @@ export default function Users({ users, roles, filters }) {
             ))}
             <FieldError message={rolesError} />
           </fieldset>
-          {input('password', editing ? 'Password baru' : 'Password awal',
-            { required: !editing, type: 'password', autoComplete: 'new-password' },
-            editing ? 'Kosongkan jika tidak diganti.' : 'Minimal 8 karakter.')}
-          {(!editing || data.password) && input('password_confirmation', 'Ulangi password',
-            { required: true, type: 'password', autoComplete: 'new-password' })}
-          <DialogActions processing={processing} onCancel={() => setOpen(false)} />
+          {editing ? (
+            <>
+              {input('password', 'Password baru', { type: 'password', autoComplete: 'new-password' },
+                'Kosongkan jika tidak diganti.')}
+              {data.password && input('password_confirmation', 'Ulangi password',
+                { required: true, type: 'password', autoComplete: 'new-password' })}
+            </>
+          ) : <p className="muted small">Tautan aktivasi dikirim ke email ini. Pemiliknya membuat password sendiri.</p>}
+          <DialogActions processing={processing} onCancel={() => setOpen(false)}
+            label={editing ? 'Simpan' : 'Daftarkan dan kirim email'} />
         </form>
       </Dialog>
     </Page>

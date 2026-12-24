@@ -15,7 +15,7 @@ export default function Login() {
     <div className="auth">
       <Head title="Masuk" />
       <h1>Masuk ke kelas Anda</h1>
-      <p className="lead">Pakai email dan password yang diberikan admin.</p>
+      <p className="lead">Akun baru? Buka dulu tautan aktivasi yang dikirim ke email Anda.</p>
       <form onSubmit={submit} className="form-stack">
         <Field label="Email">
           <input type="email" autoComplete="username" required autoFocus

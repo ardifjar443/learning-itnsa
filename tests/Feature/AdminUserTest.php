@@ -71,7 +71,9 @@ class AdminUserTest extends TestCase
         $user = User::firstWhere('email', 'siswa.baru@example.test');
         $this->assertTrue($user->hasRole(UserRole::Instructor));
         $this->assertTrue($user->hasRole(UserRole::Student));
-        $this->assertTrue(Hash::check('rahasia-uji-123', $user->password));
+        // Password kiriman admin diabaikan: pemiliknya yang membuat.
+        $this->assertFalse(Hash::check('rahasia-uji-123', $user->password));
+        $this->assertNotNull($user->invited_at);
     }
 
     public function test_input_tidak_valid_ditolak(): void
@@ -80,7 +82,7 @@ class AdminUserTest extends TestCase
 
         $this->post('/admin/users', $this->payload(['roles' => []]))->assertSessionHasErrors('roles');
         $this->post('/admin/users', $this->payload(['roles' => ['root']]))->assertSessionHasErrors('roles.0');
-        $this->post('/admin/users', $this->payload(['password_confirmation' => 'beda']))->assertSessionHasErrors('password');
+        $this->post('/admin/users', $this->payload(['email' => 'bukan-email']))->assertSessionHasErrors('email');
         $this->assertDatabaseCount('users', 1);
     }
 

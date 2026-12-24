@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\UserRole;
 use App\Models\Classroom;
 use App\Models\User;
+use App\Support\Invitation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,10 +13,9 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
-// Daftarkan banyak siswa: satu baris "Nama, email". Hanya admin yang boleh membuat akun baru.
+// Daftarkan banyak siswa: satu baris "email" atau "Nama, email". Hanya admin yang boleh membuat akun baru.
 class StudentImportController extends Controller
 {
     private const MAX_LINES = 100;
@@ -44,7 +44,7 @@ class StudentImportController extends Controller
                 isset($seen[$email]) => 'email ditulis dua kali',
                 $user && ! $user->roleAssignments->contains('role', UserRole::Student) => 'akun ini bukan siswa',
                 ! $user && ! $isAdmin => 'belum punya akun, minta admin membuatnya',
-                ! $user && ($name === '' || mb_strlen($name) > 255) => 'nama wajib diisi untuk akun baru',
+                ! $user && mb_strlen($name) > 255 => 'nama terlalu panjang',
                 default => null,
             };
             $seen[$email] = true;
@@ -52,7 +52,7 @@ class StudentImportController extends Controller
             if ($problem) {
                 $errors[] = "Baris {$line}: {$problem}.";
             } elseif (! $user) {
-                $new[$email] = $name;
+                $new[$email] = $name === '' ? Str::before($email, '@') : $name;
             }
         }
 
@@ -61,31 +61,27 @@ class StudentImportController extends Controller
             $this->fail($errors);
         }
 
-        $password = $new
-            ? $request->validate(['password' => ['required', 'string', Password::defaults()]], [
-                'password.required' => 'Isi password awal untuk akun baru.',
-                'password.min' => 'Password awal minimal :min karakter.',
-            ])['password']
-            : null;
-
-        DB::transaction(function () use ($classroom, $users, $new, $password) {
+        $invited = DB::transaction(function () use ($classroom, $users, $new) {
             $ids = $users->pluck('id')->all();
-            // Di-hash sekali saja: bcrypt per akun terlalu lambat untuk satu kelas.
-            $hash = $new ? Hash::make($password) : null;
+            $invited = [];
+            // Password acak yang tidak diketahui siapa pun; di-hash sekali saja agar impor tidak lambat.
+            $hash = $new ? Hash::make(Str::random(40)) : null;
 
             foreach ($new as $email => $name) {
-                $user = User::create([
-                    'name' => $name, 'email' => $email, 'password' => $hash, 'must_change_password' => true,
-                ]);
+                $user = User::create(['name' => $name, 'email' => $email, 'password' => $hash, 'invited_at' => now()]);
                 $user->roleAssignments()->create(['role' => UserRole::Student]);
                 $ids[] = $user->id;
+                $invited[] = $user;
             }
 
             // Anggota nonaktif diaktifkan lagi.
             $classroom->students()->syncWithoutDetaching(array_fill_keys($ids, ['status' => 'active']));
+
+            return $invited;
         });
 
-        return back()->with('success', 'Impor selesai.');
+        return back()->with('success', Invitation::send($invited) ? 'Impor selesai.'
+            : 'Impor selesai, tetapi email aktivasi gagal dikirim. Admin bisa mengirim ulang dari menu Akun.');
     }
 
     // Pemisah koma, titik koma, atau tab (tempel dari spreadsheet). Email selalu kolom terakhir.

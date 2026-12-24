@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DeletionController;
 use App\Http\Controllers\Admin\LearningItemController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\ActivationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClassroomMaterialController;
 use App\Http\Controllers\ClassroomStudentController;
@@ -37,6 +38,9 @@ if (app()->environment('local', 'testing')) {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store']);
+    Route::get('/aktivasi/{user}', [ActivationController::class, 'show'])->name('activation');
+    // Longgar: satu kelas bisa mengaktifkan bersamaan dari satu IP.
+    Route::post('/aktivasi/{user}', [ActivationController::class, 'store'])->middleware('throttle:60,1');
 });
 
 Route::middleware(['auth', ForcePasswordChange::class])->group(function () {
@@ -79,6 +83,7 @@ Route::middleware(['auth', ForcePasswordChange::class])->group(function () {
         Route::resource('users', UserController::class)->only(['index', 'store', 'update']);
         Route::resource('classrooms', ClassroomController::class)->only(['index', 'store', 'update']);
         Route::resource('modules', ModuleController::class)->only(['store', 'update']);
+        Route::post('users/{user}/invite', [UserController::class, 'invite'])->middleware('throttle:30,1');
         Route::delete('users/{user}', [DeletionController::class, 'user']);
         Route::delete('classrooms/{classroom}', [DeletionController::class, 'classroom']);
         Route::delete('modules/{module}', [DeletionController::class, 'module']);

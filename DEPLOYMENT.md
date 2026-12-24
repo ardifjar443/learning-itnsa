@@ -163,6 +163,36 @@ Simpan juga salinan `lms/.env` di tempat aman.
 
 ---
 
+# Email aktivasi akun (Brevo)
+
+Admin hanya mendaftarkan email. Pemiliknya menerima tautan (berlaku 7 hari), lalu membuat nama dan password sendiri.
+
+1. Di Brevo, verifikasi alamat pengirim (menu **Senders**) dan buat **API key** (bukan SMTP key).
+2. Isi `.env` di server (jangan di-commit):
+
+```
+APP_NAME="LMS LKS TJK"
+APP_URL=http://127.0.0.1:8000
+MAIL_FROM_ADDRESS="alamat-yang-diverifikasi"
+BREVO_API_KEY="..."
+```
+
+`APP_URL` menjadi awalan tautan di email, jadi harus alamat yang bisa dibuka penerima. `127.0.0.1` hanya bisa dibuka di komputer server.
+
+3. Jalankan `php artisan migrate` (menambah kolom `users.invited_at`), lalu `php artisan config:clear`.
+
+Di Wasmer, simpan sebagai secret lalu unggah ulang:
+
+```powershell
+wasmer app secrets create BREVO_API_KEY "..."
+```
+
+```powershell
+wasmer app secrets create MAIL_FROM_ADDRESS "..."
+```
+
+Kalau Brevo mengaktifkan pembatasan IP (**Authorised IPs**), IP server harus didaftarkan atau pembatasannya dimatikan. Email yang gagal tidak menghapus akun: tekan **Kirim ulang** di menu Akun. Penyebab gagalnya tercatat di log (`status` dan `code` dari Brevo).
+
 # Uji coba di Wasmer (wasmer.app)
 
 Status: **belum pernah dicoba di server**. Disusun dari dokumentasi Wasmer pada 23 Desember 2026.

@@ -61,7 +61,7 @@ function Pick({ classroom, candidates, close }) {
 // Tempel banyak siswa sekaligus. Akun baru hanya bisa dibuat admin.
 function AddMany({ classroom, close }) {
   const isAdmin = usePage().props.auth.user.isAdmin;
-  const { data, setData, post, processing, errors } = useForm({ list: '', password: '' });
+  const { data, setData, post, processing, errors } = useForm({ list: '' });
 
   function submit(event) {
     event.preventDefault();
@@ -71,16 +71,10 @@ function AddMany({ classroom, close }) {
   return (
     <form className="form-stack" onSubmit={submit}>
       <Field label="Daftar siswa" error={errors.list}
-        hint={isAdmin ? 'Satu per baris: Nama, email. Bisa ditempel dari spreadsheet.' : 'Satu email akun siswa per baris.'}>
+        hint={isAdmin ? 'Satu per baris: email, atau Nama, email. Akun baru dikirimi tautan aktivasi.' : 'Satu email akun siswa per baris.'}>
         <textarea rows={10} required value={data.list} onChange={(event) => setData('list', event.target.value)}
           placeholder={isAdmin ? 'Ani Putri, ani@sekolah.sch.id' : 'ani@sekolah.sch.id'} />
       </Field>
-      {isAdmin && (
-        <Field label="Password awal untuk akun baru" hint="Dipakai semua akun baru. Siswa wajib menggantinya saat login pertama." error={errors.password}>
-          <input type="password" autoComplete="new-password" value={data.password}
-            onChange={(event) => setData('password', event.target.value)} />
-        </Field>
-      )}
       <DialogActions processing={processing} onCancel={close} label="Impor" />
     </form>
   );

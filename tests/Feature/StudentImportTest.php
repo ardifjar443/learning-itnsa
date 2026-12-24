@@ -7,7 +7,6 @@ use App\Models\Classroom;
 use App\Models\Competition;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class StudentImportTest extends TestCase
@@ -40,28 +39,28 @@ class StudentImportTest extends TestCase
             ->post($url, ['list' => $list])->assertForbidden();
 
         // Instruktur tidak boleh membuat akun; tidak ada baris yang diproses.
-        $this->actingAs($instructor)->post($url, ['list' => $list, 'password' => 'password-awal'])
+        $this->actingAs($instructor)->post($url, ['list' => $list])
             ->assertSessionHasErrors(['list' => 'Baris 1: belum punya akun, minta admin membuatnya.']);
         $this->assertDatabaseMissing('users', ['email' => 'ani@example.test']);
         $this->post($url, ['list' => 'lama@example.test'])->assertSessionHasNoErrors();
         $this->assertDatabaseHas('classroom_student', ['user_id' => $old->id, 'status' => 'active']);
 
-        $this->actingAs($admin)->post($url, ['list' => $list])->assertSessionHasErrors('password');
-        $this->post($url, ['list' => "Guru, guru@example.test\nX, bukan-email\nbaru@example.test"])
+        $this->actingAs($admin)->post($url, ['list' => "Guru, guru@example.test\nX, bukan-email\nbaru@example.test"])
             ->assertSessionHasErrors('list');
         $this->assertDatabaseCount('classroom_student', 1);
 
-        $this->post($url, ['list' => $list, 'password' => 'password-awal'])->assertSessionHasNoErrors();
+        $this->post($url, ['list' => $list])->assertSessionHasNoErrors();
         $ani = User::where('email', 'ani@example.test')->firstOrFail();
         $this->assertSame('Ani Putri', $ani->name);
         $this->assertTrue($ani->hasRole(UserRole::Student));
-        $this->assertTrue(Hash::check('password-awal', $ani->password));
+        $this->assertNotNull($ani->invited_at);
         // Akun lama tidak diubah namanya maupun passwordnya.
         $this->assertSame('Lama', $old->fresh()->name);
         $this->assertDatabaseCount('classroom_student', 2);
         $this->assertFalse((bool) $old->fresh()->must_change_password);
 
-        // Akun baru tertahan di halaman ganti password sampai passwordnya diganti.
+        // Akun lama berpassword bersama tetap tertahan sampai passwordnya diganti.
+        $ani->update(['password' => 'password-awal', 'must_change_password' => true]);
         $this->flushSession();
         $this->withoutVite()->actingAs($ani);
         $this->get('/dashboard')->assertRedirect('/password');

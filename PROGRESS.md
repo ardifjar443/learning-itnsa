@@ -638,6 +638,13 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Isian email diganti daftar siswa terdaftar yang belum aktif di kelas: cari, centang, atau pilih semua. "Banyak sekaligus" tetap untuk akun baru.
 - **Pemeriksaan:** `php artisan test` lulus (93 tes, 949 assertion); `pint` dan `build:laravel` lulus; dicek di browser. Tanpa migration.
 
+### 24 Desember 2026 - Aktivasi akun lewat email (Brevo)
+- Admin mendaftarkan email (nama opsional); akun menerima tautan bertanda tangan, berlaku 7 hari, sekali pakai. Berlaku untuk semua peran, termasuk impor siswa. Password awal bersama dihapus dari form.
+- Akun yang belum aktif: badge "Belum aktivasi" dan tombol **Kirim ulang** di menu Akun. Mengganti emailnya mengirim tautan baru; admin yang mengisi password langsung mengaktifkan.
+- Pengiriman lewat API Brevo (`app/Support/Invitation.php`), tanpa paket tambahan. Butuh `BREVO_API_KEY`, `MAIL_FROM_ADDRESS`, `APP_URL` (lihat DEPLOYMENT.md).
+- Migration `2026_12_24_000010` (`users.invited_at`): **belum dijalankan di database asli**.
+- **Pemeriksaan:** `php artisan test` lulus (95 tes); `build:laravel` lulus; aktivasi dan pesan gagal kirim dicek di browser. **Pengiriman asli ke Brevo belum dicoba.**
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

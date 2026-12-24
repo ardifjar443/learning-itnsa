@@ -679,6 +679,13 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; dicek di desktop dan 375 px.
 - Phase 3 selesai. Phase 4 (tinjauan kualitas) menunggu persetujuan.
 
+### 24 Desember 2026 - UI/UX Phase 4: tinjauan kualitas
+- Diperiksa otomatis: tamu, admin, instruktur, siswa (375 px sampai 1280 px, terang dan gelap) untuk gulir samping, urutan judul, id ganda, kontrol tanpa nama, teks <12 px, dan kontras.
+- Diperbaiki: label bahasa blok kode (kontras 1,76), teks <12 px (diagram, tabel kode, jalur belajar, cincin progres), menu HP kini tertutup dengan Escape.
+- Diuji: dialog (Escape, fokus kembali), daftar isi modul, zoom topologi.
+- **Belum diperiksa:** pembaca layar, tombol "Salin" (papan klip tidak bisa diuji otomatis), perangkat sentuh asli, halaman aktivasi, dan teks di dalam gambar diagram (masih <12 px, bisa diperbesar).
+- **Belum dikerjakan (temuan audit):** ukuran bundel, berkas tak terpakai, warna tertanam, `name`/`spellCheck`.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

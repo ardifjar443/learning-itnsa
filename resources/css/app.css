@@ -187,7 +187,7 @@
     .path li::before { content: ''; @apply absolute top-1 left-0 size-4 rounded-full border-[3px] border-accent bg-surface; }
     .path li.now::before { @apply border-gold bg-gold; }
     .path li strong { @apply block leading-snug; }
-    .path li small { @apply text-muted; }
+    .path li small { @apply text-xs text-muted; }
     .guest-section { @apply border-t border-line py-12; }
     .catalog { @apply mt-5 grid gap-x-10 gap-y-2 md:grid-cols-2; }
     .catalog details { @apply border-b border-line py-3; }
@@ -413,7 +413,7 @@
     .ring::before { content: ''; @apply absolute inset-2.5 rounded-full bg-surface; }
     .ring span { @apply relative flex flex-col items-center leading-tight; }
     .ring strong { @apply text-2xl font-semibold tabular-nums; }
-    .ring small { @apply text-[11px] text-muted; }
+    .ring small { @apply text-xs text-muted; }
     .activity div { @apply flex items-center justify-between gap-3 px-1 py-2; }
     .activity span { @apply flex-1; }
     .feed li { @apply border-t border-line first:border-t-0; }

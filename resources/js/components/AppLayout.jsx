@@ -54,6 +54,16 @@ export default function AppLayout({ children }) {
     setOpen(false);
   }, [url]);
 
+  // Menu di HP bisa ditutup dengan Escape.
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const close = (event) => event.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', close);
+
+    return () => window.removeEventListener('keydown', close);
+  }, [open]);
+
   if (!auth.user) {
     return (
       <div className="guest">

@@ -34,7 +34,9 @@
 .markdown-scope .markdown { font-size: 16px; line-height: 1.7; }
 .markdown-scope .markdown :is(p, ul, ol) { max-width: 72ch; }
 .markdown-scope .markdown a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.markdown-scope .code-lang { font-size: 12px; }
+.markdown-scope .code-lang { font-size: 12px; color: var(--code-text); }
+/* Teks antarmuka minimal 12 px; tulisan di dalam diagram mengikuti skala zoom. */
+.markdown-scope :is(.topology-badge, .topology-hint, .topology-zoom-controls span, .topology-legend-item, .copy-btn, td code) { font-size: 12px; }
 
 /* Preflight Tailwind menghapus penanda daftar. */
 .markdown-scope .markdown ul { list-style: disc; }

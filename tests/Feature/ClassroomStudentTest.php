@@ -59,7 +59,7 @@ class ClassroomStudentTest extends TestCase
         foreach ([$other, $student] as $user) {
             $this->actingAs($user);
             $this->get("/classrooms/{$classroom->id}")->assertForbidden();
-            $this->post("/classrooms/{$classroom->id}/students", ['email' => $student->email])->assertForbidden();
+            $this->post("/classrooms/{$classroom->id}/students", ['user_ids' => [$student->id]])->assertForbidden();
             $this->patch("/classrooms/{$classroom->id}/students/{$student->id}", ['status' => 'inactive'])
                 ->assertForbidden();
         }
@@ -76,19 +76,22 @@ class ClassroomStudentTest extends TestCase
         $url = "/classrooms/{$classroom->id}/students";
         $this->actingAs($instructor);
 
-        $this->post($url, ['email' => $student->email])->assertSessionHasNoErrors();
-        $this->post($url, ['email' => $student->email])->assertSessionHasErrors('email');
+        $this->get("/classrooms/{$classroom->id}")->assertInertia(fn (Assert $page) => $page
+            ->has('candidates', 1)->where('candidates.0.id', $student->id));
+        $this->post($url, ['user_ids' => []])->assertSessionHasErrors('user_ids');
+        $this->post($url, ['user_ids' => [$student->id]])->assertSessionHasNoErrors();
 
         $this->patch("{$url}/{$student->id}", ['status' => 'inactive'])->assertSessionHasNoErrors();
         $this->assertDatabaseHas('classroom_student', ['user_id' => $student->id, 'status' => 'inactive']);
 
-        $this->post($url, ['email' => $student->email])->assertSessionHasNoErrors();
+        $this->post($url, ['user_ids' => [$student->id]])->assertSessionHasNoErrors();
         $this->assertDatabaseHas('classroom_student', ['user_id' => $student->id, 'status' => 'active']);
         $this->assertDatabaseCount('classroom_student', 1);
 
         $this->get("/classrooms/{$classroom->id}")->assertInertia(fn (Assert $page) => $page
             ->component('Instructor/Students')
             ->has('students.data', 1)
+            ->has('candidates', 0)
             ->missing('students.data.0.password'));
     }
 
@@ -98,8 +101,9 @@ class ClassroomStudentTest extends TestCase
         $classroom = $this->classroom('A', $instructor);
         $this->actingAs($instructor);
 
-        foreach ([$this->userWith(UserRole::Admin)->email, 'tidak.ada@example.test'] as $email) {
-            $this->post("/classrooms/{$classroom->id}/students", ['email' => $email])->assertSessionHasErrors('email');
+        foreach ([$this->userWith(UserRole::Admin)->id, 999999] as $id) {
+            $this->post("/classrooms/{$classroom->id}/students", ['user_ids' => [$id]])
+                ->assertSessionHasErrors('user_ids.0');
         }
 
         $outsider = $this->userWith(UserRole::Student);

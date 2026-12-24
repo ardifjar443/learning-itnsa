@@ -634,6 +634,10 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - **Pemeriksaan:** `php artisan test` lulus (93 tes, 937 assertion); `pint` dan `build:laravel` lulus; keduanya dicek di browser.
 - Migration 000009 sudah dijalankan di database lokal.
 
+### 24 Desember 2026 - Tambah siswa dari daftar
+- Isian email diganti daftar siswa terdaftar yang belum aktif di kelas: cari, centang, atau pilih semua. "Banyak sekaligus" tetap untuk akun baru.
+- **Pemeriksaan:** `php artisan test` lulus (93 tes, 949 assertion); `pint` dan `build:laravel` lulus; dicek di browser. Tanpa migration.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

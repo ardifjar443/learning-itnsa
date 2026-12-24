@@ -9,7 +9,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,6 +30,11 @@ class ClassroomStudentController extends Controller
         Gate::authorize('manageStudents', $classroom);
 
         return Inertia::render('Instructor/Students', [
+            // Siswa terdaftar yang belum aktif di kelas ini, untuk dipilih.
+            // shortcut: dikirim semua dan dicari di browser; pindahkan pencarian ke server bila siswa sudah ribuan.
+            'candidates' => User::whereHas('roleAssignments', fn ($query) => $query->where('role', UserRole::Student))
+                ->whereNotIn('id', $classroom->students()->wherePivot('status', 'active')->pluck('users.id'))
+                ->orderBy('name')->orderBy('id')->get(['id', 'name', 'email']),
             'classroom' => [
                 'id' => $classroom->id,
                 'name' => $classroom->name,
@@ -51,23 +55,19 @@ class ClassroomStudentController extends Controller
     {
         Gate::authorize('manageStudents', $classroom);
 
-        $email = $request->validate(['email' => ['required', 'string', 'email']])['email'];
-        $student = User::where('email', $email)
-            ->whereHas('roleAssignments', fn ($query) => $query->where('role', UserRole::Student))
-            ->first();
-
-        if (! $student) {
-            throw ValidationException::withMessages(['email' => 'Tidak ada akun siswa dengan email tersebut.']);
-        }
-
-        if ($classroom->students()->whereKey($student->id)->wherePivot('status', 'active')->exists()) {
-            throw ValidationException::withMessages(['email' => 'Siswa ini sudah ada di kelas.']);
-        }
+        $ids = $request->validate([
+            'user_ids' => ['required', 'array', 'max:500'],
+            'user_ids.*' => ['integer', 'distinct', Rule::exists('user_roles', 'user_id')
+                ->where('role', UserRole::Student->value)],
+        ], [
+            'user_ids.required' => 'Pilih minimal satu siswa.',
+            'user_ids.*.exists' => 'Ada akun yang bukan siswa. Muat ulang halaman.',
+        ])['user_ids'];
 
         // Baris nonaktif yang lama diaktifkan lagi.
-        $classroom->students()->syncWithoutDetaching([$student->id => ['status' => 'active']]);
+        $classroom->students()->syncWithoutDetaching(array_fill_keys($ids, ['status' => 'active']));
 
-        return back()->with('success', 'Siswa ditambahkan.');
+        return back()->with('success', count($ids).' siswa ditambahkan.');
     }
 
     public function update(Request $request, Classroom $classroom, User $user): RedirectResponse

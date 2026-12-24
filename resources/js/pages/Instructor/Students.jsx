@@ -2,12 +2,20 @@ import { router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { ClassTabs } from '../../components/ClassTabs';
 import { Dialog, DialogActions } from '../../components/Dialog';
-import { AddButton, Empty, Field, Page, Pager } from '../../components/Page';
+import { AddButton, Empty, Field, FieldError, Page, Pager } from '../../components/Page';
 import { useClassCrumbs } from '../../lib/classroom';
 
-// Satu siswa lewat email.
-function AddOne({ classroom, close }) {
-  const { data, setData, post, processing, errors } = useForm({ email: '' });
+// Pilih dari akun siswa yang sudah terdaftar.
+function Pick({ classroom, candidates, close }) {
+  const { data, setData, post, processing, errors } = useForm({ user_ids: [] });
+  const [query, setQuery] = useState('');
+  const needle = query.trim().toLowerCase();
+  const shown = candidates.filter((student) => `${student.name} ${student.email}`.toLowerCase().includes(needle));
+  const chosen = data.user_ids;
+  const allShown = shown.length > 0 && shown.every((student) => chosen.includes(student.id));
+
+  const toggle = (ids, on) => setData('user_ids',
+    on ? [...new Set([...chosen, ...ids])] : chosen.filter((id) => !ids.includes(id)));
 
   function submit(event) {
     event.preventDefault();
@@ -16,10 +24,36 @@ function AddOne({ classroom, close }) {
 
   return (
     <form className="form-stack" onSubmit={submit}>
-      <Field label="Email akun siswa" hint="Akunnya harus sudah ada." error={errors.email}>
-        <input type="email" required value={data.email} onChange={(event) => setData('email', event.target.value)} />
-      </Field>
-      <DialogActions processing={processing} onCancel={close} label="Tambahkan" />
+      {candidates.length === 0 ? (
+        <p className="muted">Semua siswa terdaftar sudah ada di kelas ini. Untuk akun baru, pakai Banyak sekaligus.</p>
+      ) : (
+        <>
+          <Field label="Cari siswa">
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+              placeholder="Nama atau email" />
+          </Field>
+          <div className="checks stacked">
+            {shown.length > 1 && (
+              <label>
+                <input type="checkbox" checked={allShown}
+                  onChange={(event) => toggle(shown.map((student) => student.id), event.target.checked)} />
+                <strong>Pilih semua ({shown.length})</strong>
+              </label>
+            )}
+            {shown.map((student) => (
+              <label key={student.id}>
+                <input type="checkbox" checked={chosen.includes(student.id)}
+                  onChange={(event) => toggle([student.id], event.target.checked)} />
+                <span>{student.name} <small className="muted">{student.email}</small></span>
+              </label>
+            ))}
+            {shown.length === 0 && <p className="muted small">Tidak ada yang cocok.</p>}
+          </div>
+        </>
+      )}
+      <FieldError message={errors.user_ids ?? errors['user_ids.0']} />
+      <DialogActions processing={processing} onCancel={close}
+        label={chosen.length ? `Tambahkan ${chosen.length} siswa` : 'Tambahkan'} />
     </form>
   );
 }
@@ -52,7 +86,7 @@ function AddMany({ classroom, close }) {
   );
 }
 
-export default function Students({ classroom, students }) {
+export default function Students({ classroom, students, candidates }) {
   const crumbs = useClassCrumbs(classroom, true);
   const [mode, setMode] = useState(null);
   const close = () => setMode(null);
@@ -67,7 +101,7 @@ export default function Students({ classroom, students }) {
       <ClassTabs classroom={classroom} active="students" canManage />
 
       <div className="list-panel">
-        {students.data.length === 0 && <Empty title="Belum ada siswa">Tambahkan satu per satu atau tempel daftarnya.</Empty>}
+        {students.data.length === 0 && <Empty title="Belum ada siswa">Pilih dari daftar siswa atau tempel daftar baru.</Empty>}
         <ul>
           {students.data.map((student) => (
             <li key={student.id}>
@@ -92,7 +126,7 @@ export default function Students({ classroom, students }) {
       <Dialog open={mode !== null} title="Tambah siswa" onClose={close}>
         <div className="px-5 pt-4">
           <div className="segmented" role="group" aria-label="Cara menambah">
-            {[['one', 'Satu siswa'], ['many', 'Banyak sekaligus']].map(([value, label]) => (
+            {[['one', 'Pilih siswa'], ['many', 'Banyak sekaligus']].map(([value, label]) => (
               <button key={value} type="button" className={mode === value ? 'active' : undefined}
                 aria-pressed={mode === value} onClick={() => setMode(value)}>
                 {label}
@@ -100,7 +134,7 @@ export default function Students({ classroom, students }) {
             ))}
           </div>
         </div>
-        {mode === 'many' ? <AddMany classroom={classroom} close={close} /> : <AddOne classroom={classroom} close={close} />}
+        {mode === 'many' ? <AddMany classroom={classroom} close={close} /> : <Pick classroom={classroom} candidates={candidates} close={close} />}
       </Dialog>
     </Page>
   );

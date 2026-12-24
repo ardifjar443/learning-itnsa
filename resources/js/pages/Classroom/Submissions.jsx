@@ -16,7 +16,7 @@ export default function Submissions({ classroom, submissions }) {
           {submissions.data.map((submission) => (
             <li key={submission.id}>
               <div>
-                <h3>{submission.student.name}</h3>
+                <h2>{submission.student.name}</h2>
                 <p className="muted small">
                   {submission.item.title} · {new Date(submission.submitted_at).toLocaleString('id-ID')} ·{' '}
                   {submission.graded_at ? `Nilai ${submission.score}` : 'Belum dinilai'}

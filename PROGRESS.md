@@ -655,7 +655,12 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Checklist materi bisa dicentang; disimpan di browser per akun dan materi.
 - **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; dicek di browser sebagai siswa (desktop, HP, mode gelap). `src/` tidak diubah.
 
- — Kerjakan Hanya Ini
+### 24 Desember 2026 - UI/UX Phase 3 (2/6): token dan komponen dasar
+- Token `--field-line` untuk batas isian; warna tingkat roadmap dan penanda latihan digelapkan.
+- Tautan "Lewati ke isi"; urutan judul tidak melompat; fokus ke isian galat pertama; sasaran sentuh 44 px; `theme-color`; font dimuat lewat `<link>`; `…`.
+- **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; 14 halaman tanpa lompatan judul dan tanpa gulir samping di 375 px. Sasaran sentuh belum diuji di perangkat sentuh.
+
+## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**
 

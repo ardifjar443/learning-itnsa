@@ -68,7 +68,7 @@ export default function Classrooms({ classrooms, competitions, instructors, modu
           {classrooms.data.map((classroom) => (
             <li key={classroom.id}>
               <div className="item-main">
-                <h3>{classroom.name} · {classroom.period}</h3>
+                <h2>{classroom.name} · {classroom.period}</h2>
                 <p>{classroom.competition.name}. Instruktur: {classroom.instructors.map((user) => user.name).join(', ') || 'belum ada'}</p>
                 <p>Modul: {classroom.modules.map((module) => module.title).join(', ') || 'belum dipilih'}</p>
                 {!classroom.competition.is_active && (

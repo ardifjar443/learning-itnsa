@@ -92,7 +92,7 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
         {item.tools && <p className="notice">Alat: {item.tools}</p>}
 
         <div className="card">
-          <Suspense fallback={<p className="muted">Memuat materi...</p>}>
+          <Suspense fallback={<p className="muted">Memuat materi…</p>}>
             {/* Centangan disimpan di browser ini saja, terpisah per akun dan materi. */}
             <MarkdownPreview key={item.id} content={item.body} onHeadings={onHeadings}
               checklistKey={`lms-cek-${userId}-${item.id}`} />

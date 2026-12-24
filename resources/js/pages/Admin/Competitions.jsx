@@ -62,7 +62,7 @@ export default function Competitions({ competitions }) {
           {competitions.map((competition) => (
             <li key={competition.id}>
               <div className="item-main">
-                <h3>{competition.name}</h3>
+                <h2>{competition.name}</h2>
                 <p>{competition.description || competition.slug}</p>
               </div>
               <span className={`badge ${competition.is_active ? 'good' : 'warn'}`}>

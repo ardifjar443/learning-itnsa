@@ -53,7 +53,7 @@ export default function Modules({ modules, competitions }) {
           {modules.map((module) => (
             <li key={module.id}>
               <div className="item-main">
-                <h3><Link href={`/admin/modules/${module.id}`}>{module.title}</Link></h3>
+                <h2><Link href={`/admin/modules/${module.id}`}>{module.title}</Link></h2>
                 <p>{module.competition.name}, {module.learning_items_count} materi dan latihan</p>
               </div>
               <div className="row-actions">

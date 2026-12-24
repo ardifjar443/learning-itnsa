@@ -63,7 +63,7 @@ export default function Users({ users, roles, filters }) {
             <li key={user.id}>
               <span className="avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>
               <div className="item-main">
-                <h3>{user.name}</h3>
+                <h2>{user.name}</h2>
                 <p>{user.email}</p>
               </div>
               {user.roles.map((role) => <span key={role} className="badge">{roleNames[role]}</span>)}

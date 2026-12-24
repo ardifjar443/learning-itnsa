@@ -29,7 +29,7 @@ export default function Login() {
           <label><input type="checkbox" checked={show} onChange={(event) => setShow(event.target.checked)} /> Tampilkan password</label>
         </div>
         <FieldError message={errors.email || errors.password} />
-        <button type="submit" disabled={processing} className="btn primary large">{processing ? 'Memeriksa...' : 'Masuk'}</button>
+        <button type="submit" disabled={processing} className="btn primary large">{processing ? 'Memeriksa…' : 'Masuk'}</button>
         <p className="hint">Lupa password? Minta admin menggantinya.</p>
       </form>
     </div>

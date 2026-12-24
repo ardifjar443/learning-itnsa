@@ -39,7 +39,7 @@ export function DialogActions({ processing, onCancel, label = 'Simpan' }) {
   return (
     <footer className="dialog-foot">
       <button type="button" className="btn secondary" onClick={onCancel}>Batal</button>
-      <button type="submit" className="btn primary" disabled={processing}>{processing ? 'Menyimpan...' : label}</button>
+      <button type="submit" className="btn primary" disabled={processing}>{processing ? 'Menyimpan…' : label}</button>
     </footer>
   );
 }

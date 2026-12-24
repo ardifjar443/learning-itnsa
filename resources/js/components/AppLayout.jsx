@@ -11,6 +11,7 @@ function useTheme() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07111d' : '#f3f7fb');
     try {
       localStorage.setItem('itnsa-theme', theme);
     } catch { /* penyimpanan tidak tersedia */ }
@@ -56,6 +57,7 @@ export default function AppLayout({ children }) {
   if (!auth.user) {
     return (
       <div className="guest">
+        <a className="skip-link" href="#isi">Lewati ke isi</a>
         <header className="guest-bar">
           <div className="wrap">
             <Brand href="/" />
@@ -67,7 +69,7 @@ export default function AppLayout({ children }) {
             </div>
           </div>
         </header>
-        <main className="guest-main">{children}</main>
+        <main id="isi" tabIndex={-1} className="guest-main">{children}</main>
         <footer className="footer"><div className="wrap">SMKN 1 Garut, {new Date().getFullYear()}</div></footer>
       </div>
     );
@@ -96,6 +98,7 @@ export default function AppLayout({ children }) {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#isi">Lewati ke isi</a>
       <header className="mobile-bar">
         <button type="button" className="icon-btn" onClick={() => setOpen(true)} aria-label="Buka menu" aria-expanded={open}>
           <Menu size={20} />
@@ -137,7 +140,7 @@ export default function AppLayout({ children }) {
         </div>
       </aside>
 
-      <main className="main-content">{children}</main>
+      <main id="isi" tabIndex={-1} className="main-content">{children}</main>
       <Toast />
     </div>
   );

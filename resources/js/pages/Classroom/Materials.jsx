@@ -49,6 +49,8 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
 
   const module = modules.find((entry) => entry.id === moduleId) ?? modules[0];
   const searching = query.trim() !== '';
+  // Saat mencari, judul modul menjadi h2 sehingga judul bulan turun satu tingkat.
+  const Title = searching ? 'h3' : 'h2';
   const matches = (item) => (!type || item.type === type) && item.title.toLowerCase().includes(query.trim().toLowerCase());
   // Pencarian berlaku di semua modul.
   const sections = (searching ? modules : [module].filter(Boolean))
@@ -103,7 +105,7 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
               <div className="month-head">
                 <div>
                   <small>{month ? monthName(month) : 'Tanpa jadwal'}</small>
-                  {titles[month] && <h3>{titles[month]}</h3>}
+                  {titles[month] && <Title>{titles[month]}</Title>}
                 </div>
                 {titles[month] && (
                   <Link className="text-link" href={`/classrooms/${classroom.id}/roadmap#bulan-${month}`}>

@@ -16,7 +16,7 @@ export default function Recap({ classroom, exercises, lessons, students }) {
           {students.data.map((student) => (
             <li key={student.id}>
               <div>
-                <h3>{student.name}</h3>
+                <h2>{student.name}</h2>
                 <p className="muted small">
                   {student.read_count} dari {lessons} materi selesai · {student.submitted_count} dari {exercises} dikirim · {student.graded_count} dinilai · Rata-rata{' '}
                   {student.average_score === null ? '-' : Math.round(student.average_score * 10) / 10}

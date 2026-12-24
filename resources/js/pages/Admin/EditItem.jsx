@@ -54,7 +54,7 @@ export default function EditItem({ item }) {
               <button type="button" className={preview ? 'active' : undefined} onClick={() => setPreview(true)}>Pratinjau</button>
             </div>
             {preview ? (
-              <Suspense fallback={<p className="muted">Memuat pratinjau...</p>}>
+              <Suspense fallback={<p className="muted">Memuat pratinjau…</p>}>
                 <MarkdownPreview content={data.body} />
               </Suspense>
             ) : (

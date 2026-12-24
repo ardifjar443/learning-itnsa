@@ -31,7 +31,7 @@ export default function Activity({ classroom, student, modules, events }) {
       <ClassTabs classroom={classroom} active="grades" canManage />
 
       <div className="card">
-        <h3>Materi selesai per modul</h3>
+        <h2>Materi selesai per modul</h2>
         <ul className="list-rows">
           {modules.map((module) => (
             <li key={module.title}>
@@ -43,7 +43,7 @@ export default function Activity({ classroom, student, modules, events }) {
       </div>
 
       <div className="card">
-        <h3>Aktivitas terbaru</h3>
+        <h2>Aktivitas terbaru</h2>
         {events.length === 0 && <p className="muted small">Belum ada aktivitas.</p>}
         <ul className="feed activity">
           {events.map((event) => (

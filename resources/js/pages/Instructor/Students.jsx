@@ -101,7 +101,7 @@ export default function Students({ classroom, students, candidates }) {
             <li key={student.id}>
               <span className="avatar" aria-hidden="true">{student.name.charAt(0).toUpperCase()}</span>
               <div className="item-main">
-                <h3>{student.name}</h3>
+                <h2>{student.name}</h2>
                 <p>{student.email}</p>
               </div>
               <span className={`badge ${student.status === 'active' ? 'good' : ''}`}>

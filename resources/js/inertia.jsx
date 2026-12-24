@@ -1,7 +1,12 @@
-import { createInertiaApp } from '@inertiajs/react';
+import { createInertiaApp, router } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 import AppLayout from './components/AppLayout';
 import '../css/app.css';
+
+// Sesudah galat validasi, fokus ke isian pertama yang salah.
+router.on('error', () => setTimeout(() => {
+  document.querySelector('.field:has(.form-error) :is(input, select, textarea)')?.focus();
+}, 50));
 
 createInertiaApp({
   resolve: (name) => {

@@ -48,7 +48,7 @@ export default function ModuleItems({ module, classrooms, items, filters }) {
               <li key={item.id}>
                 <span className="avatar" aria-hidden="true"><Icon size={17} /></span>
                 <div className="item-main">
-                  <h3><Link href={`/admin/items/${item.id}/edit`}>{item.title}</Link></h3>
+                  <h2><Link href={`/admin/items/${item.id}/edit`}>{item.title}</Link></h2>
                   <p>{item.type === 'exercise' ? 'Latihan' : 'Materi'}, {item.month ? monthName(item.month) : 'tanpa jadwal'}</p>
                 </div>
                 <span className={`badge ${item.is_published ? 'good' : 'warn'}`}>{item.is_published ? 'Terbit' : 'Draf'}</span>

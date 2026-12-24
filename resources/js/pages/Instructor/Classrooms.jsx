@@ -10,7 +10,7 @@ export default function Classrooms({ classrooms }) {
           {classrooms.map((classroom) => (
             <li key={classroom.id}>
               <div className="item-main">
-                <h3>{classroom.name} · {classroom.period}</h3>
+                <h2>{classroom.name} · {classroom.period}</h2>
                 <p>{classroom.competition.name}, {classroom.students_count} siswa aktif</p>
               </div>
               {!classroom.is_active && <span className="badge warn">Nonaktif</span>}

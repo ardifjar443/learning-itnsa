@@ -21,7 +21,7 @@ function Track({ classroom, track, month, modules, color }) {
 
   return (
     <article className="rm-track">
-      <h3><span className={`rm-dot dot-${color}`} aria-hidden="true" />{module?.title ?? track.name}</h3>
+      <h2><span className={`rm-dot dot-${color}`} aria-hidden="true" />{module?.title ?? track.name}</h2>
       <ul>
         {track.topics.map((topic) => {
           const lesson = findLesson(topic, lessons);

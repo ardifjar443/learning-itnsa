@@ -39,7 +39,7 @@ export default function Activate({ valid, email, name, url }) {
         {field('password_confirmation', 'Ulangi password', { type: 'password', autoComplete: 'new-password' })}
         <FieldError message={errors.url} />
         <button type="submit" disabled={processing} className="btn primary large">
-          {processing ? 'Menyimpan...' : 'Aktifkan akun'}
+          {processing ? 'Menyimpan…' : 'Aktifkan akun'}
         </button>
       </form>
     </div>

@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, CheckCircle2, FileText, FlaskConical, Trophy, X } from 'lucide-react';
+import { BookOpen, CalendarDays, CheckCircle2, ChevronDown, FileText, FlaskConical, Trophy, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ClassTabs } from '../../components/ClassTabs';
 import { Page } from '../../components/Page';
@@ -102,13 +102,15 @@ function Row({ classroom, month, index, modules, colors, current, done, onOpen }
     .filter((item) => item.month === month.id && item.type === 'lesson'));
   const read = lessons.filter((item) => done.includes(item.id)).length;
   const [first, ...others] = month.tracks;
+  // Di HP daftar topik dilipat agar halaman tidak terlalu panjang; bulan yang dituju terbuka.
+  const [topics, setTopics] = useState(() => current || window.location.hash === `#bulan-${month.id}`);
   const track = (entry) => (
     <Track key={entry.name} classroom={classroom} track={entry} month={month.id} modules={modules}
       color={colors.indexOf(entry.name) % 4} />
   );
 
   return (
-    <article id={`bulan-${month.id}`} className={`rm-row ${levelClass(month.level)}`}>
+    <article id={`bulan-${month.id}`} className={`rm-row ${levelClass(month.level)} ${topics ? 'show-topics' : ''}`}>
       <div className={`rm-side rm-left ${first ? 'has-track' : ''}`}>{first && track(first)}</div>
 
       <div className="rm-center">
@@ -119,6 +121,12 @@ function Row({ classroom, month, index, modules, colors, current, done, onOpen }
           <strong>{month.title}</strong>
           <span>{current ? 'Bulan ini · ' : ''}{read > 0 ? `${read}/${lessons.length} selesai` : 'Lihat materi'}</span>
         </button>
+        {month.tracks.length > 0 && (
+          <button type="button" className="rm-toggle" aria-expanded={topics} onClick={() => setTopics(!topics)}>
+            {topics ? 'Sembunyikan topik' : 'Lihat topik'}
+            <ChevronDown size={14} aria-hidden="true" className={topics ? 'rotate-180' : undefined} />
+          </button>
+        )}
       </div>
 
       <div className={`rm-side rm-right ${others.length ? 'has-track' : ''}`}>{others.map(track)}</div>
@@ -141,8 +149,18 @@ export default function Roadmap({ classroom, competition, roadmap, modules, done
 
   return (
     <Page wide title="Peta Jalur Belajar" crumbs={crumbs}
-      actions={canEdit && (
-        <RoadmapEditor classroom={classroom} competition={competition} roadmap={roadmap} version={version} />
+      actions={(
+        <>
+          {months.some((month) => month.id === today) && (
+            <button type="button" className="btn secondary"
+              onClick={() => document.getElementById(`bulan-${today}`).scrollIntoView({ block: 'center' })}>
+              <CalendarDays size={16} aria-hidden="true" /> Ke bulan ini
+            </button>
+          )}
+          {canEdit && (
+            <RoadmapEditor classroom={classroom} competition={competition} roadmap={roadmap} version={version} />
+          )}
+        </>
       )}
       lead={`Urutan belajar ${competition} per bulan. Klik kotak bulan untuk membuka materinya.`}>
       <ClassTabs classroom={classroom} active="roadmap" canManage={canManage} />

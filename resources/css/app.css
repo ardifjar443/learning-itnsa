@@ -293,32 +293,34 @@
     .rm-row { @apply relative grid scroll-mt-24 gap-2 pl-8 lg:grid-cols-[minmax(0,1fr)_240px_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pl-0; }
     .rm-row::before { content: ''; background: var(--level); @apply absolute top-8 left-2 size-3.5 rounded-full lg:hidden; }
     .rm-center { @apply relative z-10 order-first flex flex-col items-stretch gap-1.5 lg:order-none; }
-    .rm-level { background: var(--level); @apply self-start rounded-full px-2 py-0.5 text-[10px] font-bold text-white; }
+    .rm-level { background: var(--level); @apply self-start rounded-full px-2 py-0.5 text-xs font-bold text-white; }
     .rm-node { border-left-color: var(--level); @apply flex flex-col gap-1 rounded-lg border border-l-4 border-line bg-surface px-3.5 py-3 text-left shadow-sm transition hover:bg-subtle hover:shadow-md lg:text-center; }
     .rm-node.is-current { @apply bg-accent-soft ring-2 ring-accent; }
-    .rm-node small { @apply font-mono text-[10px] text-muted; }
-    .rm-node strong { @apply text-[13px] leading-snug; }
-    .rm-node span { @apply text-[11px] font-semibold text-accent; }
+    .rm-node small { @apply font-mono text-xs text-muted; }
+    .rm-node strong { @apply text-sm leading-snug; }
+    .rm-node span { @apply text-xs font-semibold text-accent; }
+    .rm-toggle { @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold text-accent hover:bg-accent-soft lg:hidden; }
+    .rm-row:not(.show-topics) .rm-side { @apply max-lg:hidden; }
     .rm-side { @apply relative flex flex-col gap-2; }
     .rm-side.has-track::after { content: ''; @apply absolute top-1/2 hidden w-12 border-t-2 border-dotted border-line-strong lg:block; }
     .rm-left.has-track::after { @apply -right-12; }
     .rm-right.has-track::after { @apply -left-12; }
     .rm-track { @apply rounded-lg border border-line bg-subtle px-3 py-2.5; }
-    .rm-track h2 { @apply mb-2 flex items-center gap-2 text-[13px]; }
+    .rm-track h2 { @apply mb-2 flex items-center gap-2 text-sm; }
     .rm-dot { @apply size-2.5 shrink-0 rounded-full; }
     .dot-0 { background: #2563eb; }
     .dot-1 { background: #0d9488; }
     .dot-2 { background: #9333ea; }
     .dot-3 { background: #ea580c; }
     .rm-track ul { @apply grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-1.5; }
-    .rm-track li { @apply rounded-md border border-line bg-surface text-[11px] leading-snug text-muted; }
+    .rm-track li { @apply rounded-md border border-line bg-surface text-[13px] leading-snug text-muted; }
     .rm-track li:not(:has(a)) { @apply px-2 py-1.5; }
     .rm-track a { @apply block h-full rounded-md px-2 py-1.5 font-medium text-ink hover:bg-accent-soft hover:text-accent; }
     .rm-goal { @apply mr-0 flex w-fit max-w-[380px] items-start gap-3 rounded-lg border-2 border-accent px-4 py-3; }
     .rm-goal svg { @apply shrink-0 text-accent; }
-    .rm-goal small { @apply block font-mono text-[10px] font-bold text-accent; }
-    .rm-goal strong { @apply text-[13px]; }
-    .rm-goal p { @apply text-[11px] leading-snug text-muted; }
+    .rm-goal small { @apply block font-mono text-xs font-bold text-accent; }
+    .rm-goal strong { @apply text-sm; }
+    .rm-goal p { @apply text-xs leading-snug text-muted; }
     .rm-dialog { @apply m-auto max-h-[85vh] w-[min(640px,calc(100%-24px))] rounded-2xl border border-line-strong bg-surface p-5 text-ink shadow-xl backdrop:bg-black/50; }
     .rm-dialog header { @apply mb-3 flex items-start justify-between gap-3; }
     .rm-dialog header small { @apply font-mono text-xs text-accent; }

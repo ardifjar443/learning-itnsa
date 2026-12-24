@@ -660,6 +660,10 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Tautan "Lewati ke isi"; urutan judul tidak melompat; fokus ke isian galat pertama; sasaran sentuh 44 px; `theme-color`; font dimuat lewat `<link>`; `…`.
 - **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; 14 halaman tanpa lompatan judul dan tanpa gulir samping di 375 px. Sasaran sentuh belum diuji di perangkat sentuh.
 
+### 24 Desember 2026 - UI/UX Phase 3 (3/6): roadmap
+- Teks minimal 12 px; topik per bulan dilipat di HP (bulan ini dan bulan tujuan terbuka); tombol "Ke bulan ini".
+- **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; di 375 px tinggi halaman sekitar 3200 px (sebelumnya sekitar 6800), tanpa gulir samping; desktop tidak berubah susunannya.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

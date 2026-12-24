@@ -664,6 +664,11 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Teks minimal 12 px; topik per bulan dilipat di HP (bulan ini dan bulan tujuan terbuka); tombol "Ke bulan ini".
 - **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; di 375 px tinggi halaman sekitar 3200 px (sebelumnya sekitar 6800), tanpa gulir samping; desktop tidak berubah susunannya.
 
+### 24 Desember 2026 - UI/UX Phase 3 (4/6): daftar materi
+- Di HP tiap bulan bisa dilipat (bulan ini atau bulan pertama terbuka, pilihan diingat saat kembali); saat mencari atau menyaring semua hasil terbuka.
+- Modul, kata cari, dan jenis tersimpan di alamat.
+- **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; di 375 px tinggi halaman sekitar 3200 px (sebelumnya sekitar 8000); desktop tidak berubah.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

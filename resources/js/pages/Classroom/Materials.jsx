@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
-import { CheckCircle2, ChevronRight, Clock, FileText, FlaskConical, Map, Search, Send } from 'lucide-react';
-import { useState } from 'react';
+import { Link, useRemember } from '@inertiajs/react';
+import { CheckCircle2, ChevronDown, ChevronRight, Clock, FileText, FlaskConical, Map, Search, Send } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { ClassTabs } from '../../components/ClassTabs';
 import { Page } from '../../components/Page';
 import { useClassCrumbs } from '../../lib/classroom';
@@ -39,11 +39,15 @@ function Item({ classroom, item, status, done }) {
 }
 
 export default function Materials({ classroom, modules, statuses, done, roadmap, canManage }) {
-  // Modul terpilih dan kata cari disimpan di alamat agar bertahan saat kembali.
+  // Modul, kata cari, dan jenis disimpan di alamat agar bertahan saat kembali atau dimuat ulang.
   const params = new URLSearchParams(window.location.search);
   const [moduleId, setModuleId] = useState(Number(params.get('modul')) || modules[0]?.id);
-  const [query, setQuery] = useState('');
-  const [type, setType] = useState('');
+  const [query, setQuery] = useState(params.get('q') ?? '');
+  const [type, setType] = useState(params.get('jenis') ?? '');
+  // Di HP tiap bulan dilipat; pilihan diingat saat kembali dari halaman materi.
+  const [opened, setOpened] = useRemember({}, 'materials-open');
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   const crumbs = useClassCrumbs(classroom, canManage);
   const titles = Object.fromEntries(parseRoadmap(roadmap ?? '').map((month) => [month.id, month.title]));
 
@@ -57,10 +61,13 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
     .map((entry) => ({ ...entry, items: entry.learning_items.filter(matches) }))
     .filter((entry) => entry.items.length > 0);
 
-  function choose(id) {
-    setModuleId(id);
-    window.history.replaceState(window.history.state, '', `?modul=${id}`);
-  }
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (moduleId) next.set('modul', moduleId);
+    if (query) next.set('q', query);
+    if (type) next.set('jenis', type);
+    window.history.replaceState(window.history.state, '', `?${next}`);
+  }, [moduleId, query, type]);
 
   return (
     <Page wide title="Materi" crumbs={crumbs}
@@ -71,7 +78,7 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
 
       <div className="module-tabs">
         {modules.map((entry) => (
-          <button key={entry.id} type="button" onClick={() => choose(entry.id)}
+          <button key={entry.id} type="button" onClick={() => setModuleId(entry.id)}
             className={!searching && entry.id === module?.id ? 'active' : undefined}>
             <strong>{entry.title}</strong>
             <small>
@@ -97,11 +104,21 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
 
       {modules.length > 0 && sections.length === 0 && <p className="card muted">Tidak ada yang cocok.</p>}
 
-      {sections.map((section) => (
+      {sections.map((section) => {
+        const months = byMonth(section.items);
+        // Bulan ini terbuka; bila tidak ada, bulan pertama.
+        const first = months.some(([month]) => month === today) ? today : months[0][0];
+
+        return (
         <section key={section.id} className="month-list">
           {searching && <h2>{section.title}</h2>}
-          {byMonth(section.items).map(([month, items]) => (
-            <div key={month} className="month-block">
+          {months.map(([month, items]) => {
+            const key = `${section.id}:${month}`;
+            // Saat mencari atau menyaring, semua hasil langsung terlihat.
+            const open = searching || type !== '' || (opened[key] ?? month === first);
+
+            return (
+            <div key={month} className={`month-block ${open ? 'is-open' : ''}`}>
               <div className="month-head">
                 <div>
                   <small>{month ? monthName(month) : 'Tanpa jadwal'}</small>
@@ -113,6 +130,13 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
                   </Link>
                 )}
               </div>
+              {!searching && type === '' && (
+                <button type="button" className="month-toggle" aria-expanded={open}
+                  onClick={() => setOpened({ ...opened, [key]: !open })}>
+                  {open ? 'Sembunyikan' : `Tampilkan ${items.length} materi dan latihan`}
+                  <ChevronDown size={14} aria-hidden="true" className={open ? 'rotate-180' : undefined} />
+                </button>
+              )}
               <div className="entry-grid">
                 {items.map((item) => (
                   <Item key={item.id} classroom={classroom} item={item} status={statuses[item.id]}
@@ -120,9 +144,11 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
         </section>
-      ))}
+        );
+      })}
     </Page>
   );
 }

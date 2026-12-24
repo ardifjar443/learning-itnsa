@@ -1,5 +1,5 @@
-import { useForm, useHttp, usePage } from '@inertiajs/react';
-import { lazy, Suspense, useState } from 'react';
+import { router, useForm, useHttp, usePage } from '@inertiajs/react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ItemMetaFields } from '../../components/ItemMetaFields';
 import { DeleteButton } from '../../components/DeleteButton';
 import { Field, Page } from '../../components/Page';
@@ -19,6 +19,24 @@ export default function EditItem({ item }) {
     ...(item.type === 'exercise' && { quiz: item.quiz ?? '' }),
     is_published: item.is_published,
   });
+
+  // Peringatan sebelum meninggalkan halaman dengan perubahan yang belum disimpan.
+  // shortcut: tombol kembali browser belum dicegat, tambahkan penanganan popstate bila sering jadi masalah.
+  useEffect(() => {
+    if (!isDirty) return undefined;
+
+    const unload = (event) => event.preventDefault();
+    window.addEventListener('beforeunload', unload);
+    // Simpan (put) dan hapus (delete) tidak perlu ditanya.
+    const off = router.on('before', (event) => (['put', 'delete'].includes(event.detail.visit.method)
+      ? undefined
+      : window.confirm('Perubahan belum disimpan. Tinggalkan halaman ini?')));
+
+    return () => {
+      window.removeEventListener('beforeunload', unload);
+      off();
+    };
+  }, [isDirty]);
 
   function submit(event) {
     event.preventDefault();

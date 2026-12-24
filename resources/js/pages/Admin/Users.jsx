@@ -47,7 +47,7 @@ export default function Users({ users, roles, filters }) {
   const myId = usePage().props.auth.user.id;
 
   return (
-    <Page title="Akun" lead="Semua admin, instruktur, dan siswa." actions={<AddButton onClick={() => show(null)}>Tambah akun</AddButton>}>
+    <Page wide title="Akun" lead="Semua admin, instruktur, dan siswa." actions={<AddButton onClick={() => show(null)}>Tambah akun</AddButton>}>
       <div className="toolbar">
         <SearchBox label="Cari nama atau email" value={filter.cari} onChange={(value) => setFilter('cari', value)} />
         <select aria-label="Saring peran" value={filter.peran} onChange={(event) => setFilter('peran', event.target.value)}>
@@ -58,31 +58,48 @@ export default function Users({ users, roles, filters }) {
 
       <div className="list-panel">
         {users.data.length === 0 && <Empty title="Tidak ada akun yang cocok">Ubah kata cari atau saringan peran.</Empty>}
-        <ul>
-          {users.data.map((user) => (
-            <li key={user.id}>
-              <span className="avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>
-              <div className="item-main">
-                <h2>{user.name}</h2>
-                <p>{user.email}</p>
-              </div>
-              {user.roles.map((role) => <span key={role} className="badge">{roleNames[role]}</span>)}
-              {user.pending && <span className="badge warn">Belum aktivasi</span>}
-              <div className="row-actions">
-                {user.pending && (
-                  <button type="button" className="btn secondary"
-                    onClick={() => router.post(`/admin/users/${user.id}/invite`, {}, { preserveScroll: true })}>
-                    <Send size={15} aria-hidden="true" /> Kirim ulang
-                  </button>
-                )}
-                <button type="button" className="btn secondary" onClick={() => show(user)}>
-                  <Pencil size={15} aria-hidden="true" /> Ubah
-                </button>
-                {user.id !== myId && <DeleteButton url={`/admin/users/${user.id}`} kind="akun" name={user.name} />}
-              </div>
-            </li>
-          ))}
-        </ul>
+        {users.data.length > 0 && (
+          <table className="data-table">
+            <thead>
+              <tr><th scope="col">Nama</th><th scope="col">Peran</th><th scope="col" className="md:text-right">Tindakan</th></tr>
+            </thead>
+            <tbody>
+              {users.data.map((user) => (
+                <tr key={user.id}>
+                  <th scope="row">
+                    <span className="flex items-center gap-3">
+                      <span className="avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-bold">{user.name}</span>
+                        <span className="block break-words text-[13px] font-normal text-muted">{user.email}</span>
+                      </span>
+                    </span>
+                  </th>
+                  <td>
+                    <span className="flex flex-wrap gap-1.5">
+                      {user.roles.map((role) => <span key={role} className="badge">{roleNames[role]}</span>)}
+                      {user.pending && <span className="badge warn">Belum aktivasi</span>}
+                    </span>
+                  </td>
+                  <td>
+                    <div className="row-actions md:justify-end">
+                      {user.pending && (
+                        <button type="button" className="btn secondary"
+                          onClick={() => router.post(`/admin/users/${user.id}/invite`, {}, { preserveScroll: true })}>
+                          <Send size={15} aria-hidden="true" /> Kirim ulang
+                        </button>
+                      )}
+                      <button type="button" className="btn secondary" onClick={() => show(user)}>
+                        <Pencil size={15} aria-hidden="true" /> Ubah
+                      </button>
+                      {user.id !== myId && <DeleteButton url={`/admin/users/${user.id}`} kind="akun" name={user.name} />}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
         <Pager page={users} />
       </div>
 

@@ -669,6 +669,11 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Modul, kata cari, dan jenis tersimpan di alamat.
 - **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; di 375 px tinggi halaman sekitar 3200 px (sebelumnya sekitar 8000); desktop tidak berubah.
 
+### 24 Desember 2026 - UI/UX Phase 3 (5/6): halaman admin
+- Daftar Akun dan Rekap menjadi tabel di layar ≥768 px (susunan ke bawah di HP).
+- Editor materi memperingatkan sebelum ditinggalkan dengan perubahan belum disimpan (tombol kembali browser belum dicegat).
+- **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; tanpa gulir samping di 375, 768, 1280 px; peringatan diuji (batal tetap di halaman, setuju pindah).
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

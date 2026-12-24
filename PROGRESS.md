@@ -674,6 +674,11 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Editor materi memperingatkan sebelum ditinggalkan dengan perubahan belum disimpan (tombol kembali browser belum dicegat).
 - **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; tanpa gulir samping di 375, 768, 1280 px; peringatan diuji (batal tetap di halaman, setuju pindah).
 
+### 24 Desember 2026 - UI/UX Phase 3 (6/6): beranda tamu
+- "Cara bergabung" mengikuti alur aktivasi lewat email.
+- **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; dicek di desktop dan 375 px.
+- Phase 3 selesai. Phase 4 (tinjauan kualitas) menunggu persetujuan.
+
 ## 8. NEXT TASK — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**

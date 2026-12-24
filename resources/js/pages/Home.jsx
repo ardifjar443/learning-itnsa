@@ -75,9 +75,9 @@ export default function Home({ competitions, totals }) {
         <section className="guest-section">
           <h2>Cara bergabung</h2>
           <ol className="steps">
-            <li><h3>1. Minta akun</h3><p className="muted small">Akun dibuat admin sekolah. Tidak ada pendaftaran mandiri.</p></li>
-            <li><h3>2. Masuk dan buka kelas</h3><p className="muted small">Pakai email dan password awal, lalu ganti password Anda.</p></li>
-            <li><h3>3. Belajar dan kirim latihan</h3><p className="muted small">Nilai dan catatan instruktur muncul di beranda.</p></li>
+            <li><h3>1. Minta akun</h3><p className="muted small">Admin sekolah mendaftarkan email Anda. Tidak ada pendaftaran mandiri.</p></li>
+            <li><h3>2. Aktifkan akun</h3><p className="muted small">Buka tautan aktivasi di email Anda, lalu buat password sendiri.</p></li>
+            <li><h3>3. Masuk dan belajar</h3><p className="muted small">Buka kelas, kirim latihan, lalu lihat nilai dan catatan instruktur di beranda.</p></li>
           </ol>
         </section>
       </div>

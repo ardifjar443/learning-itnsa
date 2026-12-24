@@ -2,7 +2,7 @@
 
 Arah: **Modern Academic Dashboard**. Tenang, mudah dibaca, dan beridentitas SMKN 1 Garut. Dasarnya token yang sudah ada di `resources/css/app.css`; dokumen ini menetapkan aturannya dan memperbaiki temuan di `UI_AUDIT.md`.
 
-Status 24 Desember 2026: Phase 3 langkah 1–5 diterapkan; langkah 6 belum.
+Status 24 Desember 2026: Phase 3 langkah 1–6 diterapkan.
 
 ## Prinsip
 

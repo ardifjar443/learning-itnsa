@@ -1,7 +1,7 @@
 /* Variabel yang dipakai src/materials.css, dipetakan ke warna LMS. */
 .markdown-scope {
     --text: var(--ink);
-    --text-secondary: var(--accent);
+    --text-secondary: var(--ink);
     --surface-subtle: var(--subtle);
     --border: var(--line);
     --border-strong: var(--line-strong);
@@ -25,12 +25,18 @@
 }
 
 [data-theme='dark'] .markdown-scope {
-    --text-secondary: #c4cad5;
     --net: #aabbd9;
     --code-bg: #03060b;
     --code-bar: #0b1424;
 }
 
+/* Teks bacaan 16 px dan tidak terlalu lebar; biru hanya untuk tautan. */
+.markdown-scope .markdown { font-size: 16px; line-height: 1.7; }
+.markdown-scope .markdown :is(p, ul, ol) { max-width: 72ch; }
+.markdown-scope .markdown a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.markdown-scope .code-lang { font-size: 12px; }
+
 /* Preflight Tailwind menghapus penanda daftar. */
 .markdown-scope .markdown ul { list-style: disc; }
 .markdown-scope .markdown ol { list-style: decimal; }
+.markdown-scope .markdown ul.contains-task-list { list-style: none; }

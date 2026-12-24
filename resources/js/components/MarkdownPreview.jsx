@@ -4,7 +4,8 @@ import MarkdownRenderer from '../../../src/components/MarkdownRenderer';
 import '../../../src/materials.css';
 import '../../css/markdown.css';
 
-export default function MarkdownPreview({ content, onHeadings }) {
+// Tanpa checklistKey (pratinjau editor) kotak centang hanya tampil, tidak bisa diubah.
+export default function MarkdownPreview({ content, onHeadings, checklistKey }) {
   const root = useRef(null);
 
   // Judul bab diberi id untuk daftar "Di halaman ini".
@@ -20,7 +21,7 @@ export default function MarkdownPreview({ content, onHeadings }) {
 
   return (
     <div className="markdown-scope" ref={root}>
-      <MarkdownRenderer content={content} assetBase="/" />
+      <MarkdownRenderer content={content} checklistKey={checklistKey} assetBase="/" />
     </div>
   );
 }

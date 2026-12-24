@@ -246,7 +246,7 @@ export default function Dashboard({ name, classrooms, teaching, pending, admin, 
         <section className="section">
           <h2>Kelas yang Anda ajar</h2>
           {teaching.length === 0 && <p className="card muted">Belum ada kelas yang ditugaskan.</p>}
-          <div className="module-grid">
+          <div className="tile-grid">
             {teaching.map((classroom) => <TeachingClass key={classroom.id} classroom={classroom} />)}
           </div>
           {pending.length > 0 && (

@@ -57,7 +57,7 @@ export default function AppLayout({ children }) {
     return (
       <div className="guest">
         <header className="guest-bar">
-          <div className="shell">
+          <div className="wrap">
             <Brand href="/" />
             <div className="row-actions">
               <ThemeButton theme={theme} toggle={toggleTheme} />
@@ -68,7 +68,7 @@ export default function AppLayout({ children }) {
           </div>
         </header>
         <main className="guest-main">{children}</main>
-        <footer className="footer"><div className="shell">SMKN 1 Garut, {new Date().getFullYear()}</div></footer>
+        <footer className="footer"><div className="wrap">SMKN 1 Garut, {new Date().getFullYear()}</div></footer>
       </div>
     );
   }

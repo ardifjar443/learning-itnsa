@@ -645,7 +645,17 @@ Diterima dulu (risiko rendah): berkas diperiksa dari ekstensinya saja (tidak per
 - Migration `2026_12_24_000010` (`users.invited_at`): **belum dijalankan di database asli**.
 - **Pemeriksaan:** `php artisan test` lulus (95 tes); `build:laravel` lulus; aktivasi dan pesan gagal kirim dicek di browser. **Pengiriman asli ke Brevo belum dicoba.**
 
-## 8. NEXT TASK — Kerjakan Hanya Ini
+### 24 Desember 2026 - UI/UX Phase 1: audit
+- Laporan di `UI_AUDIT.md` (23 temuan). Kode aplikasi tidak diubah. Skill `ui-ux-pro-max`, `web-design-guidelines`, `react-best-practices` terpasang di `.claude/skills`.
+- Phase 2 selesai: design system di `UI_DESIGN_SYSTEM.md` (warna sekolah dipertahankan). **Menunggu persetujuan** sebelum Phase 3, mulai dari halaman baca materi.
+
+### 24 Desember 2026 - UI/UX Phase 3 (1/6): halaman baca materi
+- Teks bacaan memakai `--ink`, 16 px, maks. 72 karakter; tautan biru bergaris bawah.
+- Gaya `src/materials.css` tidak lagi bocor: kelas LMS `lesson-*` → `entry-*`, `module-grid` → `tile-grid`, `shell` → `wrap`.
+- Checklist materi bisa dicentang; disimpan di browser per akun dan materi.
+- **Pemeriksaan:** `php artisan test` 95 lulus; `build:laravel` lulus; dicek di browser sebagai siswa (desktop, HP, mode gelap). `src/` tidak diubah.
+
+ — Kerjakan Hanya Ini
 
 **Tugas 7.3: Deploy bersama pengguna mengikuti `DEPLOYMENT.md`.**
 

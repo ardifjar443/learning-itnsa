@@ -77,7 +77,7 @@
     /* Kerangka pengguna masuk: menu samping, di HP menjadi laci */
     .app-shell { @apply min-h-screen lg:pl-60; }
     .main-content { @apply min-w-0; }
-    .shell { @apply mx-auto w-[min(1120px,calc(100%-32px))]; }
+    .wrap { @apply mx-auto w-[min(1120px,calc(100%-32px))]; }
     .brand { @apply flex items-center gap-2.5 leading-tight whitespace-nowrap; }
     .brand span { @apply flex flex-col; }
     .brand strong { @apply text-[15px] font-extrabold tracking-tight; }
@@ -100,7 +100,7 @@
     /* Kerangka tamu */
     .guest { @apply flex min-h-screen flex-col bg-surface; }
     .guest-bar { @apply sticky top-0 z-20 border-b border-line bg-surface; }
-    .guest-bar > .shell { @apply flex h-16 items-center justify-between gap-3; }
+    .guest-bar > .wrap { @apply flex h-16 items-center justify-between gap-3; }
     .guest-main { @apply flex-1; }
     .footer { @apply border-t border-line py-5 text-[13px] text-muted; }
 
@@ -117,8 +117,8 @@
     /* Kartu, daftar, tombol */
     .card { @apply rounded-2xl border border-line bg-surface px-4 py-4 sm:px-6 sm:py-5; }
     .page .card + .card { @apply mt-4; }
-    .module-grid { @apply grid gap-4 sm:grid-cols-2; }
-    .page .module-grid .card { @apply mt-0; }
+    .tile-grid { @apply grid gap-4 sm:grid-cols-2; }
+    .page .tile-grid .card { @apply mt-0; }
     .list-rows li { @apply flex flex-wrap items-center justify-between gap-3 border-line py-3 not-first:border-t; }
     .list-panel { @apply rounded-2xl border border-line bg-surface; }
     .list-panel > ul > li { @apply flex flex-wrap items-center gap-x-4 gap-y-2 border-line px-4 py-3 not-first:border-t sm:px-5; }
@@ -231,18 +231,18 @@
     .month-head { @apply mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-line pb-2; }
     .month-head small { @apply font-mono text-xs font-medium text-accent; }
     .month-head h3 { @apply mb-0; }
-    .lesson-grid { @apply grid gap-3 md:grid-cols-2; }
-    .lesson-card { @apply flex items-start gap-3 rounded-xl border border-line border-l-4 border-l-accent bg-surface p-4 transition hover:-translate-y-0.5 hover:shadow-md; }
-    .lesson-card.is-exercise { border-left-color: #cc9900; }
-    .lesson-icon { @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent; }
-    .lesson-body { @apply flex min-w-0 flex-1 flex-col gap-1; }
-    .lesson-body strong { @apply text-sm leading-snug; }
-    .lesson-summary { @apply line-clamp-2 text-xs text-muted; }
-    .lesson-meta { @apply mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted; }
-    .lesson-meta span { @apply inline-flex items-center gap-1; }
-    .lesson-meta .tag { @apply rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent; }
-    .lesson-meta .tag.done { @apply bg-accent text-accent-ink; }
-    .lesson-arrow { @apply shrink-0 self-center text-muted; }
+    .entry-grid { @apply grid gap-3 md:grid-cols-2; }
+    .entry-card { @apply flex items-start gap-3 rounded-xl border border-line border-l-4 border-l-accent bg-surface p-4 transition hover:-translate-y-0.5 hover:shadow-md; }
+    .entry-card.is-exercise { border-left-color: #cc9900; }
+    .entry-icon { @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent; }
+    .entry-body { @apply flex min-w-0 flex-1 flex-col gap-1; }
+    .entry-body strong { @apply text-sm leading-snug; }
+    .entry-summary { @apply line-clamp-2 text-xs text-muted; }
+    .entry-meta { @apply mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted; }
+    .entry-meta span { @apply inline-flex items-center gap-1; }
+    .entry-meta .tag { @apply rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent; }
+    .entry-meta .tag.done { @apply bg-accent text-accent-ink; }
+    .entry-arrow { @apply shrink-0 self-center text-muted; }
 
     /* Halaman baca */
     .read-layout { @apply mx-auto grid max-w-[1320px] gap-6 px-4 sm:px-6 xl:grid-cols-[240px_minmax(0,1fr)] 2xl:grid-cols-[240px_minmax(0,1fr)_190px]; }
@@ -250,7 +250,7 @@
     .reader-list { @apply hidden xl:block xl:sticky xl:top-4 xl:max-h-[calc(100vh-32px)] xl:overflow-y-auto xl:pr-2; }
     .reader-list.open { @apply mt-2 block max-h-[60vh] overflow-y-auto rounded-xl border border-line p-2 xl:mt-0 xl:border-0 xl:p-0; }
     .reader-module { @apply mb-2 flex items-center gap-2 rounded-lg bg-accent-soft px-3 py-2 text-sm font-semibold text-accent; }
-    .reader-month { @apply mt-3 mb-1 px-2 font-mono text-[11px] text-muted; }
+    .reader-month { @apply mt-3 mb-1 px-2 font-mono text-xs text-muted; }
     .reader-link { @apply flex items-start gap-2 rounded-lg border-l-2 border-transparent px-2 py-1.5 text-[13px] leading-snug text-muted hover:bg-subtle hover:text-ink; }
     .reader-link svg { @apply mt-0.5 shrink-0; }
     .reader-link.active { @apply border-accent bg-accent-soft font-semibold text-accent; }

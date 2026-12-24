@@ -18,12 +18,12 @@ function Item({ classroom, item, status, done }) {
   const Icon = exercise ? FlaskConical : FileText;
 
   return (
-    <Link className={`lesson-card ${exercise ? 'is-exercise' : ''}`} href={`/classrooms/${classroom.id}/materials/${item.id}`}>
-      <span className="lesson-icon" aria-hidden="true"><Icon size={18} /></span>
-      <span className="lesson-body">
+    <Link className={`entry-card ${exercise ? 'is-exercise' : ''}`} href={`/classrooms/${classroom.id}/materials/${item.id}`}>
+      <span className="entry-icon" aria-hidden="true"><Icon size={18} /></span>
+      <span className="entry-body">
         <strong>{item.title}</strong>
-        {item.summary && <small className="lesson-summary">{item.summary}</small>}
-        <span className="lesson-meta">
+        {item.summary && <small className="entry-summary">{item.summary}</small>}
+        <span className="entry-meta">
           <span>{exercise ? 'Latihan' : 'Materi'}</span>
           <span>{item.level}</span>
           <span><Clock size={12} aria-hidden="true" /> {item.duration}</span>
@@ -33,7 +33,7 @@ function Item({ classroom, item, status, done }) {
             : <span className="tag"><Send size={12} aria-hidden="true" /> Terkirim</span>)}
         </span>
       </span>
-      <ChevronRight size={18} className="lesson-arrow" aria-hidden="true" />
+      <ChevronRight size={18} className="entry-arrow" aria-hidden="true" />
     </Link>
   );
 }
@@ -111,7 +111,7 @@ export default function Materials({ classroom, modules, statuses, done, roadmap,
                   </Link>
                 )}
               </div>
-              <div className="lesson-grid">
+              <div className="entry-grid">
                 {items.map((item) => (
                   <Item key={item.id} classroom={classroom} item={item} status={statuses[item.id]}
                     done={done.includes(item.id)} />

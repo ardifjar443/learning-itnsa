@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileText, FlaskConical, List, Map } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Breadcrumbs } from '../../components/Page';
@@ -11,6 +11,7 @@ const MarkdownPreview = lazy(() => import('../../components/MarkdownPreview'));
 
 export default function Material({ classroom, module, siblings, item, canSubmit, submission, limits, canManage, done, canMark, quiz, quizLocked }) {
   const crumbs = useClassCrumbs(classroom, canManage);
+  const userId = usePage().props.auth.user.id;
   const [headings, setHeadings] = useState([]);
   const [open, setOpen] = useState(false);
   const current = useRef(null);
@@ -92,7 +93,9 @@ export default function Material({ classroom, module, siblings, item, canSubmit,
 
         <div className="card">
           <Suspense fallback={<p className="muted">Memuat materi...</p>}>
-            <MarkdownPreview key={item.id} content={item.body} onHeadings={onHeadings} />
+            {/* Centangan disimpan di browser ini saja, terpisah per akun dan materi. */}
+            <MarkdownPreview key={item.id} content={item.body} onHeadings={onHeadings}
+              checklistKey={`lms-cek-${userId}-${item.id}`} />
           </Suspense>
         </div>
 

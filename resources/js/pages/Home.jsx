@@ -34,7 +34,7 @@ export default function Home({ competitions, totals }) {
   return (
     <>
       <Head title="Beranda" />
-      <div className="shell">
+      <div className="wrap">
         <section className="hero">
           <div>
             <h1>Persiapan LKS bidang TJK, dari konfigurasi pertama sampai lomba</h1>
